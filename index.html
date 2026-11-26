@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.23 · 21/11/2026 09:26">
+<meta name="app-version" content="V2.24 · 26/11/2026 08:39">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -1600,7 +1600,7 @@ function renderV(){
    h+='<div class="lb" style="margin-top:10px"><b>'+(dz?'Desaprobar: indique qué corregir':'Decisión')+'</b></div>'+(k==='n'?'':sl('ac','Qué hacer con la OT *',ao,x.ac||ao[0]))+'<label class="lb">'+(dz?'Qué hay que corregir *':k==='n'?'Comentario (opcional)':'Comentario (obligatorio si crea OT nueva)')+'<input class="vc" data-c="'+id+'" placeholder="Indicación o comentario" value="'+esc(vc[id]||'')+'"></label>';
    if(cr)h+='<div class="lb" style="margin-top:8px"><b>Datos de la OT nueva</b></div>'+sl('r','Responsable de la OT nueva (puede ser otro técnico)',RESPONSABLES,x.r||'','Elegir responsable')+'<div class="g2"><label class="lb">Fecha de la OT nueva<input type="date" class="vs" data-c="'+id+'" data-f="f" value="'+(x.f||dstr(jd()))+'"></label>'+sl('tn','Turno de la OT nueva',['Mañana','Tarde','Noche'],x.tn||turnoNow())+'</div><div class="g2">'+sl('pr','Prioridad',['baja','media','alta','critica'],x.pr||t.prio||'media')+'<label class="lb">Tiempo estimado de la OT nueva (min)<input type="number" min="1" class="vs" data-c="'+id+'" data-f="es" inputmode="numeric" value="'+(x.es!=null?x.es:(t.est===''||t.est==null?'':mn(t.est)))+'"></label></div><div class="sm" data-sm="'+id+'"></div>'+sl('tp','Tipo',TIPOS,x.tp||(TIPOS.indexOf(t.tipo)>=0?t.tipo:'Correctivo no programado'));
   }
-  h+='<button class="btn g s" data-r="p" data-i="'+id+'" style="margin-top:10px">Pedir repuestos</button>';
+  h+='<div class="g2" style="margin-top:10px"><button class="btn g s" data-r="p" data-i="'+id+'">Pedir repuestos</button><button class="btn g s" data-r="ed" data-i="'+id+'">Editar</button></div>';
   h+='<div class="ac">'+(k==='h'?(dz?'<button class="btn s d" data-r="x" data-i="'+id+'">Confirmar desaprobación</button><button class="btn g s" data-r="xc" data-i="'+id+'">Cancelar</button>':'<button class="btn s" data-r="a" data-i="'+id+'">Aprobar</button><button class="btn s" style="background:#78AD8B" data-r="n" data-i="'+id+'">Aprobar y planificar tarea nueva</button><button class="btn g s d" data-r="xo" data-i="'+id+'">Desaprobar</button>'):'<button class="btn s" data-r="c" data-i="'+id+'">Confirmar</button>'+(k==='n'?'<button class="btn s" style="background:#78AD8B" data-r="rp" data-i="'+id+'">Reprogramar tarea</button>':''))+'</div></div>';
   return h}).join(''):'<div class="em">No hay tareas para revisar.</div>';
  [].forEach.call($('vL').querySelectorAll('[data-sm]'),function(e){sumV(+e.getAttribute('data-sm'))});
@@ -1612,6 +1612,7 @@ $('vL').addEventListener('click',function(e){
  if(!me||me.rol!=='supervisor')return;
  var id=+b.dataset.i,t=tasks.filter(function(x){return x.id===id})[0];if(!t)return;
  if(b.dataset.r==='p'){openPR(t);return}
+ if(b.dataset.r==='ed'){open(t);return}
  if(b.dataset.r==='xo'){vd[id]=1;renderV();return}
  if(b.dataset.r==='xc'){delete vd[id];delete vc[id];renderV();return}
  if(b.dataset.r==='n'){openDv(t,true);return}
