@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.24 · 26/11/2026 08:39">
+<meta name="app-version" content="V2.25 · 26/11/2026 08:54">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -140,7 +140,7 @@ body{background:#fff}
 @media(min-width:1000px){.w{max-width:1180px}#nav .ni{max-width:1180px}#err,#okm,#upd{max-width:1156px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #lgn{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;display:flex;align-items:center;justify-content:center;padding:20px}#lgn[hidden]{display:none}#lgn .bx{width:100%;max-width:380px;margin:0}#lgn h1{margin:8px 0 4px;font-size:26px}#lgM{color:#F0A8A0;min-height:22px;font-size:14px;margin-top:6px}
-.ftb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 0}.ftb button{border:1px solid var(--ln);background:transparent;color:var(--mu);border-radius:9px;padding:10px 4px;font-weight:700;font-size:13px;min-height:44px;cursor:pointer}.ftb button.on{background:#E08A2E22;border-color:var(--ac);color:var(--ac)}.bnr{display:block;width:100%;text-align:left;background:#E08A2E18;border:1px solid var(--ac);border-radius:12px;padding:11px;margin-bottom:10px;color:var(--ink);font-size:14px;cursor:pointer}.bnr small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.ftb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.ftb button{border:1px solid var(--ln);background:transparent;color:var(--mu);border-radius:9px;padding:10px 4px;font-weight:700;font-size:13px;min-height:44px;cursor:pointer}.ftb button.on{background:#E08A2E22;border-color:var(--ac);color:var(--ac)}.bnr{display:block;width:100%;text-align:left;background:#E08A2E18;border:1px solid var(--ac);border-radius:12px;padding:11px;margin-bottom:10px;color:var(--ink);font-size:14px;cursor:pointer}.bnr small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -1864,16 +1864,20 @@ function recSin(){var o=[];tasks.forEach(function(t){pend2(t).forEach(function(j
 function renderPH(){if(!$('pdG'))return;
  var all=peds.slice().sort(function(a,b){return b.num-a.num}),c={p:0,c:0,k:0};all.forEach(function(x){c[pedStat(x)]++});
  var np=pend().length,nr=recSin().length;
- $('pdX').innerHTML=(np?'<button class="bnr" data-px="np"><b>Por pedir: '+np+(np===1?' repuesto':' repuestos')+'</b><small>Listos para comprar, todavía sin pedido. Toque para armar el pedido.</small></button>':'')+(nr?'<button class="bnr" data-px="nr" style="border-color:#78AD8B;background:#78AD8B18"><b>Recibidos sin instalar: '+nr+(nr===1?' repuesto':' repuestos')+'</b><small>Toque para crear la OT de instalación si hace falta.</small></button>':'');
- $('pdT').innerHTML=[['p','Pendientes'],['c','En curso'],['k','Completados']].map(function(x){return '<button data-ft="'+x[0]+'"'+(PDF===x[0]?' class="on"':'')+'>'+x[1]+' · '+c[x[0]]+'</button>'}).join('');
+ $('pdX').innerHTML=(nr?'<button class="bnr" data-px="nr" style="border-color:#78AD8B;background:#78AD8B18"><b>Recibidos sin instalar: '+nr+(nr===1?' repuesto':' repuestos')+'</b><small>Toque para crear la OT de instalación si hace falta.</small></button>':'');
+ c.z=np;
+ $('pdT').innerHTML=[['z','Por pedir'],['p','Pendientes'],['c','En curso'],['k','Completados']].map(function(x){return '<button data-ft="'+x[0]+'"'+(PDF===x[0]?' class="on"':'')+'>'+x[1]+' · '+c[x[0]]+'</button>'}).join('');
  var l=all.filter(function(x){return pedStat(x)===PDF});
+ if(PDF==='z'){var g={},ks=[];pend().forEach(function(x){if(!g[x.t.id]){g[x.t.id]={t:x.t,a:[]};ks.push(x.t.id)}g[x.t.id].a.push(x)});
+  $('pdG').innerHTML=ks.length?'<div class="mt" style="margin-bottom:8px">Repuestos cargados en las órdenes que todavía no están en ningún pedido.</div>'+ks.map(function(k){var G=g[k];return '<div class="box"><b>'+(G.t.ot?fmt(G.t.ot)+' · ':'')+esc(G.t.titulo)+'</b>'+G.a.map(function(x){return '<div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:8px"><b>'+esc(x.p.n)+'</b>'+(x.p.d?' · '+esc(x.p.d):'')+' · ×'+esc(x.p.q)+'<div class="mt">'+(x.p.sol?'Pidió '+esc(x.p.sol)+(x.p.solFec?' · '+esc(dmy(String(x.p.solFec).slice(0,10))):''):'Cargado en la orden')+'</div><div style="margin-top:4px">'+(x.p.dec==='comprar'?chp('#E08A2E','Comprar'):chp('#D6B85F','Por decidir'))+'</div></div>'}).join('')+'</div>'}).join('')+'<div class="ac"><button class="btn" id="pdA" style="width:100%">Armar pedido con estos repuestos</button></div>':'<div class="em">No hay repuestos por pedir.</div>';return}
  $('pdG').innerHTML=l.length?l.map(function(x){var n=(x.items||[]).length,r=(x.items||[]).filter(function(i){return i.lleg}).length,st=pedStat(x);return '<button class="act" data-pv="'+x.id+'" style="min-height:52px;margin-bottom:8px"><div><b>'+fmtP(x.num)+' · '+esc(x.tipo)+'</b><span class="d">'+esc(dmy(x.fecha))+' · '+n+(n===1?' ítem':' ítems')+' · '+esc(x.para)+'</span><span style="margin-top:6px;display:inline-block">'+(st==='k'?chp('#78AD8B','Completo'):st==='c'?chp('#D6B85F','Faltan '+(n-r)+' de '+n):chp('#D6B85F','Esperando · 0 de '+n))+'</span></div></button>'}).join(''):'<div class="em">'+(PDF==='p'?'No hay pedidos pendientes.':PDF==='c'?'No hay pedidos en curso.':'Todavía no hay pedidos completados.')+'</div>'}
 $('pdT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.ft)return;PDF=b.dataset.ft;renderPH()});
-$('pdX').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.px==='np')openNewPed();else if(b.dataset.px==='nr')openLG(recSin())});
+$('pdX').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.px==='nr')openLG(recSin())});
+$('pdG').addEventListener('click',function(e){if(e.target.id==='pdA')openNewPed()});
 $('pdG').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.pv)return;var q=peds.filter(function(x){return String(x.id)===b.dataset.pv})[0];if(q)openPV(q)});
 function openNewPed(){var w=me.nombre||'';
  setSel('pSo',CREADORES.concat(RESPONSABLES),w,'Seleccionar');setSel('pTp',PTIPOS,'','Seleccionar');$('pTpO').value='';$('lPtO').hidden=true;$('pUr').value='Normal';['pPa','pDe'].forEach(function(i){$(i).value=''});FB.p=[];phx('p');$('pMsg').textContent='';L.pitems=[];rows('pitems');PS={};renderPI();$('pp').hidden=false}
-$('bPed').onclick=function(){PDF='p';renderPH();$('pdl').hidden=false};
+$('bPed').onclick=function(){PDF=pend().length?'z':'p';renderPH();$('pdl').hidden=false};
 $('pdN').onclick=openNewPed;
 function nextPed(cb){nextCnt('ped',cb,$('pG'))}
 $('pG').onclick=function(){
