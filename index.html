@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.27 · 26/11/2026 22:21">
+<meta name="app-version" content="V2.28 · 26/11/2026 22:44">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -1786,11 +1786,12 @@ $('vL').addEventListener('click',function(e){
   fin(n);
  });
 });
-var DVID=null,DVAP=false;
+var DVID=null,DVAP=false,PGV=null;
+function dvTk(){return PGV&&PGV.id===DVID?PGV:tasks.filter(function(x){return x.id===DVID})[0]}
 var DVJ=null,DVD={t:0,d:0};
-function dvAuto(){var t=tasks.filter(function(x){return x.id===DVID})[0];if(!t||!DVJ)return;var sel=DVJ.filter(function(j){return DVS[j]}),nm=function(j){var p=t.pedir[j];return p.n+(p.d?' '+p.d:'')+' ×'+p.q};
+function dvAuto(){var t=dvTk();if(!t||!DVJ)return;var sel=DVJ.filter(function(j){return DVS[j]}),nm=function(j){var p=t.pedir[j];return p.n+(p.d?' '+p.d:'')+' ×'+p.q};
  if(!DVD.t)$('dvT').value=sel.length?(sel.length===1?'Instalar '+nm(sel[0]):'Instalar repuestos: '+sel.map(function(j){return t.pedir[j].n}).join(', ')):'';
- if(!DVD.d)$('dvDe').value=sel.length?'Instalar los repuestos recibidos para la '+fmt(t.ot)+' («'+t.titulo+'»): '+sel.map(nm).join(', ')+'.':''}
+ if(!DVD.d)$('dvDe').value=sel.length?'Instalar los repuestos recibidos '+(t.ot?'para la '+fmt(t.ot)+' («'+t.titulo+'»)':'del '+t.titulo)+': '+sel.map(nm).join(', ')+'.':''}
 var DVS={};
 var DVR=false;
 function openDv(t,ap,inst,rep){DVID=t.id;DVAP=ap;DVR=!!rep;DVJ=inst&&inst.length?inst.slice():null;DVD={t:0,d:0};DVS={};
@@ -1813,7 +1814,7 @@ $('dvX').onclick=function(){$('dvp').hidden=true};
 ['input','change'].forEach(function(ev){['dvRe','dvFe','dvEs'].forEach(function(i){$(i).addEventListener(ev,sumDv)})});
 $('dvIL').addEventListener('change',function(e){var j=e.target.dataset.dj2;if(j!=null){DVS[j]=e.target.checked;dvAuto()}});
 $('dvT').addEventListener('input',function(){DVD.t=1});$('dvDe').addEventListener('input',function(){DVD.d=1});
-$('dvOk').onclick=function(){var t=tasks.filter(function(x){return x.id===DVID})[0];if(!t||!me||me.rol!=='supervisor')return;
+$('dvOk').onclick=function(){var t=dvTk();if(!t||!me||me.rol!=='supervisor')return;
  if(!need([['dvT','Título'],['dvDe','Detalle de tarea'],['dvRe','Responsable'],['dvFe','Fecha'],['dvTu','Turno'],['dvEs','Tiempo estimado',1]]))return;
  var selJ=DVJ?DVJ.filter(function(j){return DVS[j]&&t.pedir[j]&&t.pedir[j].lleg&&!t.pedir[j].inst}):[];
  if(DVJ&&!selJ.length){warn('Por favor, elija al menos un repuesto para instalar.');return}
@@ -1825,7 +1826,8 @@ $('dvOk').onclick=function(){var t=tasks.filter(function(x){return x.id===DVID})
   if(res!==rv)notify(res,fmt(n)+' fue reprogramada por '+rv+' a partir de '+fmt(t.ot)+': '+tit);
   bt.disabled=false;$('dvp').hidden=true;render();renderV();msg('Se reprogramó como '+fmt(n))});return}
  nextOT(function(n){
-  saveTask({id:Date.now(),ot:n,titulo:tit,tipo:tp,equipo:$('dvEq').value.trim(),parte:$('dvPa').value.trim(),sub:'',area:$('dvAr').value.trim(),resp:res,contr:false,contrNom:'',detalle:$('dvDe').value.trim(),prio:$('dvPr').value,estado:'pendiente',fecha:$('dvFe').value,est:(+$('dvEs').value)/60,real:'',turno:$('dvTu').value,horaFalla:'',horaCarga:hhmm(),parts:DVJ?selJ.map(function(j){var q=t.pedir[j];return{n:q.n,d:q.d||'',q:q.q}}):[],pedir:[],fb:'',fotos:[],cre:rv,derivDe:t.ot,derivTit:t.titulo});
+  saveTask({id:Date.now(),ot:n,titulo:tit,tipo:tp,equipo:$('dvEq').value.trim(),parte:$('dvPa').value.trim(),sub:'',area:$('dvAr').value.trim(),resp:res,contr:false,contrNom:'',detalle:$('dvDe').value.trim(),prio:$('dvPr').value,estado:'pendiente',fecha:$('dvFe').value,est:(+$('dvEs').value)/60,real:'',turno:$('dvTu').value,horaFalla:'',horaCarga:hhmm(),parts:DVJ?selJ.map(function(j){var q=t.pedir[j];return{n:q.n,d:q.d||'',q:q.q}}):[],pedir:[],fb:'',fotos:[],cre:rv,derivDe:t.ot||'',derivTit:t.titulo});
+  if(DVJ&&t.pg){var pp=t.pg;selJ.forEach(function(j){pp.items[t.pedir[j]._k].inst=n});setDoc(doc(fdb,'pedidos',String(pp.id)),pp).catch(dbErr);PGV=null;bt.disabled=false;$('dvp').hidden=true;render();renderPH();if(!$('pv').hidden)openPV(pp);msg('Se planificó '+fmt(n));return}
   if(DVJ){selJ.forEach(function(j){t.pedir[j].inst=n});saveTask(t);if(res!==rv)notify(res,fmt(n)+' fue planificada por '+rv+' para instalar repuestos de '+fmt(t.ot)+': '+tit);bt.disabled=false;$('dvp').hidden=true;render();if(!$('vp').hidden)renderV();if(!$('lgp').hidden)drawLG();msg('Se planificó '+fmt(n));return}
   var h=(t.hist||[]).slice();
   if(DVAP){h.push({rev:'aprobada',por:rv,fec:ahora,com:'',nueva:''});t.rev='aprobada';t.revPor=rv;t.revFec=ahora;t.revCom=''}
@@ -1999,6 +2001,10 @@ $('piOT').addEventListener('change',function(e){if(e.target.dataset.ps){PS[e.tar
 $('piL').addEventListener('input',pcount);$('piL').addEventListener('click',function(){setTimeout(pcount,0)});$('pp').addEventListener('click',function(e){if(e.target.dataset&&e.target.dataset.add==='pitems')setTimeout(pcount,0)});
 var PDF='z',PFREE=false;
 function pedStat(p){var n=(p.items||[]).length,r=(p.items||[]).filter(function(x){return x.lleg}).length;return n&&r===n?'k':r?'c':'p'}
+function pedLib(p){return (p.items||[]).map(function(i,k){return{i:i,k:k}}).filter(function(x){return x.i.lleg&&!x.i.ot&&!x.i.inst})}
+function openPG(p){var L2=pedLib(p);if(!L2.length){warn('No hay ítems recibidos para instalar.');return}
+ PGV={id:'pg'+p.id,pg:p,ot:'',titulo:'Pedido '+fmtP(p.num),fb:'',equipo:'',parte:'',area:'',pedir:L2.map(function(x){return{n:x.i.n,d:x.i.d||'',q:x.i.q,lleg:true,_k:x.k}})};
+ openDv(PGV,false,PGV.pedir.map(function(_,j){return j}))}
 function pedSin(p){return recSin().filter(function(x){return x.t.pedir[x.j].ped===p.num})}
 function recSin(){var o=[];tasks.forEach(function(t){pend2(t).forEach(function(j){o.push({t:t,j:j})})});return o}
 function renderPH(){if(!$('pdG'))return;
@@ -2009,9 +2015,9 @@ function renderPH(){if(!$('pdG'))return;
  var l=all.filter(function(x){return PDF==='k'?pedStat(x)==='k':pedStat(x)!=='k'});
  if(PDF==='z'){var g={},ks=[];pend().forEach(function(x){if(!g[x.t.id]){g[x.t.id]={t:x.t,a:[]};ks.push(x.t.id)}g[x.t.id].a.push(x)});
   $('pdG').innerHTML=ks.length?'<div class="mt" style="margin-bottom:8px">Repuestos cargados en las órdenes que todavía no están en ningún pedido.</div>'+ks.map(function(k){var G=g[k];return '<div class="box"><b>'+(G.t.ot?fmt(G.t.ot)+' · ':'')+esc(G.t.titulo)+'</b>'+G.a.map(function(x){return '<div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:8px"><b>'+esc(x.p.n)+'</b>'+(x.p.d?' · '+esc(x.p.d):'')+' · ×'+esc(x.p.q)+'<div class="mt">'+(x.p.sol?'Pidió '+esc(x.p.sol)+(x.p.solFec?' · '+esc(dmy(String(x.p.solFec).slice(0,10))):''):'Cargado en la orden')+'</div><div style="margin-top:4px">'+(x.p.dec==='comprar'?chp('#E08A2E','Comprar'):chp('#D6B85F','Por decidir'))+'</div></div>'}).join('')+'</div>'}).join('')+'<div class="ac"><button class="btn" id="pdA" style="width:100%">Armar pedido con estos repuestos</button></div>':'<div class="em">No hay repuestos pendientes de pedir.</div>';return}
- $('pdG').innerHTML=l.length?l.map(function(x){var n=(x.items||[]).length,r=(x.items||[]).filter(function(i){return i.lleg}).length,st=pedStat(x),sin=pedSin(x);return '<div style="margin-bottom:8px"><button class="act" data-pv="'+x.id+'" style="min-height:52px;margin-bottom:0"><div><b>'+fmtP(x.num)+' · '+esc(x.tipo)+'</b><span class="d">'+esc(dmy(x.fecha))+' · '+n+(n===1?' ítem':' ítems')+' · '+esc(x.para)+'</span><span style="margin-top:6px;display:inline-block">'+(st==='k'?chp('#78AD8B','Llegó todo · '+r+' de '+n):st==='c'?chp('#D6B85F','Faltan '+(n-r)+' de '+n):chp('#D6B85F','No llegó nada · 0 de '+n))+(sin.length?' '+chp('#78AD8B','Recibidos sin instalar: '+sin.length):'')+'</span></div></button>'+(sin.length?'<button class="btn g s" data-pl="'+x.id+'" style="width:100%;margin-top:6px">Generar OT con lo recibido</button>':'')+'</div>'}).join(''):'<div class="em">'+(PDF==='k'?'Todavía no hay pedidos completados.':'No hay pedidos en proceso.')+'</div>'}
+ $('pdG').innerHTML=l.length?l.map(function(x){var n=(x.items||[]).length,r=(x.items||[]).filter(function(i){return i.lleg}).length,st=pedStat(x),sin=pedSin(x),lib=pedLib(x);return '<div style="margin-bottom:8px"><button class="act" data-pv="'+x.id+'" style="min-height:52px;margin-bottom:0"><div><b>'+fmtP(x.num)+' · '+esc(x.tipo)+'</b><span class="d">'+esc(dmy(x.fecha))+' · '+n+(n===1?' ítem':' ítems')+' · '+esc(x.para)+'</span><span style="margin-top:6px;display:inline-block">'+(st==='k'?chp('#78AD8B','Llegó todo · '+r+' de '+n):st==='c'?chp('#D6B85F','Faltan '+(n-r)+' de '+n):chp('#D6B85F','No llegó nada · 0 de '+n))+(sin.length+lib.length?' '+chp('#78AD8B','Recibidos sin instalar: '+(sin.length+lib.length)):'')+'</span></div></button>'+(sin.length+lib.length?'<button class="btn g s" data-pl="'+x.id+'" style="width:100%;margin-top:6px">Generar OT con lo recibido</button>':'')+'</div>'}).join(''):'<div class="em">'+(PDF==='k'?'Todavía no hay pedidos completados.':'No hay pedidos en proceso.')+'</div>'}
 $('pdT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.ft)return;PDF=b.dataset.ft;renderPH()});
-$('pdG').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.pl)return;var q=peds.filter(function(x){return String(x.id)===b.dataset.pl})[0];if(q)openLG(pedSin(q))});
+$('pdG').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.pl)return;var q=peds.filter(function(x){return String(x.id)===b.dataset.pl})[0];if(!q)return;var a=pedSin(q),l=pedLib(q);if(a.length&&l.length)openPV(q);else if(l.length)openPG(q);else openLG(a)});
 $('pdG').addEventListener('click',function(e){if(e.target.id==='pdA')openNewPed(false)});
 $('pdG').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.pv)return;var q=peds.filter(function(x){return String(x.id)===b.dataset.pv})[0];if(q)openPV(q)});
 function openNewPed(free){PFREE=!!free;$('piWr').hidden=PFREE;$('pHt').hidden=PFREE;$('piOs').innerHTML=PFREE?'Ítems del pedido':'Otros ítems <small>(que no están en una orden)</small>';var w=me.nombre||'';
@@ -2038,7 +2044,7 @@ $('pG').onclick=function(){
 };
 var pvCur=null;
 function tItem(t,p,i,rec){var j=(t.pedir||[]).findIndex(function(x){return x.ped===p.num&&!!x.lleg===!!rec&&String(x.n)===String(i.n)&&String(x.d||'')===String(i.d||'')&&String(x.q)===String(i.q)});return j}
-function undRec(p,k){var i=p.items[k];if(!i||!i.lleg)return;var t=i.ot?tasks.filter(function(x){return String(x.ot)===String(i.ot)})[0]:null;
+function undRec(p,k){var i=p.items[k];if(!i||!i.lleg)return;if(i.inst){warn('Ya se creó la OT de instalación ('+fmt(i.inst)+'). No se puede deshacer.');return}var t=i.ot?tasks.filter(function(x){return String(x.ot)===String(i.ot)})[0]:null;
  if(t){var j=tItem(t,p,i,true);if(j>=0){var q=t.pedir[j];delete q.lleg;delete q.llegPor;delete q.llegFec;saveTask(t)}}
  delete i.lleg;delete i.llegFec;delete i.llegPor;setDoc(doc(fdb,'pedidos',String(p.id)),p).catch(dbErr);openPV(p);render();renderPH();msg('Se quitó «Recibido»')}
 function delPed(p){
@@ -2099,14 +2105,16 @@ function openPV(p){
  if((p.fotos||[]).length)h+='<div class="fl">'+p.fotos.map(function(x){return '<img class="im" alt="Foto" src="'+fsrc(x)+'">'}).join('')+'</div>';
  var cor=me&&me.rol==='supervisor',tot=(p.items||[]).length,rc=(p.items||[]).filter(function(i){return i.lleg}).length;
  h+='</div><div style="margin:8px 0">'+(tot&&rc===tot?chp('#78AD8B','Completo'):rc?chp('#D6B85F','Faltan '+(tot-rc)+' de '+tot):chp('#D6B85F','Esperando · 0 de '+tot))+'</div>';
- h+='<div class="box"><table><tr><th>Ítem</th><th>OT</th><th>Cant.</th><th>Estado</th></tr>'+(p.items||[]).map(function(i,k){return '<tr><td>'+esc(i.n)+(i.d?'<br><small>'+esc(i.d)+'</small>':'')+'</td><td>'+(i.ot?String(i.ot).padStart(4,'0'):'—')+'</td><td>'+esc(i.q)+'</td><td>'+(i.lleg?chp('#78AD8B','Recibido'+(i.llegFec?' · '+dmy(String(i.llegFec).slice(0,10)):''))+(cor?'<br><button class="btn g s" data-pm="und" data-k="'+k+'" style="margin-top:4px;min-height:32px;padding:4px 10px">Deshacer</button>':''):(cor?'<button class="btn s" data-pm="rec" data-k="'+k+'" style="background:#78AD8B;min-height:40px">Recibido</button>':'Esperando'))+'</td></tr>'}).join('')+'</table></div>';
+ h+='<div class="box"><table><tr><th>Ítem</th><th>OT</th><th>Cant.</th><th>Estado</th></tr>'+(p.items||[]).map(function(i,k){return '<tr><td>'+esc(i.n)+(i.d?'<br><small>'+esc(i.d)+'</small>':'')+'</td><td>'+(i.ot?String(i.ot).padStart(4,'0'):'—')+'</td><td>'+esc(i.q)+'</td><td>'+(i.lleg?chp('#78AD8B','Recibido'+(i.llegFec?' · '+dmy(String(i.llegFec).slice(0,10)):''))+(i.inst?'<div class="mt">Se instala en '+fmt(i.inst)+'</div>':'')+(cor&&!i.inst?'<br><button class="btn g s" data-pm="und" data-k="'+k+'" style="margin-top:4px;min-height:32px;padding:4px 10px">Deshacer</button>':''):(cor?'<button class="btn s" data-pm="rec" data-k="'+k+'" style="background:#78AD8B;min-height:40px">Recibido</button>':'Esperando'))+'</td></tr>'}).join('')+'</table></div>';
  var sin=[];(p.items||[]).forEach(function(i){if(!i.lleg||!i.ot)return;var t=tasks.filter(function(x){return String(x.ot)===String(i.ot)})[0];if(!t)return;var j=tItem(t,p,i,true);if(j>=0&&!t.pedir[j].inst)sin.push({t:t,j:j})});
  if(cor&&sin.length)h+='<div class="box"><b>Recibido sin instalar: '+sin.length+(sin.length===1?' repuesto':' repuestos')+'</b><div class="mt" style="margin:4px 0 8px">Si hace falta instalarlo, cree la OT. No se crea nada hasta que usted confirme.</div><button class="btn s" data-pm="inst">Crear OT para instalar</button></div>';
+ var lb=pedLib(p);if(cor&&lb.length)h+='<div class="box"><b>Recibido sin instalar: '+lb.length+(lb.length===1?' ítem':' ítems')+' (sin orden)</b><div class="mt" style="margin:4px 0 8px">Si hace falta instalarlo, genere la OT. No se crea nada hasta que usted confirme.</div><button class="btn s" data-pm="pg">Generar OT con lo recibido</button></div>';
  $('pvB').innerHTML=h;$('pvE').style.display=cor?'':'none';$('pvDW').style.display=cor?'':'none';$('pv').hidden=false;
 }
 $('pvB').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.pm||!pvCur||!me||me.rol!=='supervisor')return;
  var p=pvCur;
  if(b.dataset.pm==='und'){undRec(p,+b.dataset.k);return}
+ if(b.dataset.pm==='pg'){openPG(p);return}
  if(b.dataset.pm==='inst'){var f=[];(p.items||[]).forEach(function(i){if(!i.lleg||!i.ot)return;var t=tasks.filter(function(x){return String(x.ot)===String(i.ot)})[0];if(!t)return;var j=tItem(t,p,i,true);if(j>=0)f.push({t:t,j:j})});if(!openLG(f))warn('No hay repuestos recibidos para instalar.');return}
  if(b.dataset.pm!=='rec')return;
  var k=+b.dataset.k,i=p.items[k];if(!i||i.lleg)return;
