@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.26 · 26/11/2026 20:57">
+<meta name="app-version" content="V2.27 · 26/11/2026 22:21">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -140,7 +140,7 @@ body{background:#fff}
 @media(min-width:1000px){.w{max-width:1180px}#nav .ni{max-width:1180px}#err,#okm,#upd{max-width:1156px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #lgn{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;display:flex;align-items:center;justify-content:center;padding:20px}#lgn[hidden]{display:none}#lgn .bx{width:100%;max-width:380px;margin:0}#lgn h1{margin:8px 0 4px;font-size:26px}#lgM{color:#F0A8A0;min-height:22px;font-size:14px;margin-top:6px}
-.ftb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.ftb button{border:1px solid var(--ln);background:transparent;color:var(--mu);border-radius:9px;padding:10px 4px;font-weight:700;font-size:13px;min-height:44px;cursor:pointer}.ftb button.on{background:#E08A2E22;border-color:var(--ac);color:var(--ac)}.bnr{display:block;width:100%;text-align:left;background:#E08A2E18;border:1px solid var(--ac);border-radius:12px;padding:11px;margin-bottom:10px;color:var(--ink);font-size:14px;cursor:pointer}.bnr small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.ftb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}#pdT{grid-template-columns:repeat(3,1fr)}#pdT button{font-size:12px}.ftb button{border:1px solid var(--ln);background:transparent;color:var(--mu);border-radius:9px;padding:10px 4px;font-weight:700;font-size:13px;min-height:44px;cursor:pointer}.ftb button.on{background:#E08A2E22;border-color:var(--ac);color:var(--ac)}.bnr{display:block;width:100%;text-align:left;background:#E08A2E18;border:1px solid var(--ac);border-radius:12px;padding:11px;margin-bottom:10px;color:var(--ink);font-size:14px;cursor:pointer}.bnr small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -557,7 +557,7 @@ body{background:#fff}
 <div class="pan" id="pp" hidden>
 <button class="bk" data-bk="pp">‹ Volver</button>
 <h2>Realizar pedido</h2>
-<div class="mt" style="margin-bottom:12px">Indique para qué es el pedido y qué se necesita. Pueden sumarse los repuestos a pedir que ya están cargados en las órdenes.</div>
+<div class="mt" style="margin-bottom:12px">Indique para qué es el pedido y qué se necesita.<span id="pHt"> Pueden sumarse los repuestos a pedir que ya están cargados en las órdenes.</span></div>
 <div class="lgq"><b class="rq">*</b> Obligatorio.</div>
 <div class="g2"><label>Solicita <b class="rq">*</b><select id="pSo"></select></label><label>Urgencia <b class="rq">*</b><select id="pUr"><option>Normal</option><option>Urgente</option></select></label></div>
 <label>Tipo de pedido <b class="rq">*</b><select id="pTp"></select></label>
@@ -568,9 +568,9 @@ body{background:#fff}
 <div class="fb"><label class="btn g s">Tomar foto<input type="file" id="pFc" data-ph="p" accept="image/*" capture="environment"></label><label class="btn g s">Elegir de la galería<input type="file" id="pFo" data-ph="p" accept="image/*" multiple></label></div>
 <div id="pMsg" role="status"></div>
 <div class="ph" id="pPh"></div>
-<div class="sec">Repuestos a pedir de las órdenes</div>
-<div id="piOT"></div>
-<div class="sec">Otros ítems <small>(que no están en una orden)</small></div>
+<div id="piWr"><div class="sec">Repuestos a pedir de las órdenes</div>
+<div id="piOT"></div></div>
+<div class="sec" id="piOs">Otros ítems <small>(que no están en una orden)</small></div>
 <div id="piL"></div>
 <button class="btn g s" data-add="pitems">Agregar ítem</button>
 <div class="mt" id="pCnt" style="margin-top:10px"></div>
@@ -1989,7 +1989,7 @@ $('cS').onclick=function(){
 };
 /* --- pedidos --- */
 function pend(){var o=[];tasks.forEach(function(t){(t.pedir||[]).forEach(function(p,i){if(aPed(p))o.push({t:t,i:i,p:p})})});return o}
-function pcount(){var s=pend().filter(function(x){return PS[x.t.id+'|'+x.i]!==false}).length+okp(L.pitems).length;$('pCnt').textContent=s+(s===1?' ítem seleccionado':' ítems seleccionados')}
+function pcount(){var s=(PFREE?0:pend().filter(function(x){return PS[x.t.id+'|'+x.i]!==false}).length)+okp(L.pitems).length;$('pCnt').textContent=s+(s===1?' ítem seleccionado':' ítems seleccionados')}
 function renderPI(){
  var g={},ks=[];pend().forEach(function(x){if(!g[x.t.id]){g[x.t.id]={t:x.t,a:[]};ks.push(x.t.id)}g[x.t.id].a.push(x)});
  $('piOT').innerHTML=ks.length?ks.map(function(k){var G=g[k];return '<div class="box"><div class="lb" style="margin-top:0">'+(G.t.ot?fmt(G.t.ot)+' · ':'')+esc(G.t.titulo)+'</div>'+G.a.map(function(x){var key=G.t.id+'|'+x.i;if(PS[key]===undefined)PS[key]=true;return '<label class="ck"><input type="checkbox" data-ps="'+key+'"'+(PS[key]?' checked':'')+'> '+esc(x.p.n)+(x.p.d?' · '+esc(x.p.d):'')+' <b>× '+esc(x.p.q)+'</b></label>'}).join('')+'</div>'}).join(''):'<div class="em">No hay repuestos a pedir cargados en las órdenes.</div>';
@@ -1997,31 +1997,31 @@ function renderPI(){
 }
 $('piOT').addEventListener('change',function(e){if(e.target.dataset.ps){PS[e.target.dataset.ps]=e.target.checked;pcount()}});
 $('piL').addEventListener('input',pcount);$('piL').addEventListener('click',function(){setTimeout(pcount,0)});$('pp').addEventListener('click',function(e){if(e.target.dataset&&e.target.dataset.add==='pitems')setTimeout(pcount,0)});
-var PDF='p';
+var PDF='z',PFREE=false;
 function pedStat(p){var n=(p.items||[]).length,r=(p.items||[]).filter(function(x){return x.lleg}).length;return n&&r===n?'k':r?'c':'p'}
+function pedSin(p){return recSin().filter(function(x){return x.t.pedir[x.j].ped===p.num})}
 function recSin(){var o=[];tasks.forEach(function(t){pend2(t).forEach(function(j){o.push({t:t,j:j})})});return o}
 function renderPH(){if(!$('pdG'))return;
- var all=peds.slice().sort(function(a,b){return b.num-a.num}),c={p:0,c:0,k:0};all.forEach(function(x){c[pedStat(x)]++});
- var np=pend().length,nr=recSin().length;
- $('pdX').innerHTML=(nr?'<button class="bnr" data-px="nr" style="border-color:#78AD8B;background:#78AD8B18"><b>Recibidos sin instalar: '+nr+(nr===1?' repuesto':' repuestos')+'</b><small>Toque para crear la OT de instalación si hace falta.</small></button>':'');
- c.z=np;
- $('pdT').innerHTML=[['z','Por pedir'],['p','Pendientes'],['c','En curso'],['k','Completados']].map(function(x){return '<button data-ft="'+x[0]+'"'+(PDF===x[0]?' class="on"':'')+'>'+x[1]+' · '+c[x[0]]+'</button>'}).join('');
- var l=all.filter(function(x){return pedStat(x)===PDF});
+ var all=peds.slice().sort(function(a,b){return b.num-a.num}),c={e:0,k:0};all.forEach(function(x){c[pedStat(x)==='k'?'k':'e']++});
+ var np=pend().length;c.z=np;$('pdX').innerHTML='';
+ if(PDF==='p'||PDF==='c')PDF='e';
+ $('pdT').innerHTML=[['z','Pendiente'],['e','En proceso'],['k','Completado']].map(function(x){return '<button data-ft="'+x[0]+'"'+(PDF===x[0]?' class="on"':'')+'>'+x[1]+' · '+c[x[0]]+'</button>'}).join('');
+ var l=all.filter(function(x){return PDF==='k'?pedStat(x)==='k':pedStat(x)!=='k'});
  if(PDF==='z'){var g={},ks=[];pend().forEach(function(x){if(!g[x.t.id]){g[x.t.id]={t:x.t,a:[]};ks.push(x.t.id)}g[x.t.id].a.push(x)});
-  $('pdG').innerHTML=ks.length?'<div class="mt" style="margin-bottom:8px">Repuestos cargados en las órdenes que todavía no están en ningún pedido.</div>'+ks.map(function(k){var G=g[k];return '<div class="box"><b>'+(G.t.ot?fmt(G.t.ot)+' · ':'')+esc(G.t.titulo)+'</b>'+G.a.map(function(x){return '<div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:8px"><b>'+esc(x.p.n)+'</b>'+(x.p.d?' · '+esc(x.p.d):'')+' · ×'+esc(x.p.q)+'<div class="mt">'+(x.p.sol?'Pidió '+esc(x.p.sol)+(x.p.solFec?' · '+esc(dmy(String(x.p.solFec).slice(0,10))):''):'Cargado en la orden')+'</div><div style="margin-top:4px">'+(x.p.dec==='comprar'?chp('#E08A2E','Comprar'):chp('#D6B85F','Por decidir'))+'</div></div>'}).join('')+'</div>'}).join('')+'<div class="ac"><button class="btn" id="pdA" style="width:100%">Armar pedido con estos repuestos</button></div>':'<div class="em">No hay repuestos por pedir.</div>';return}
- $('pdG').innerHTML=l.length?l.map(function(x){var n=(x.items||[]).length,r=(x.items||[]).filter(function(i){return i.lleg}).length,st=pedStat(x);return '<button class="act" data-pv="'+x.id+'" style="min-height:52px;margin-bottom:8px"><div><b>'+fmtP(x.num)+' · '+esc(x.tipo)+'</b><span class="d">'+esc(dmy(x.fecha))+' · '+n+(n===1?' ítem':' ítems')+' · '+esc(x.para)+'</span><span style="margin-top:6px;display:inline-block">'+(st==='k'?chp('#78AD8B','Completo'):st==='c'?chp('#D6B85F','Faltan '+(n-r)+' de '+n):chp('#D6B85F','Esperando · 0 de '+n))+'</span></div></button>'}).join(''):'<div class="em">'+(PDF==='p'?'No hay pedidos pendientes.':PDF==='c'?'No hay pedidos en curso.':'Todavía no hay pedidos completados.')+'</div>'}
+  $('pdG').innerHTML=ks.length?'<div class="mt" style="margin-bottom:8px">Repuestos cargados en las órdenes que todavía no están en ningún pedido.</div>'+ks.map(function(k){var G=g[k];return '<div class="box"><b>'+(G.t.ot?fmt(G.t.ot)+' · ':'')+esc(G.t.titulo)+'</b>'+G.a.map(function(x){return '<div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:8px"><b>'+esc(x.p.n)+'</b>'+(x.p.d?' · '+esc(x.p.d):'')+' · ×'+esc(x.p.q)+'<div class="mt">'+(x.p.sol?'Pidió '+esc(x.p.sol)+(x.p.solFec?' · '+esc(dmy(String(x.p.solFec).slice(0,10))):''):'Cargado en la orden')+'</div><div style="margin-top:4px">'+(x.p.dec==='comprar'?chp('#E08A2E','Comprar'):chp('#D6B85F','Por decidir'))+'</div></div>'}).join('')+'</div>'}).join('')+'<div class="ac"><button class="btn" id="pdA" style="width:100%">Armar pedido con estos repuestos</button></div>':'<div class="em">No hay repuestos pendientes de pedir.</div>';return}
+ $('pdG').innerHTML=l.length?l.map(function(x){var n=(x.items||[]).length,r=(x.items||[]).filter(function(i){return i.lleg}).length,st=pedStat(x),sin=pedSin(x);return '<div style="margin-bottom:8px"><button class="act" data-pv="'+x.id+'" style="min-height:52px;margin-bottom:0"><div><b>'+fmtP(x.num)+' · '+esc(x.tipo)+'</b><span class="d">'+esc(dmy(x.fecha))+' · '+n+(n===1?' ítem':' ítems')+' · '+esc(x.para)+'</span><span style="margin-top:6px;display:inline-block">'+(st==='k'?chp('#78AD8B','Llegó todo · '+r+' de '+n):st==='c'?chp('#D6B85F','Faltan '+(n-r)+' de '+n):chp('#D6B85F','No llegó nada · 0 de '+n))+(sin.length?' '+chp('#78AD8B','Recibidos sin instalar: '+sin.length):'')+'</span></div></button>'+(sin.length?'<button class="btn g s" data-pl="'+x.id+'" style="width:100%;margin-top:6px">Generar OT con lo recibido</button>':'')+'</div>'}).join(''):'<div class="em">'+(PDF==='k'?'Todavía no hay pedidos completados.':'No hay pedidos en proceso.')+'</div>'}
 $('pdT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.ft)return;PDF=b.dataset.ft;renderPH()});
-$('pdX').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.px==='nr')openLG(recSin())});
-$('pdG').addEventListener('click',function(e){if(e.target.id==='pdA')openNewPed()});
+$('pdG').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.pl)return;var q=peds.filter(function(x){return String(x.id)===b.dataset.pl})[0];if(q)openLG(pedSin(q))});
+$('pdG').addEventListener('click',function(e){if(e.target.id==='pdA')openNewPed(false)});
 $('pdG').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.pv)return;var q=peds.filter(function(x){return String(x.id)===b.dataset.pv})[0];if(q)openPV(q)});
-function openNewPed(){var w=me.nombre||'';
+function openNewPed(free){PFREE=!!free;$('piWr').hidden=PFREE;$('pHt').hidden=PFREE;$('piOs').innerHTML=PFREE?'Ítems del pedido':'Otros ítems <small>(que no están en una orden)</small>';var w=me.nombre||'';
  setSel('pSo',CREADORES.concat(RESPONSABLES),w,'Seleccionar');setSel('pTp',PTIPOS,'','Seleccionar');$('pTpO').value='';$('lPtO').hidden=true;$('pUr').value='Normal';['pPa','pDe'].forEach(function(i){$(i).value=''});FB.p=[];phx('p');$('pMsg').textContent='';L.pitems=[];rows('pitems');PS={};renderPI();$('pp').hidden=false}
-$('bPed').onclick=function(){PDF=pend().length?'z':'p';renderPH();$('pdl').hidden=false};
-$('pdN').onclick=openNewPed;
+$('bPed').onclick=function(){PDF=pend().length?'z':'e';renderPH();$('pdl').hidden=false};
+$('pdN').onclick=function(){openNewPed(true)};
 function nextPed(cb){nextCnt('ped',cb,$('pG'))}
 $('pG').onclick=function(){
  if(!need([['pSo','Solicita'],['pTp','Tipo de pedido']].concat($('pTp').value==='Otro'?[['pTpO','Qué es el pedido (Otro)']]:[]).concat([['pPa','Para qué es el pedido'],['pDe','Detalle']])))return;
- var sel=pend().filter(function(x){return PS[x.t.id+'|'+x.i]!==false}),man=okp(L.pitems);
+ var sel=PFREE?[]:pend().filter(function(x){return PS[x.t.id+'|'+x.i]!==false}),man=okp(L.pitems);
  if(!sel.length&&!man.length){warn('Por favor, seleccione o agregue al menos un ítem.');return}
  if(JSON.stringify(FB.p).length>900000){warn('Las fotos ocupan demasiado espacio: quite alguna.');return}
  try{localStorage.setItem('mant-ps',$('pSo').value)}catch(e){}
