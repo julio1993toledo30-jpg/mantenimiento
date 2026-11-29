@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.37 · 29/11/2026 17:05">
+<meta name="app-version" content="V2.38 · 29/11/2026 16:45">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -306,6 +306,7 @@ body{background:#fff}
 <label>Intercambia turno con <small class="op">opcional: si cambian dos técnicos entre sí</small><select id="tCs"></select></label>
 <div id="tSw" class="mt" style="margin:4px 0 8px" hidden></div>
 <div class="g2"><label>Turno nuevo <b class="rq" id="tCr">*</b><select id="tCn"><option value="">Seleccionar</option><option>Mañana</option><option>Tarde</option><option>Noche</option><option>No trabaja</option></select></label><label>Desde el día <b class="rq">*</b><input type="date" id="tCd"></label></div>
+<label>Hasta el día <span class="mt">opcional: si queda vacío, vale hasta el final de la semana</span><input type="date" id="tCh"></label>
 <label>Motivo <b class="rq">*</b><input id="tCm" placeholder="Ej.: cubre licencia"></label>
 <div class="ac"><button class="btn s" id="tCg">Registrar cambio</button></div></div>
 <div id="tHi"></div>
@@ -1166,7 +1167,7 @@ $('fL').addEventListener('click',function(e){var b=e.target.closest('button');if
 var TUR={sem:{},cambios:[]},turReady=false,twk='';
 function monOf(f){var d=new Date(f+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return dstr(d)}
 function addD(f,n){var d=new Date(f+'T12:00:00');d.setDate(d.getDate()+n);return dstr(d)}
-function turnoTec(r,f){var w=monOf(f),b=(TUR.sem[w]||{})[r]||'',c=(TUR.cambios||[]).filter(function(x){return x.tec===r&&monOf(x.desde)===w&&x.desde<=f}).sort(function(a,b){return String(a.en).localeCompare(String(b.en))});return c.length?c[c.length-1].turno:b}
+function turnoTec(r,f){var w=monOf(f),b=(TUR.sem[w]||{})[r]||'',c=(TUR.cambios||[]).filter(function(x){return x.tec===r&&monOf(x.desde)===w&&x.desde<=f&&(!x.hasta||f<=x.hasta)}).sort(function(a,b){return String(a.en).localeCompare(String(b.en))});return c.length?c[c.length-1].turno:b}
 function metaTec(r,f){var tr=turnoTec(r,f);if(tr==='No trabaja')return 0;if(tr&&trab(f).indexOf(tr)<0)return 0;return metaDia(f)}
 function semPlan(w){return !!(TUR.sem[w]&&Object.keys(TUR.sem[w]).length)}
 function aviso(){var el=$('tAv');if(!el)return;if(!me||me.rol!=='supervisor'||!turReady){el.innerHTML='';$('tPend').innerHTML='';return}
@@ -1180,23 +1181,23 @@ function renderTu(){
  var cur=TUR.sem[w]||{},op=['','Mañana','Tarde','Noche','No trabaja'];
  $('tRows').innerHTML=RESPONSABLES.map(function(r){return '<div class="rl"><b>'+esc(r)+'</b><select class="vs" data-tc="'+esc(r)+'" style="max-width:150px">'+op.map(function(o){return '<option value="'+o+'"'+(cur[r]===o?' selected':'')+'>'+(o||'Elegir')+'</option>'}).join('')+'</select></div>'}).join('');
  $('tCt').innerHTML='<option value="">Seleccionar</option>'+RESPONSABLES.map(function(r){return '<option>'+esc(r)+'</option>'}).join('');$('tCs').innerHTML='<option value="">No, solo cambia este técnico</option>'+RESPONSABLES.map(function(r){return '<option>'+esc(r)+'</option>'}).join('');swInfo();
- $('tCd').min=w;$('tCd').max=addD(w,6);
+ $('tCd').min=w;$('tCd').max=addD(w,6);$('tCh').min=w;$('tCh').max=addD(w,6);
  var hi=(TUR.cambios||[]).filter(function(x){return monOf(x.desde)===w}).sort(function(a,b){return String(b.en).localeCompare(String(a.en))});
- $('tHi').innerHTML=hi.length?'<div class="box"><b>Cambios de esta semana</b>'+hi.map(function(x){return '<div class="det" style="margin-top:8px">'+esc(dmy(x.desde)+' · '+x.tec+': '+(x.de||'—')+' → '+x.turno+' · '+x.mot)+'<div class="mt">Registró '+esc(x.por)+' · '+esc(dmy(String(x.en).slice(0,10))+' '+String(x.en).slice(11,16))+'</div></div>'}).join('')+'</div>':''}
+ $('tHi').innerHTML=hi.length?'<div class="box"><b>Cambios de esta semana</b>'+hi.map(function(x){return '<div class="det" style="margin-top:8px">'+esc((x.hasta&&x.hasta!==x.desde?dmy(x.desde)+' al '+dmy(x.hasta):dmy(x.desde))+' · '+x.tec+': '+(x.de||'—')+' → '+x.turno+' · '+x.mot)+'<div class="mt">Registró '+esc(x.por)+' · '+esc(dmy(String(x.en).slice(0,10))+' '+String(x.en).slice(11,16))+'</div></div>'}).join('')+'</div>':''}
 function swInfo(){var a=$('tCt').value,b=$('tCs').value,f=$('tCd').value||twk,el=$('tSw');if(!a||!b){el.hidden=true;$('tCn').disabled=false;$('tCr').hidden=false;return}$('tCn').disabled=true;$('tCn').value='';$('tCr').hidden=true;el.hidden=false;el.textContent='Se intercambian: '+a+' pasa a '+(turnoTec(b,f)||'(sin turno cargado)')+' y '+b+' pasa a '+(turnoTec(a,f)||'(sin turno cargado)')+'.'}
 function saveTur(){return setDoc(doc(fdb,'config','turnos'),{sem:TUR.sem,cambios:TUR.cambios}).catch(dbErr)}
-$('bTu').onclick=function(){twk='';$('tCn').value='';$('tCm').value='';$('tCd').value='';renderTu();$('tp').hidden=false};
+$('bTu').onclick=function(){twk='';$('tCn').value='';$('tCm').value='';$('tCd').value='';$('tCh').value='';renderTu();$('tp').hidden=false};
 $('tPv').onclick=function(){twk=addD(twk,-7);renderTu()};$('tNx').onclick=function(){twk=addD(twk,7);renderTu()};
 $('tSv').onclick=function(){var v={},ok=true;[].forEach.call($('tRows').querySelectorAll('select'),function(s){if(!s.value){s.classList.add('bad');ok=false}else{s.classList.remove('bad');v[s.dataset.tc]=s.value}});
  if(!ok){warn('Por favor, elija el turno de cada técnico (o «No trabaja»).');return}
  TUR.sem[twk]=v;saveTur().then(function(){msg('Semana guardada');renderTu();aviso();render()})};
 $('tCg').onclick=function(){var sw=$('tCs').value;if(!need([['tCt','Técnico']].concat(sw?[]:[['tCn','Turno nuevo']]).concat([['tCd','Desde el día'],['tCm','Motivo']])))return;
- var t=$('tCt').value,f=$('tCd').value,mo=$('tCm').value.trim(),en=dstr(jd())+' '+hhmm(),L=[];if(monOf(f)!==twk){warn('El día debe estar dentro de la semana que se está viendo.');return}
+ var t=$('tCt').value,f=$('tCd').value,mo=$('tCm').value.trim(),en=dstr(jd())+' '+hhmm(),L=[];var h=$('tCh').value;if(monOf(f)!==twk){warn('El día debe estar dentro de la semana que se está viendo.');return}if(h&&monOf(h)!==twk){warn('El día «hasta» debe estar dentro de la misma semana.');return}if(h&&h<f){warn('El día «hasta» no puede ser anterior al día «desde».');return}
  if(sw){if(sw===t){warn('Elija dos técnicos distintos.');return}var ta=turnoTec(t,f),tb=turnoTec(sw,f);if(!ta||!tb){warn('Los dos técnicos deben tener turno cargado en esa semana.');return}
-  L=[{id:Date.now(),tec:t,turno:tb,desde:f,de:ta,mot:'Intercambio con '+sw+': '+mo,por:me.nombre,en:en},{id:Date.now()+1,tec:sw,turno:ta,desde:f,de:tb,mot:'Intercambio con '+t+': '+mo,por:me.nombre,en:en}]}
- else L=[{id:Date.now(),tec:t,turno:$('tCn').value,desde:f,de:turnoTec(t,f),mot:mo,por:me.nombre,en:en}];
+  L=[{id:Date.now(),tec:t,turno:tb,desde:f,hasta:h||'',de:ta,mot:'Intercambio con '+sw+': '+mo,por:me.nombre,en:en},{id:Date.now()+1,tec:sw,turno:ta,desde:f,hasta:h||'',de:tb,mot:'Intercambio con '+t+': '+mo,por:me.nombre,en:en}]}
+ else L=[{id:Date.now(),tec:t,turno:$('tCn').value,desde:f,hasta:h||'',de:turnoTec(t,f),mot:mo,por:me.nombre,en:en}];
  TUR.cambios=(TUR.cambios||[]).concat(L);
- saveTur().then(function(){msg(sw?'Intercambio registrado':'Cambio registrado');$('tCn').value='';$('tCm').value='';$('tCd').value='';$('tCt').value='';$('tCs').value='';swInfo();renderTu();render()})};
+ saveTur().then(function(){msg(sw?'Intercambio registrado':'Cambio registrado');$('tCn').value='';$('tCm').value='';$('tCd').value='';$('tCh').value='';$('tCt').value='';$('tCs').value='';swInfo();renderTu();render()})};
 document.addEventListener('change',function(e){if(e.target.id==='tCt'||e.target.id==='tCs'||e.target.id==='tCd')swInfo()});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-tw]');if(b){twk=b.dataset.tw;renderTu();$('tp').hidden=false}});
 document.addEventListener('change',function(e){var i=e.target.id;if(i!=='fRe'&&i!=='fFe')return;var r=$('fRe').value,f=$('fFe').value;if(!r||!f)return;var tr=turnoTec(r,f);if(!tr)return;if(tr==='No trabaja'){msg(r+' figura «No trabaja» esa semana.');return}if(!$('fTu').value)$('fTu').value=tr;else if($('fTu').value!==tr)msg('Aviso: '+r+' hace turno '+tr.toLowerCase()+' esa semana.')});
