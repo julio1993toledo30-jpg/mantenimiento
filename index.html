@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.38 · 29/11/2026 16:45">
+<meta name="app-version" content="V2.39 · 29/11/2026 17:11">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -142,7 +142,7 @@ body{background:#fff}
 #lgn{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;display:flex;align-items:center;justify-content:center;padding:20px}#lgn[hidden]{display:none}#lgn .bx{width:100%;max-width:380px;margin:0}#lgn h1{margin:8px 0 4px;font-size:26px}#lgM{color:#F0A8A0;min-height:22px;font-size:14px;margin-top:6px}
 .ftb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}#pdT{grid-template-columns:repeat(3,1fr)}#pdT button{font-size:12px}
 .du-st{margin:0 0 12px;padding-left:1.4em}.du-st li{padding:8px 0;border-bottom:1px solid var(--ln)}.du-sc{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#7fd1ff 0%,#7fd1ff 20%,#ffe066 20%,#ffe066 40%,#ffa94d 40%,#ffa94d 60%,#ff6b6b 60%);margin-top:12px}.du-mk{position:absolute;top:-6px;width:4px;height:26px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #000}.du-tk{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:4px}.du-ph{display:grid;grid-template-columns:1fr 1fr;gap:10px}.du-ph figure{margin:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--sf)}.du-ph img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}.du-ph figcaption{padding:8px 10px;font-size:13px}.du-dl dt{font-weight:700;margin-top:10px}.du-dl dd{margin:2px 0 0;color:var(--mu)}.ftb button{border:1px solid var(--ln);background:transparent;color:var(--mu);border-radius:9px;padding:10px 4px;font-weight:700;font-size:13px;min-height:44px;cursor:pointer}.ftb button.on{background:#E08A2E22;border-color:var(--ac);color:var(--ac)}.bnr{display:block;width:100%;text-align:left;background:#E08A2E18;border:1px solid var(--ac);border-radius:12px;padding:11px;margin-bottom:10px;color:var(--ink);font-size:14px;cursor:pointer}.bnr small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
-</style>
+#tp.ro #tSv,#tp.ro #tIn,#fp.ro #fExc,#fp.ro #fL button,#fp.ro #fS+*{display:none}#tp.ro #tRows,#fp.ro #fS{pointer-events:none;opacity:.85}.ro-n{display:none}</style>
 </head>
 <body>
 <div id="lgn"><div class="bx"><div style="text-align:center"><img id="lgL" alt="Logo" style="width:64px;height:auto"></div><h1 style="text-align:center">Mantenimiento</h1><div id="lgW" class="mt" style="text-align:center">Cargando…</div>
@@ -225,7 +225,7 @@ body{background:#fff}
 <div class="mt" id="sesT" style="margin:12px 2px 6px"></div>
 <div id="mgL">
 <button class="act" id="mgc1" data-mg="1"><div class="ic" style="background:#D6B85F26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D6B85F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></div><div><b>Comunicación</b><span class="d">Notificaciones y cambio de turno</span></div><span class="mgb" style="margin-left:auto"></span><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
-<button class="act" id="mgc2" data-mg="2"><div class="ic" style="background:#7FA3D126"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7FA3D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M18 20c0-2.5-1-4.6-3-5.5"/></svg></div><div><b>Personal</b><span class="d">Turnos, permisos y novedades</span></div><span class="mgb" style="margin-left:auto"></span><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
+<button class="act" id="mgc2" data-mg="2"><div class="ic" style="background:#7FA3D126"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7FA3D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M18 20c0-2.5-1-4.6-3-5.5"/></svg></div><div><b>Personal</b><span class="d">Turnos, horarios, horas extra y solicitudes</span></div><span class="mgb" style="margin-left:auto"></span><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 <button class="act" id="mgc6" data-mg="6"><div class="ic" style="background:#E08A2E26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E08A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 3V9l6 3V5h6v16z"/></svg></div><div><b>Catálogo de equipos</b><span class="d">Áreas y equipos de la planta</span></div><span class="mgb" style="margin-left:auto"></span><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 <button class="act" id="mgc7" data-mg="7"><div class="ic" style="background:#D17F7826"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D17F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v5M12 18h.01"/></svg></div><div><b>Reportes</b><span class="d">Relatos de anomalía y pedidos de repuestos</span></div><span class="mgb" style="margin-left:auto"></span><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 <button class="act" id="bRc"><div class="ic" style="background:#E08A2E26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E08A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div><div><b>Reemplazo de repuestos</b><span class="d">Repuestos cambiados en cada equipo</span></div><span style="margin-left:auto"></span><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
@@ -244,9 +244,11 @@ body{background:#fff}
 </div>
 <div class="mgv" id="mg2" hidden><button class="bk2" data-mg="home">‹ Más</button><h2 style="margin:0 0 12px;font-size:20px">Personal</h2>
 <button class="act" id="bTu"><div class="ic" style="background:#7FA3D126"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7FA3D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 6v5l3 2"/></svg></div><div><b>Turnos de la semana</b><span class="d">Qué turno hace cada técnico</span></div><span id="tPend" style="margin-left:auto"></span></button>
-<button class="act" id="bFe"><div class="ic" style="background:#D17F7826"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D17F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 14l6 4M15 14l-6 4"/></svg></div><div><b>Días y turnos de trabajo</b><span class="d">Semana normal y excepciones</span></div></button>
-<button class="act" id="bJ"><div class="ic" style="background:#78AD8B26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#78AD8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Novedades del personal</b><span class="d">Turnos de 12 h, ausencias, permisos y horas extra</span></div><span id="jPend" style="margin-left:auto"></span></button>
-<button class="act" id="bSol"><div class="ic" style="background:#D0A86826"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D0A868" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><div><b>Solicitar vacaciones o permiso</b><span class="d">Para su aprobación por el coordinador</span></div></button>
+<button class="act" id="bTc"><div class="ic" style="background:#D6B85F26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D6B85F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></div><div><b>Cambio de turno del personal</b><span class="d">Cambiar o intercambiar por unos días</span></div></button>
+<button class="act" id="bFe"><div class="ic" style="background:#D17F7826"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D17F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 14l6 4M15 14l-6 4"/></svg></div><div><b>Horarios</b><span class="d">Semana normal y excepciones</span></div></button>
+<button class="act" id="bJ"><div class="ic" style="background:#78AD8B26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#78AD8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Horas extra y turnos de 12 h</b><span class="d">Cargar horas extra y jornadas de 12 h</span></div></button>
+<button class="act" id="bSol"><div class="ic" style="background:#D0A86826"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D0A868" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><div><b>Solicitudes</b><span class="d">Permisos, ausencias y vacaciones</span></div></button>
+<button class="act" id="bAp"><div class="ic" style="background:#78AD8B26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#78AD8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></div><div><b>Aprobaciones</b><span class="d">Aprobar o rechazar solicitudes</span></div><span id="jPend" style="margin-left:auto"></span><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 </div>
 <div class="mgv" id="mg6" hidden><button class="bk2" data-mg="home">‹ Más</button><h2 style="margin:0 0 12px;font-size:20px">Catálogo de equipos</h2>
 <button class="act" id="bEq"><div class="ic" style="background:#E08A2E26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E08A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 3V9l6 3V5h6v16z"/></svg></div><div><b>Áreas y equipos</b><span class="d">Lista para elegir al cargar tareas</span></div></button>
@@ -259,7 +261,7 @@ body{background:#fff}
 </div>
 <div class="mgv" id="mg5" hidden><button class="bk2" data-mg="home">‹ Más</button><h2 style="margin:0 0 12px;font-size:20px">Cuenta y datos</h2>
 <button class="act" id="bRp"><div class="ic" style="background:#E08A2E26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E08A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div class="tx"><b>Reporte en PDF</b><span>Resumen y detalle de órdenes por semana, mes o rango (coordinadores)</span></div></button>
-<button class="act" id="bX"><div class="ic" style="background:#78AD8B26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#78AD8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div><div><b>Exportar a CSV</b><span class="d">Todas las tareas, para Excel</span></div></button>
+<button class="act" id="bX"><div class="ic" style="background:#78AD8B26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#78AD8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div><div><b>Exportar respaldo (Excel)</b><span class="d">Todas las tareas y registros, en un Excel</span></div></button>
 <button class="act" id="bPw"><div class="ic" style="background:#7FA3D126"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7FA3D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div><b>Cambiar contraseña</b><span class="d">Elegir una contraseña nueva</span></div></button>
 <button class="act" id="bPr" hidden style="display:none!important"><div class="ic" style="background:#78AD8B26"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#78AD8B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M17 5.5a3 3 0 0 1 0 5.5M21 20v-1a5 5 0 0 0-3-4.6"/></svg></div><div><b>Quién usa la app</b><span class="d">Conectados y última conexión</span></div></button>
 <button class="act" id="bOut"><div class="ic" style="background:#D17F7826"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D17F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></svg></div><div><b>Cerrar sesión</b><span class="d">Salir de este dispositivo</span></div></button>
@@ -283,10 +285,10 @@ body{background:#fff}
 </div>
 <div class="pan" id="fp" hidden>
 <button class="bk" data-bk="fp">‹ Volver</button>
-<h2>Días y turnos de trabajo</h2>
+<h2>Horarios</h2>
 <div class="mt" style="margin-bottom:12px">En los turnos sin trabajo la aplicación <b>no crea tareas repetitivas</b>, la <b>carga horaria</b> de los técnicos baja a cero y las tareas sin hacer <b>no cuentan</b> en el Dashboard.</div>
 <div class="box" style="margin-bottom:14px"><b>Semana normal</b><div class="mt" style="margin:4px 0 8px">Tilde los turnos que se trabajan cada día. Se guarda solo.</div><div id="fS"></div></div>
-<div class="box"><b>Excepciones por fecha</b><div class="mt" style="margin:4px 0 8px">Para feriados, días con menos turnos o días en que se trabaja más.</div>
+<div class="box" id="fExc"><b>Excepciones por fecha</b><div class="mt" style="margin:4px 0 8px">Para feriados, días con menos turnos o días en que se trabaja más.</div>
 <label>Qué ocurre <b class="rq">*</b><select id="fQk"><option value="off">No se trabaja en los turnos marcados</option><option value="on">Sí se trabaja en los turnos marcados</option></select></label>
 <div class="g2"><label>Desde <b class="rq">*</b><input type="date" id="fXd"></label><label>Hasta <small class="op">opcional</small><input type="date" id="fHa"></label></div>
 <div class="lb" style="margin-top:8px">Turnos <b class="rq">*</b></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 8px"><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" class="fT" value="Mañana" checked style="width:auto"> Mañana</label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" class="fT" value="Tarde" checked style="width:auto"> Tarde</label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" class="fT" value="Noche" checked style="width:auto"> Noche</label></div>
@@ -298,10 +300,15 @@ body{background:#fff}
 <div class="pan" id="tp" hidden>
 <button class="bk" data-bk="tp">‹ Volver</button>
 <h2>Turnos de la semana</h2>
-<div class="mt" style="margin-bottom:12px">Elija el turno de cada técnico para la semana. La aplicación lo propone al planificar tareas y baja la carga solo del técnico cuyo turno no se trabaja.</div>
+<div class="mt" style="margin-bottom:12px" id="tIn">Elija el turno de cada técnico para la semana. La aplicación lo propone al planificar tareas y baja la carga solo del técnico cuyo turno no se trabaja.</div>
 <div class="box" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button class="btn g s" id="tPv" aria-label="Semana anterior">‹</button><b id="tWk" style="text-align:center"></b><button class="btn g s" id="tNx" aria-label="Semana siguiente">›</button></div>
 <div id="tEs" class="mt" style="margin:8px 0"></div><div id="tRows"></div><div class="ac"><button class="btn s" id="tSv">Guardar semana</button></div></div>
-<div class="box" style="margin-bottom:12px"><b>Cambio en medio de la semana</b><div class="mt" style="margin:4px 0 8px">Todo es obligatorio. Queda registrado quién lo hizo y cuándo.</div>
+</div>
+<div class="pan" id="tcp" hidden>
+<button class="bk" data-bk="tcp">‹ Volver</button>
+<h2>Cambio de turno del personal</h2>
+<div class="mt" style="margin-bottom:12px" id="tcIn">Para cambiar el turno de un técnico por uno o más días, o para que dos técnicos se intercambien. Si no se completa «Hasta el día», vale hasta el final de esa semana.</div>
+<div class="box" style="margin-bottom:12px" id="tcBox"><b>Cambio de turno</b><div class="mt" style="margin:4px 0 8px">Todo es obligatorio. Queda registrado quién lo hizo y cuándo.</div>
 <label>Técnico <b class="rq">*</b><select id="tCt"></select></label>
 <label>Intercambia turno con <small class="op">opcional: si cambian dos técnicos entre sí</small><select id="tCs"></select></label>
 <div id="tSw" class="mt" style="margin:4px 0 8px" hidden></div>
@@ -310,6 +317,12 @@ body{background:#fff}
 <label>Motivo <b class="rq">*</b><input id="tCm" placeholder="Ej.: cubre licencia"></label>
 <div class="ac"><button class="btn s" id="tCg">Registrar cambio</button></div></div>
 <div id="tHi"></div>
+</div>
+<div class="pan" id="ap" hidden>
+<button class="bk" data-bk="ap">‹ Volver</button>
+<h2>Aprobaciones</h2>
+<div class="mt" style="margin-bottom:12px">Solicitudes de permisos, ausencias y vacaciones. Hasta que se aprueban, no cambian la planificación.</div>
+<div id="jQ"></div>
 </div>
 <div class="pan" id="mp" hidden>
 <button class="bk" data-bk="mp">‹ Volver</button>
@@ -425,10 +438,9 @@ body{background:#fff}
 
 <div class="pan" id="jp" hidden>
 <button class="bk" data-bk="jp">‹ Volver</button>
-<h2>Novedades del personal</h2>
-<div class="mt" style="margin-bottom:12px">Registro de turnos de 12 h, ausencias y horas extra. La carga por técnico se ajusta sola: <b>420 min</b> por día (8 h: se descuentan 30 min de mate y 30 de carga de datos), <b>630 min</b> si hace 12 h (mate, comida y carga de datos, 30 min cada uno), <b>0</b> si está ausente, y las <b>horas extra se suman</b>.</div>
-<div id="jQ"></div>
-<div class="tabs" id="jT"><button data-jt="doce" class="on">Turno 12 h</button><button data-jt="aus">Ausencia</button><button data-jt="perm">Permiso</button><button data-jt="extra">Horas extra</button></div>
+<h2>Horas extra y turnos de 12 h</h2>
+<div class="mt" style="margin-bottom:12px">Registro de turnos de 12 h y horas extra. Las ausencias y los permisos se cargan en <b>Solicitudes</b>. La carga por técnico se ajusta sola: <b>420 min</b> por día (8 h: se descuentan 30 min de mate y 30 de carga de datos), <b>630 min</b> si hace 12 h (mate, comida y carga de datos, 30 min cada uno), <b>0</b> si está ausente, y las <b>horas extra se suman</b>.</div>
+<div class="tabs" id="jT"><button data-jt="doce" class="on">Turno 12 h</button><button data-jt="extra">Horas extra</button></div>
 <div class="lgq"><b class="rq">*</b> Obligatorio.</div>
 <label>Técnico <b class="rq">*</b><select id="jR"></select></label>
 <div class="g2" id="gDH"><label>Desde <b class="rq">*</b><input type="date" id="jD"></label><label>Hasta <b class="rq">*</b><input type="date" id="jH"></label></div>
@@ -738,16 +750,18 @@ body{background:#fff}
 
 <div class="pan" id="sp" hidden>
 <button class="bk" data-bk="sp">‹ Volver</button>
-<h2>Solicitar vacaciones o permiso</h2>
-<div class="mt" style="margin-bottom:12px">La solicitud le llega al coordinador, que la aprueba o la rechaza. Hasta que se apruebe, no cambia la planificación.</div>
+<h2>Solicitudes</h2>
+<div class="mt" style="margin-bottom:12px"><span id="sIn">La solicitud le llega al coordinador, que la aprueba o la rechaza. Hasta que se apruebe, no cambia la planificación.</span></div>
 <div class="lgq"><b class="rq">*</b> Obligatorio.</div>
 <label>Solicitante <b class="rq">*</b><select id="sR"></select></label>
-<label>Tipo de solicitud <b class="rq">*</b><select id="sT"><option value="vac">Vacaciones (fecha tentativa)</option><option value="aus">Ausencia</option><option value="perm">Permiso por horas</option></select></label>
+<label>¿Qué solicita? <b class="rq">*</b><select id="sT"><option value="perm">Permiso (por horas)</option><option value="aus">Ausencia (uno o más días)</option><option value="vac">Vacaciones (fecha tentativa)</option></select></label>
+<label id="sGa" hidden>Motivo de la ausencia <b class="rq">*</b><select id="sAm"></select></label>
 <div class="g2" id="sGd"><label>Desde <b class="rq">*</b><input type="date" id="sDD"></label><label>Hasta <b class="rq">*</b><input type="date" id="sHH"></label></div>
 <div class="g2" id="sGp" hidden><label>Fecha <b class="rq">*</b><input type="date" id="sPf"></label><label>Horas <b class="rq">*</b><input type="number" id="sPh" min="0.5" step="0.5" inputmode="decimal"></label></div>
+<div id="sTot" class="mt" style="margin:2px 0 6px" hidden></div>
 <label id="sGm">Motivo o comentario <small class="op" id="sOp">(opcional)</small><input id="sMt" placeholder="Ej.: salir 2 horas antes por un trámite"></label>
 <div class="ac"><button class="btn" id="sS">Enviar solicitud</button></div>
-<div class="sec">Solicitudes recientes</div>
+<div class="sec" id="sHt">Solicitudes recientes</div>
 <div id="sL"></div>
 </div>
 
@@ -1152,7 +1166,7 @@ function renderFer(){
   return '<div class="box" style="margin-bottom:8px"><b>'+esc(DN[wdOf(k)]+' '+dmy(k))+'</b>'+(k<hs?' <span class="mt">(pasado)</span>':'')+'<div>'+(e.k==='on'?'Se trabaja':'No se trabaja')+': '+esc((e.t||TNN).join(', '))+'</div><div class="mt">'+esc(e.m||'')+(e.h!=null&&e.h!==''?' · '+e.h+' h de trabajo (meta '+metaH(+e.h)+' min)':'')+'</div><div class="ac"><button class="btn g s d" data-e="'+k+'">Eliminar</button></div></div>'}).join(''):'<div class="em">No hay excepciones cargadas.</div>');
 }
 function saveFer(){return setDoc(doc(fdb,'config','feriados'),{f:FER,sem:SEM,hr:HRS}).catch(dbErr)}
-$('bFe').onclick=function(){$('fXd').value='';$('fHa').value='';$('fMt').value='';renderFer();$('fp').hidden=false};
+$('bFe').onclick=function(){$('fp').classList.toggle('ro',!(me&&me.rol==='supervisor'));$('fXd').value='';$('fHa').value='';$('fMt').value='';renderFer();$('fp').hidden=false};
 $('fS').addEventListener('change',function(e){var c=e.target;if(c.dataset.h!=null&&c.dataset.h!==''&&c.type==='number'){var v=+c.value;if(!(v>=1&&v<=24)){warn('Las horas deben estar entre 1 y 24.');renderFer();return}HRS[c.dataset.h]=v;saveFer().then(function(){renderFer();render()});return}if(!c.dataset.d)return;var d=c.dataset.d,a=SEM[d]||[];SEM[d]=TNN.filter(function(x){return x===c.dataset.t?c.checked:a.indexOf(x)>=0});saveFer().then(function(){renderFer();render()})});
 $('fAd').onclick=function(){if(!need([['fXd','Desde'],['fMt','Motivo']]))return;
  var t=[].filter.call(document.querySelectorAll('.fT'),function(x){return x.checked}).map(function(x){return x.value});
@@ -1181,18 +1195,19 @@ function renderTu(){
  var cur=TUR.sem[w]||{},op=['','Mañana','Tarde','Noche','No trabaja'];
  $('tRows').innerHTML=RESPONSABLES.map(function(r){return '<div class="rl"><b>'+esc(r)+'</b><select class="vs" data-tc="'+esc(r)+'" style="max-width:150px">'+op.map(function(o){return '<option value="'+o+'"'+(cur[r]===o?' selected':'')+'>'+(o||'Elegir')+'</option>'}).join('')+'</select></div>'}).join('');
  $('tCt').innerHTML='<option value="">Seleccionar</option>'+RESPONSABLES.map(function(r){return '<option>'+esc(r)+'</option>'}).join('');$('tCs').innerHTML='<option value="">No, solo cambia este técnico</option>'+RESPONSABLES.map(function(r){return '<option>'+esc(r)+'</option>'}).join('');swInfo();
- $('tCd').min=w;$('tCd').max=addD(w,6);$('tCh').min=w;$('tCh').max=addD(w,6);
- var hi=(TUR.cambios||[]).filter(function(x){return monOf(x.desde)===w}).sort(function(a,b){return String(b.en).localeCompare(String(a.en))});
- $('tHi').innerHTML=hi.length?'<div class="box"><b>Cambios de esta semana</b>'+hi.map(function(x){return '<div class="det" style="margin-top:8px">'+esc((x.hasta&&x.hasta!==x.desde?dmy(x.desde)+' al '+dmy(x.hasta):dmy(x.desde))+' · '+x.tec+': '+(x.de||'—')+' → '+x.turno+' · '+x.mot)+'<div class="mt">Registró '+esc(x.por)+' · '+esc(dmy(String(x.en).slice(0,10))+' '+String(x.en).slice(11,16))+'</div></div>'}).join('')+'</div>':''}
+ 
+ var hi=(TUR.cambios||[]).slice().sort(function(a,b){return String(b.en).localeCompare(String(a.en))}).slice(0,12);
+ $('tHi').innerHTML=hi.length?'<div class="box"><b>Últimos cambios de turno</b>'+hi.map(function(x){return '<div class="det" style="margin-top:8px">'+esc((x.hasta&&x.hasta!==x.desde?dmy(x.desde)+' al '+dmy(x.hasta):dmy(x.desde))+' · '+x.tec+': '+(x.de||'—')+' → '+x.turno+' · '+x.mot)+'<div class="mt">Registró '+esc(x.por)+' · '+esc(dmy(String(x.en).slice(0,10))+' '+String(x.en).slice(11,16))+'</div></div>'}).join('')+'</div>':''}
 function swInfo(){var a=$('tCt').value,b=$('tCs').value,f=$('tCd').value||twk,el=$('tSw');if(!a||!b){el.hidden=true;$('tCn').disabled=false;$('tCr').hidden=false;return}$('tCn').disabled=true;$('tCn').value='';$('tCr').hidden=true;el.hidden=false;el.textContent='Se intercambian: '+a+' pasa a '+(turnoTec(b,f)||'(sin turno cargado)')+' y '+b+' pasa a '+(turnoTec(a,f)||'(sin turno cargado)')+'.'}
 function saveTur(){return setDoc(doc(fdb,'config','turnos'),{sem:TUR.sem,cambios:TUR.cambios}).catch(dbErr)}
-$('bTu').onclick=function(){twk='';$('tCn').value='';$('tCm').value='';$('tCd').value='';$('tCh').value='';renderTu();$('tp').hidden=false};
+$('bTu').onclick=function(){twk='';$('tp').classList.toggle('ro',!(me&&me.rol==='supervisor'));renderTu();$('tp').hidden=false};
+$('bTc').onclick=function(){twk='';$('tCn').value='';$('tCm').value='';$('tCd').value='';$('tCh').value='';$('tCt').value='';$('tCs').value='';var su=!!(me&&me.rol==='supervisor');$('tcBox').hidden=!su;$('tcIn').hidden=!su;renderTu();$('tcp').hidden=false};
 $('tPv').onclick=function(){twk=addD(twk,-7);renderTu()};$('tNx').onclick=function(){twk=addD(twk,7);renderTu()};
 $('tSv').onclick=function(){var v={},ok=true;[].forEach.call($('tRows').querySelectorAll('select'),function(s){if(!s.value){s.classList.add('bad');ok=false}else{s.classList.remove('bad');v[s.dataset.tc]=s.value}});
  if(!ok){warn('Por favor, elija el turno de cada técnico (o «No trabaja»).');return}
  TUR.sem[twk]=v;saveTur().then(function(){msg('Semana guardada');renderTu();aviso();render()})};
 $('tCg').onclick=function(){var sw=$('tCs').value;if(!need([['tCt','Técnico']].concat(sw?[]:[['tCn','Turno nuevo']]).concat([['tCd','Desde el día'],['tCm','Motivo']])))return;
- var t=$('tCt').value,f=$('tCd').value,mo=$('tCm').value.trim(),en=dstr(jd())+' '+hhmm(),L=[];var h=$('tCh').value;if(monOf(f)!==twk){warn('El día debe estar dentro de la semana que se está viendo.');return}if(h&&monOf(h)!==twk){warn('El día «hasta» debe estar dentro de la misma semana.');return}if(h&&h<f){warn('El día «hasta» no puede ser anterior al día «desde».');return}
+ var t=$('tCt').value,f=$('tCd').value,mo=$('tCm').value.trim(),en=dstr(jd())+' '+hhmm(),L=[];var h=$('tCh').value;if(h&&monOf(h)!==monOf(f)){warn('El día «hasta» debe estar dentro de la misma semana.');return}if(h&&h<f){warn('El día «hasta» no puede ser anterior al día «desde».');return}
  if(sw){if(sw===t){warn('Elija dos técnicos distintos.');return}var ta=turnoTec(t,f),tb=turnoTec(sw,f);if(!ta||!tb){warn('Los dos técnicos deben tener turno cargado en esa semana.');return}
   L=[{id:Date.now(),tec:t,turno:tb,desde:f,hasta:h||'',de:ta,mot:'Intercambio con '+sw+': '+mo,por:me.nombre,en:en},{id:Date.now()+1,tec:sw,turno:ta,desde:f,hasta:h||'',de:tb,mot:'Intercambio con '+t+': '+mo,por:me.nombre,en:en}]}
  else L=[{id:Date.now(),tec:t,turno:$('tCn').value,desde:f,hasta:h||'',de:turnoTec(t,f),mot:mo,por:me.nombre,en:en}];
@@ -1733,11 +1748,15 @@ function extras(d,h){return jorn.filter(function(j){return j.tipo==='extra'&&jok
 function renderJ(){
  var hs=dstr(jd()),pe=jorn.filter(function(j){return j.estado==='solicitada'});
  $('jPend').innerHTML=pe.length?chp('#D6B85F',pe.length+(pe.length===1?' solicitud':' solicitudes')):'';
- $('jQ').innerHTML=pe.length?'<div class="box"><h2>Solicitudes para aprobar</h2>'+pe.map(function(j){var t=j.tipo||'doce';return '<div class="rl" style="flex-wrap:wrap"><div><b>'+esc(j.resp)+'</b> '+chp(JC[t],t==='ausencia'&&/Vacaciones/.test(j.motivo||'')?'Vacaciones':JN[t])+'<div class="mt">'+esc(jdesc(j))+'</div></div><div class="ac" style="margin:0"><button class="btn s" data-ap="'+j.k+'" data-e="aprobada">Aprobar</button><button class="btn g s d" data-ap="'+j.k+'" data-e="rechazada">Rechazar</button></div></div>'}).join('')+'</div>':'';
- $('jL').innerHTML=jorn.length?jorn.slice().sort(function(a,b){return b.desde.localeCompare(a.desde)}).map(function(j){var t=j.tipo||'doce',act=jok(j)&&j.desde<=hs&&hs<=j.hasta;return '<div class="rl"><div><b>'+esc(j.resp)+'</b> '+chp(JC[t],JN[t])+(j.estado&&j.estado!=='aprobada'?' '+chp(EC[j.estado]||'#9AA0A8',j.estado==='solicitada'?'Solicitada':'Rechazada'):'')+(act?' '+chp('#78AD8B','Hoy'):'')+'<div class="mt">'+esc(jdesc(j))+'</div></div><div class="ac" style="margin:0"><button class="btn g s d" data-j="'+j.k+'">'+(delJ===j.k?'Confirmar':'Borrar')+'</button></div></div>'}).join(''):'<div class="em">Todavía no hay novedades registradas.</div>';
+ $('jQ').innerHTML=pe.length?'<div class="box">'+pe.map(function(j){var t=j.tipo||'doce';return '<div class="rl" style="flex-wrap:wrap"><div><b>'+esc(j.resp)+'</b> '+chp(JC[t],t==='ausencia'&&/Vacaciones/.test(j.motivo||'')?'Vacaciones':JN[t])+'<div class="mt">'+esc(jdesc(j))+'</div></div><div class="ac" style="margin:0"><button class="btn s" data-ap="'+j.k+'" data-e="aprobada">Aprobar</button><button class="btn g s d" data-ap="'+j.k+'" data-e="rechazada">Rechazar</button></div></div>'}).join('')+'</div>':'<div class="em">No hay solicitudes para aprobar.</div>';
+ $('jL').innerHTML=jorn.filter(function(j){return !j.tipo||j.tipo==='doce'||j.tipo==='extra'}).length?jorn.filter(function(j){return !j.tipo||j.tipo==='doce'||j.tipo==='extra'}).sort(function(a,b){return b.desde.localeCompare(a.desde)}).map(function(j){var t=j.tipo||'doce',act=jok(j)&&j.desde<=hs&&hs<=j.hasta;return '<div class="rl"><div><b>'+esc(j.resp)+'</b> '+chp(JC[t],JN[t])+(j.estado&&j.estado!=='aprobada'?' '+chp(EC[j.estado]||'#9AA0A8',j.estado==='solicitada'?'Solicitada':'Rechazada'):'')+(act?' '+chp('#78AD8B','Hoy'):'')+'<div class="mt">'+esc(jdesc(j))+'</div></div><div class="ac" style="margin:0"><button class="btn g s d" data-j="'+j.k+'">'+(delJ===j.k?'Confirmar':'Borrar')+'</button></div></div>'}).join(''):'<div class="em">Todavía no hay horas extra ni turnos de 12 h registrados.</div>';
  renderRes();renderS();
 }
-function renderS(){var l=jorn.filter(function(j){return j.sol}).sort(function(a,b){return b.k-a.k}).slice(0,8);$('sL').innerHTML=l.length?l.map(function(j){var t=j.tipo||'doce';return '<div class="rl"><div><b>'+esc(j.resp)+'</b> '+chp(JC[t],JN[t])+' '+chp(EC[j.estado]||'#78AD8B',j.estado==='solicitada'?'Pendiente':j.estado==='rechazada'?'Rechazada':'Aprobada')+'<div class="mt">'+esc(jdesc(j))+'</div></div></div>'}).join(''):'<div class="em">Todavía no hay solicitudes.</div>'}
+function renderS(){var su=!!(me&&me.rol==='supervisor'),nm=me?me.nombre:'',isA=function(j){return j.tipo==='ausencia'||j.tipo==='permiso'};
+ var l=jorn.filter(function(j){return isA(j)&&(su||j.resp===nm||j.sol===nm)}).sort(function(a,b){return b.k-a.k}).slice(0,su?30:8);
+ $('sHt').textContent=su?'Registro de permisos, ausencias y vacaciones':'Mis solicitudes';
+ $('sL').innerHTML=l.length?l.map(function(j){var t=j.tipo||'doce',vac=t==='ausencia'&&/Vacaciones/.test(j.motivo||'');return '<div class="rl"><div><b>'+esc(j.resp)+'</b> '+chp(JC[t],vac?'Vacaciones':JN[t])+' '+chp(EC[j.estado]||'#78AD8B',j.estado==='solicitada'?'Pendiente':j.estado==='rechazada'?'Rechazada':'Aprobada')+'<div class="mt">'+esc(jdesc(j))+'</div></div>'+(su?'<div class="ac" style="margin:0"><button class="btn g s d" data-j="'+j.k+'">'+(delJ===j.k?'Confirmar':'Borrar')+'</button></div>':'')+'</div>'}).join(''):'<div class="em">Todavía no hay solicitudes.</div>'}
+$('sL').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.j)return;var k=+b.dataset.j;if(delJ===k){delJ=null;deleteDoc(doc(fdb,'jornadas',String(k))).catch(dbErr)}else{delJ=k;renderJ()}});
 function resTxt(){
  var d=$('rsD').value,h=$('rsH').value,ex=extras(d,h),by={},tot=0,o='Horas extra del '+dmy(d)+' al '+dmy(h)+'\n\n';
  ex.forEach(function(j){(by[j.resp]=by[j.resp]||[]).push(j);tot+=j.horas});
@@ -1780,21 +1799,23 @@ $('jL').addEventListener('click',function(e){var b=e.target.closest('button');if
 $('jQ').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.ap)return;setDoc(doc(fdb,'jornadas',b.dataset.ap),{estado:b.dataset.e},{merge:true}).then(function(){msg(b.dataset.e==='aprobada'?'Solicitud aprobada':'Solicitud rechazada')},dbErr)});
 function quinc(n){var t=dstr(jd()),ym=t.slice(0,7),last=new Date(+t.slice(0,4),+t.slice(5,7),0).getDate();$('rsD').value=n===1?ym+'-01':ym+'-16';$('rsH').value=n===1?ym+'-15':ym+'-'+last;renderRes()}
 $('q1').onclick=function(){quinc(1)};$('q2').onclick=function(){quinc(2)};
-function sTog(){var t=$('sT').value;$('sGd').hidden=t==='perm';$('sGp').hidden=t!=='perm';$('sOp').textContent=t==='vac'?'(opcional)':'(obligatorio)'}
-$('sT').onchange=sTog;
-$('bSol').onclick=function(){var w='';try{w=nn(localStorage.getItem('mant-qw')||'')}catch(e){}setSel('sR',RESPONSABLES,w,'Seleccionar');if(me&&me.rol==='tecnico'){var q=$('sR');q.value=me.nombre;q.readOnly=true;q.removeAttribute('list');q.placeholder='';q.title='Solicitud a su nombre'}else{var q2=$('sR');q2.readOnly=false}var t=dstr(jd());$('sDD').value=$('sHH').value=$('sPf').value=t;$('sT').value='vac';$('sMt').value='';$('sPh').value='';sTog();renderS();$('sp').hidden=false};
+function sTot(){var t=$('sT').value,a=$('sDD').value,b=$('sHH').value,el=$('sTot');if(t==='perm'||!a||!b||b<a){el.hidden=true;return}var n=Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)+1;el.hidden=false;el.textContent=n+(n===1?' día':' días corridos')+(t==='vac'?' · fecha tentativa':'')}
+function sTog(){var t=$('sT').value;$('sGd').hidden=t==='perm';$('sGp').hidden=t!=='perm';$('sGa').hidden=t!=='aus';$('sOp').textContent=t==='perm'?'(obligatorio)':'(opcional)';sTot()}
+$('sT').onchange=sTog;$('sDD').onchange=$('sHH').onchange=sTot;
+$('bAp').onclick=function(){renderJ();$('ap').hidden=false};
+$('bSol').onclick=function(){var w='';try{w=nn(localStorage.getItem('mant-qw')||'')}catch(e){}setSel('sR',RESPONSABLES,w,'Seleccionar');setSel('sAm',AUSM.filter(function(x){return x!=='Vacaciones'}),'','Seleccionar');$('sIn').textContent=me&&me.rol==='supervisor'?'Como coordinador, lo que cargue queda aprobado directamente.':'La solicitud le llega al coordinador, que la aprueba o la rechaza. Hasta que se apruebe, no cambia la planificación.';if(me&&me.rol==='tecnico'){var q=$('sR');q.value=me.nombre;q.readOnly=true;q.removeAttribute('list');q.placeholder='';q.title='Solicitud a su nombre'}else{var q2=$('sR');q2.readOnly=false}var t=dstr(jd());$('sDD').value=$('sHH').value=$('sPf').value=t;$('sT').value='perm';$('sMt').value='';$('sPh').value='';sTog();renderS();$('sp').hidden=false};
 $('sS').onclick=function(){
  var t=$('sT').value,l=[['sR','Solicitante']];
- if(t==='perm')l.push(['sPf','Fecha'],['sPh','Horas',1],['sMt','Motivo']);else{l.push(['sDD','Desde'],['sHH','Hasta']);if(t==='aus')l.push(['sMt','Motivo'])}
+ if(t==='perm')l.push(['sPf','Fecha'],['sPh','Horas',1],['sMt','Motivo']);else{l.push(['sDD','Desde'],['sHH','Hasta']);if(t==='aus')l.push(['sAm','Motivo de la ausencia'])}
  if(!need(l))return;
  if(t!=='perm'&&$('sHH').value<$('sDD').value){$('sHH').classList.add('bad');warn('La fecha "hasta" no puede ser anterior a "desde".');return}
  var k=jorn.reduce(function(a,j){return Math.max(a,j.k)},0)+1,w=$('sR').value,mt=$('sMt').value.trim(),d;
  if(t==='perm'){var h=+$('sPh').value;d={k:k,tipo:'permiso',resp:w,desde:$('sPf').value,hasta:$('sPf').value,horas:h,min:Math.round(h*60),motivo:mt}}
- else d={k:k,tipo:'ausencia',resp:w,desde:$('sDD').value,hasta:$('sHH').value,min:0,motivo:t==='vac'?'Vacaciones (tentativa)':'Ausencia',nota:mt};
- d.estado='solicitada';d.sol=w;
+ else d={k:k,tipo:'ausencia',resp:w,desde:$('sDD').value,hasta:$('sHH').value,min:0,motivo:t==='vac'?'Vacaciones (tentativa)':$('sAm').value,nota:mt};
+ var su=!!(me&&me.rol==='supervisor');d.estado=su?'aprobada':'solicitada';d.sol=su?me.nombre:w;
  try{localStorage.setItem('mant-qw',w)}catch(e){}
  $('sS').disabled=true;
- setDoc(doc(fdb,'jornadas',String(k)),d).then(function(){$('sS').disabled=false;$('sMt').value='';$('sPh').value='';msg('Solicitud enviada al coordinador')},function(e){$('sS').disabled=false;dbErr(e)});
+ setDoc(doc(fdb,'jornadas',String(k)),d).then(function(){$('sS').disabled=false;$('sMt').value='';$('sPh').value='';msg(su?'Cargado y aprobado':'Solicitud enviada al coordinador')},function(e){$('sS').disabled=false;dbErr(e)});
 };
 
 var vc={},vx={};
@@ -2375,7 +2396,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function show(id){
  VW.forEach(function(x){$(x).hidden=x!==id});
  [].forEach.call(document.querySelectorAll('#nav button'),function(b){b.classList.toggle('on',b.dataset.v===id)});
- ['qp','rp','pan','jp','sp','vp','np','bp','bf','cp','pp','pv','rc','rf','pw','nl','pr','ct','nt','pcd','fp','tp','mp','zp','rpt','dvp','rbp','prp','dcp','lgp','eqp','erp','epp','pdl','imp','en','du'].forEach(function(x){$(x).hidden=true});edit=null;
+ ['qp','rp','pan','jp','sp','vp','np','bp','bf','cp','pp','pv','rc','rf','pw','nl','pr','ct','nt','pcd','fp','tp','tcp','ap','mp','zp','rpt','dvp','rbp','prp','dcp','lgp','eqp','erp','epp','pdl','imp','en','du'].forEach(function(x){$(x).hidden=true});edit=null;
  window.scrollTo(0,0);if(id==='dp')renderDash();
 }
 $('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
@@ -2383,7 +2404,7 @@ $('nav').addEventListener('click',function(e){var b=e.target.closest('button');i
   if(op.length){var t=op[op.length-1];t.hidden=true;if(t.id==='pan')edit=null}else if(!$('v1').hidden===false){show('v1')}return}
  show(b.dataset.v)});
 document.addEventListener('click',function(e){var b=e.target.closest('.bk');if(b){$(b.dataset.bk).hidden=true;if(b.dataset.bk==='pan')edit=null}});
-['qp','rp','pan','jp','sp','vp','np','bp','bf','cp','pp','pv','rc','rf','pw','nl','pr','ct','nt','pcd','fp','tp','mp','zp','rpt','dvp','rbp','prp','dcp','lgp','eqp','erp','epp','pdl','imp','en','du'].forEach(function(id){new MutationObserver(function(){if(!$(id).hidden){$(id).scrollTop=0}}).observe($(id),{attributes:true,attributeFilter:['hidden']})});
+['qp','rp','pan','jp','sp','vp','np','bp','bf','cp','pp','pv','rc','rf','pw','nl','pr','ct','nt','pcd','fp','tp','tcp','ap','mp','zp','rpt','dvp','rbp','prp','dcp','lgp','eqp','erp','epp','pdl','imp','en','du'].forEach(function(id){new MutationObserver(function(){if(!$(id).hidden){$(id).scrollTop=0}}).observe($(id),{attributes:true,attributeFilter:['hidden']})});
 $('fQ').addEventListener('input',render);
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('mo'))openD[d.dataset.id]=d.open},true);
 var VER=(document.querySelector('meta[name="app-version"]')||{}).content||'';
@@ -2485,7 +2506,7 @@ $('lgF').addEventListener('submit',function(e){e.preventDefault();
 function applyRole(){setTimeout(mgUpd,0);HOYF=(me.rol==='tecnico'&&RESPONSABLES.indexOf(me.nombre)>=0)?me.nombre:'';
  var sup=me.rol==='supervisor',pb=document.querySelector('#nav button[data-v=v3]');
  if(pb)pb.style.display=sup?'':'none';$('bPr').style.display=sup?'':'none';
- $('bPed').style.display=sup?'':'none';$('bEn').style.display=sup?'':'none';$('bRp').style.display=sup?'':'none';$('bJ').style.display=sup?'':'none';$('bGs').style.display=sup?'':'none';$('bFe').style.display=sup?'':'none';$('bEq').style.display=sup?'':'none';$('bTu').style.display=sup?'':'none';aviso();
+ $('bPed').style.display=sup?'':'none';$('bEn').style.display=sup?'':'none';$('bRp').style.display=sup?'':'none';$('bJ').style.display=sup?'':'none';$('bAp').style.display=sup?'':'none';$('bGs').style.display=sup?'':'none';$('bEq').style.display=sup?'':'none';aviso();
  $('sesT').textContent='Sesión: '+me.nombre+' · '+(sup?'Coordinador':'Técnico');
  if(!sup&&!$('v3').hidden)show('v1')}
 onAuthStateChanged(auth,async function(u){
