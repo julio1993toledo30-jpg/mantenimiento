@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.46 · 02/12/2026 22:45">
+<meta name="app-version" content="V2.48 · 11/12/2026 13:34">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -295,7 +295,8 @@ body{background:#fff}
 <label>Qué ocurre <b class="rq">*</b><select id="fQk"><option value="off">No se trabaja en los turnos marcados</option><option value="on">Sí se trabaja en los turnos marcados</option></select></label>
 <div class="g2"><label>Desde <b class="rq">*</b><input type="date" id="fXd"></label><label>Hasta <small class="op">opcional</small><input type="date" id="fHa"></label></div>
 <div class="lb" style="margin-top:8px">Turnos <b class="rq">*</b></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 8px"><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" class="fT" value="Mañana" checked style="width:auto"> Mañana</label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" class="fT" value="Tarde" checked style="width:auto"> Tarde</label><label style="flex-direction:row;display:flex;gap:6px;align-items:center"><input type="checkbox" class="fT" value="Noche" checked style="width:auto"> Noche</label></div>
-<label>Horas trabajadas ese día <small class="op">opcional: si trabajan menos o más horas</small><input type="number" id="fXh" min="1" max="24" step="0.5" inputmode="decimal" placeholder="Ej.: 5"></label>
+<div class="mt" style="margin:4px 0 8px">Se pueden cargar varias excepciones el mismo día (por ejemplo: la tarde con 4 h y la noche sin trabajo). Cargue una y después la otra: se suman.</div>
+<label>Horas trabajadas en esos turnos <small class="op">opcional: si trabajan menos o más horas</small><input type="number" id="fXh" min="1" max="24" step="0.5" inputmode="decimal" placeholder="Ej.: 5"></label>
 <label>Motivo <b class="rq">*</b><input id="fMt" placeholder="Ej.: Feriado, baja de producción, aumento de producción"></label>
 <div class="ac"><button class="btn s" id="fAd">Agregar</button></div></div>
 <div id="fL" style="margin-top:14px"></div>
@@ -1220,8 +1221,9 @@ function wdOf(f){return new Date(f+'T12:00:00').getDay()}
 function SEM0(){return {1:['Mañana','Tarde','Noche'],2:['Mañana','Tarde','Noche'],3:['Mañana','Tarde','Noche'],4:['Mañana','Tarde','Noche'],5:['Mañana','Tarde','Noche'],6:['Mañana'],0:[]}}
 function metaTxt(h){return metaH(h)+' min'}
 function metaH(h){return h===8?META:Math.max(0,Math.round((h-1)*60))}
-function metaDia(f){if(sinTrab(f))return 0;var ex=FER[f],h=(ex&&typeof ex==='object'&&ex.h!=null&&ex.h!=='')?+ex.h:(HRS[wdOf(f)]!=null?+HRS[wdOf(f)]:8);return metaH(h)}
-function trab(f){var base=(SEM[wdOf(f)]||[]).slice(),ex=FER[f];if(ex){var o=typeof ex==='string'?{k:'off',t:TNN}:ex,t=o.t||TNN;if(o.k==='on'){t.forEach(function(x){if(base.indexOf(x)<0)base.push(x)})}else base=base.filter(function(x){return t.indexOf(x)<0})}return base}
+function ferL(f){var e=FER[f];if(!e)return[];if(typeof e==='string')return[{k:'off',t:TNN,m:e}];return Array.isArray(e)?e:[e]}
+function metaDia(f,tr){if(sinTrab(f))return 0;tr=tr||trab(f)[0]||'';var h=(HRS[wdOf(f)]!=null?+HRS[wdOf(f)]:8);ferL(f).forEach(function(e){if(e.h==null||e.h==='')return;var t=e.t||TNN,inT=t.indexOf(tr)>=0;if(e.k==='on'?inT:!inT)h=+e.h});return metaH(h)}
+function trab(f){var base=(SEM[wdOf(f)]||[]).slice();ferL(f).forEach(function(o){var t=o.t||TNN;if(o.k==='on'){t.forEach(function(x){if(base.indexOf(x)<0)base.push(x)})}else base=base.filter(function(x){return t.indexOf(x)<0})});return base}
 function turnoOn(f,tn){var b=trab(f);return tn?b.indexOf(tn)>=0:b.length>0}
 function sinTrab(f){return trab(f).length===0}
 function cuenta(t){return t.estado==='hecha'||!t.fecha||turnoOn(t.fecha,t.turno||'')}
@@ -1232,8 +1234,8 @@ function renderFer(){
  $('fS').innerHTML=h+'</table><div class="mt" style="margin-top:8px">Horas = horas del turno ese día. La meta de carga por técnico es (horas − 1) × 60 min: se descuenta 1 h (mate y carga de datos). Con 8 h, la meta es la habitual.</div>';
  var ks=Object.keys(FER).sort(),hs=dstr(jd()),ps=pendSin();
  var o=ps.length?'<div class="al" style="margin-bottom:10px"><b>'+ps.length+' tarea(s) repetitiva(s) pendiente(s) en turnos sin trabajo</b><div class="ac"><button class="btn g s" data-q="1">Quitar esas tareas</button></div></div>':'';
- $('fL').innerHTML=o+(ks.length?ks.map(function(k){var e=typeof FER[k]==='string'?{m:FER[k],k:'off',t:TNN}:FER[k];
-  return '<div class="box" style="margin-bottom:8px"><b>'+esc(DN[wdOf(k)]+' '+dmy(k))+'</b>'+(k<hs?' <span class="mt">(pasado)</span>':'')+'<div>'+(e.k==='on'?'Se trabaja':'No se trabaja')+': '+esc((e.t||TNN).join(', '))+'</div><div class="mt">'+esc(e.m||'')+(e.h!=null&&e.h!==''?' · '+e.h+' h de trabajo (meta '+metaH(+e.h)+' min)':'')+'</div><div class="ac"><button class="btn g s d" data-e="'+k+'">Eliminar</button></div></div>'}).join(''):'<div class="em">No hay excepciones cargadas.</div>');
+ $('fL').innerHTML=o+(ks.length?ks.map(function(k){var L=ferL(k);
+  return '<div class="box" style="margin-bottom:8px"><b>'+esc(DN[wdOf(k)]+' '+dmy(k))+'</b>'+(k<hs?' <span class="mt">(pasado)</span>':'')+L.map(function(e,i){return '<div style="'+(i?'border-top:1px solid var(--ln);margin-top:8px;padding-top:8px':'margin-top:4px')+'"><div>'+(e.k==='on'?'Se trabaja':'No se trabaja')+': '+esc((e.t||TNN).join(', '))+'</div><div class="mt">'+esc(e.m||'')+(e.h!=null&&e.h!==''?' · '+e.h+' h de trabajo (meta '+metaH(+e.h)+' min)':'')+'</div><div class="ac"><button class="btn g s d" data-e="'+k+'" data-i="'+i+'">Eliminar</button></div></div>'}).join('')+'</div>'}).join(''):'<div class="em">No hay excepciones cargadas.</div>');
 }
 function saveFer(){return setDoc(doc(fdb,'config','feriados'),{f:FER,sem:SEM,hr:HRS}).catch(dbErr)}
 $('bFe').onclick=function(){$('fp').classList.toggle('ro',!(me&&me.rol==='supervisor'));$('fXd').value='';$('fHa').value='';$('fMt').value='';renderFer();$('fp').hidden=false};
@@ -1242,17 +1244,17 @@ $('fAd').onclick=function(){if(!need([['fXd','Desde'],['fMt','Motivo']]))return;
  var t=[].filter.call(document.querySelectorAll('.fT'),function(x){return x.checked}).map(function(x){return x.value});
  if(!t.length){warn('Por favor, marque al menos un turno.');return}
  var a=$('fXd').value,z=$('fHa').value||a;if(z<a){warn('La fecha "hasta" no puede ser anterior a "desde".');return}
- for(var d=new Date(a+'T12:00:00');dstr(d)<=z;d.setDate(d.getDate()+1))FER[dstr(d)]={k:$('fQk').value,t:t,m:$('fMt').value.trim(),h:$('fXh').value===''?null:+$('fXh').value};
+ for(var d=new Date(a+'T12:00:00');dstr(d)<=z;d.setDate(d.getDate()+1)){var dk=dstr(d),ne={k:$('fQk').value,t:t,m:$('fMt').value.trim(),h:$('fXh').value===''?null:+$('fXh').value},ar=ferL(dk).slice();if(!ar.some(function(x){return x.k===ne.k&&x.m===ne.m&&x.h===ne.h&&(x.t||TNN).join()===t.join()}))ar.push(ne);FER[dk]=ar}
  saveFer().then(function(){$('fXd').value='';$('fHa').value='';$('fMt').value='';$('fXh').value='';msg('Excepción cargada');renderFer();render()})};
 $('fL').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
- if(b.dataset.e){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar';return}delete FER[b.dataset.e];saveFer().then(function(){renderFer();render()})}
+ if(b.dataset.e){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar';return}var ar=ferL(b.dataset.e).slice();ar.splice(+b.dataset.i||0,1);if(ar.length)FER[b.dataset.e]=ar;else delete FER[b.dataset.e];saveFer().then(function(){renderFer();render()})}
  else if(b.dataset.q){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar quitar';return}pendSin().forEach(function(t){delTask(t.id)});msg('Tareas repetitivas quitadas')}});
 
 var TUR={sem:{},cambios:[]},turReady=false,twk='';
 function monOf(f){var d=new Date(f+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return dstr(d)}
 function addD(f,n){var d=new Date(f+'T12:00:00');d.setDate(d.getDate()+n);return dstr(d)}
 function turnoTec(r,f){var w=monOf(f),b=(TUR.sem[w]||{})[r]||'',c=(TUR.cambios||[]).filter(function(x){return x.tec===r&&monOf(x.desde)===w&&x.desde<=f&&(!x.hasta||f<=x.hasta)}).sort(function(a,b){return String(a.en).localeCompare(String(b.en))});return c.length?c[c.length-1].turno:b}
-function metaTec(r,f){var tr=turnoTec(r,f);if(tr==='No trabaja')return 0;if(tr&&trab(f).indexOf(tr)<0)return 0;return metaDia(f)}
+function metaTec(r,f){var tr=turnoTec(r,f);if(tr==='No trabaja')return 0;if(tr&&trab(f).indexOf(tr)<0)return 0;return metaDia(f,tr)}
 function semPlan(w){return !!(TUR.sem[w]&&Object.keys(TUR.sem[w]).length)}
 function aviso(){var el=$('tAv');if(!el)return;if(!me||me.rol!=='supervisor'||!turReady){el.innerHTML='';$('tPend').innerHTML='';return}
  var hs=dstr(jd()),w0=monOf(hs),w1=addD(w0,7),dw=new Date(hs+'T12:00:00').getDay(),l=[];
@@ -1557,8 +1559,10 @@ function impParse(txt){
    else{last.reps.push({n:l,d:'',q:1});warns.push('Repuesto sin cantidad clara: «'+l+'». Puse 1 unidad.')}
    return}
   rep=false;
-  var est='',t=l,m2=t.match(/^(.*?)\s*\((\d{1,3})(?:\s*min\.?)?\)\s*\.?$/i)||t.match(/^(.*?)\s+(\d{1,3})\s*min\.?$/i);
+  var est='',t=l,m2=t.match(/^(.*?)\s*\((\d{1,3})(?:\s*min\.?)?\)\s*\.?$/i)||t.match(/^(.*?)\s+(\d{1,3})\s*(?:min(?:uto)?s?)\.?$/i);
   if(m2){t=m2[1].trim();est=+m2[2]}
+  else if((m2=t.match(/^(.*?)\s+(\d{1,2}(?:[.,]\d)?)\s*(?:h|hs|hr|hrs|horas?)\.?$/i))){t=m2[1].trim();est=Math.round(parseFloat(m2[2].replace(',','.'))*60)}
+  else if((m2=t.match(/^(.*?\.)\s*(\d{2,3})\s*$/))&&+m2[2]>=10&&+m2[2]<=480&&+m2[2]%5===0){t=m2[1].replace(/\.$/,'').trim();est=+m2[2]}
   var pre='',rest=t,ix=t.indexOf(':');if(ix>0&&ix<=60){pre=t.slice(0,ix).trim();rest=t.slice(ix+1).trim()}
   if(!rest){rest=t;pre=''}
   var o={i:it.length,f:cur.f,tec:cur.bor?'':cur.tec,bor:cur.bor,pre:pre,rest:rest,est:est,steps:[],reps:[]};
