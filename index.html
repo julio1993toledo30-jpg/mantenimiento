@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.48 · 11/12/2026 13:34">
+<meta name="app-version" content="V2.49 · 14/12/2026 22:18">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -2071,7 +2071,7 @@ function fmtP(n){return 'P-'+String(n).padStart(4,'0')}
 function phx(k){$(k+'Ph').innerHTML=FB[k].map(function(s,i){return '<div class="th"><img alt="Foto" src="'+fsrc(s)+'"><button data-xp="'+k+':'+i+'" aria-label="Quitar foto">×</button></div>'}).join('')}
 document.addEventListener('click',function(e){
  var b=e.target.closest('button[data-xp]');if(b){var a=b.dataset.xp.split(':');FB[a[0]].splice(+a[1],1);phx(a[0]);return}
- if(e.target.classList&&e.target.classList.contains('im')&&e.target.closest('#bp,#pv,#cp'))e.target.classList.toggle('big');
+ if(e.target.classList&&e.target.classList.contains('im')&&e.target.closest('#bp,#pv,#cp,#nl'))e.target.classList.toggle('big');
 });
 function nextCnt(doc_,cb,btn){var r=doc(fdb,'config',doc_);runTransaction(fdb,async function(tx){var x=await tx.get(r),n=((x.exists()&&x.data().n)||0)+1;tx.set(r,{n:n});return n}).then(cb).catch(function(e){if(btn)btn.disabled=false;dbErr(e)})}
 function abiertos(){return bors.filter(function(b){return b.tipo!=='nov'&&['convertido','descartado','completado'].indexOf(b.estado)<0})}
