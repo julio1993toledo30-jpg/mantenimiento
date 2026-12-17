@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.52 · 16/12/2026 21:50">
+<meta name="app-version" content="V2.53 · 16/12/2026 23:36">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -140,6 +140,32 @@ body{background:#fff}
 #prt .fo img{width:56mm;height:auto;border:1px solid #999;margin:0 2mm 2mm 0}
 .bc{background:var(--sf);border:1px dashed #5A636D;border-radius:12px;padding:12px;margin-bottom:10px}.bc h3{margin:0 0 4px;font-size:15px}.chs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chs button{background:var(--sf);color:var(--mu);border:1px solid var(--ln);border-radius:20px;padding:5px 12px;font:600 12px Archivo,sans-serif;min-height:34px;cursor:pointer}.chs button.on{background:#E08A2E26;color:var(--ac);border-color:#E08A2E88;font-weight:800}
 @media(min-width:1000px){.w{max-width:1180px}#nav .ni{max-width:1180px}#err,#okm,#upd{max-width:1156px}}
+@media(min-width:1000px){
+#nav{top:0;right:auto;bottom:0;width:220px;border-top:0;border-right:1px solid var(--ln);padding:14px 10px;overflow:auto}
+#nav .ni{display:flex;flex-direction:column;max-width:none;margin:0;gap:4px}
+#nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;font-size:15px;padding:0 14px;border-radius:10px;text-align:left}
+#nav button.on{background:#E08A2E22}
+#nav button:hover{background:#ffffff0d}
+#nav .bdg{top:10px;left:34px}
+#nvB{order:-1;margin-bottom:6px;border:1px solid var(--ln)}
+.w{max-width:none;margin:0 0 0 220px;padding:0 0 30px}
+#err,#okm,#upd{max-width:none;margin-left:220px}
+.vw{padding:16px 28px}.vw>.hd{margin:-16px -28px 0}
+#v1,#v3{--g:1}
+#v1 .act,#v3 .act{display:inline-flex;width:calc(33.33% - 10px);vertical-align:top;margin-right:12px}
+#v1 .act.red{width:calc(100% - 12px)}
+.pan:not([hidden]){left:220px;padding-left:28px;padding-right:28px}
+.pan#pan:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-content:start;padding-left:max(28px,calc((100% - 1200px)/2));padding-right:max(28px,calc((100% - 1200px)/2))}
+.pan#pan>*{grid-column:1/-1}
+#pan>#tPl{grid-column:1}#pan>#tRt{grid-column:2;display:block!important}
+#pan .tabs{display:none}
+#pan>.bk{justify-self:start}
+#pan.cnp>#tPl,#pan.cnp>#tRt{grid-column:auto}
+}
+#scO{position:fixed;inset:0;z-index:200;background:#000d;display:flex;align-items:center;justify-content:center;padding:14px}#scO[hidden]{display:none}
+#scO .bx{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;width:100%;max-width:480px}
+#scO video{width:100%;border-radius:10px;background:#000;max-height:50vh}
+#scL{font-size:14px;margin:8px 0;max-height:120px;overflow:auto}#scL div{padding:3px 0;border-top:1px solid var(--ln)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #lgn{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;display:flex;align-items:center;justify-content:center;padding:20px}#lgn[hidden]{display:none}#lgn .bx{width:100%;max-width:380px;margin:0}#lgn h1{margin:8px 0 4px;font-size:26px}#lgM{color:#F0A8A0;min-height:22px;font-size:14px;margin-top:6px}
 .ftb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}#pdT{grid-template-columns:repeat(3,1fr)}#pdT button{font-size:12px}
@@ -897,7 +923,7 @@ Ver las fotos adjuntas abajo.</li>
 </div>
 <datalist id="dlAr"></datalist><datalist id="dlEqF"></datalist><datalist id="dlEqAll"></datalist><datalist id="dlPt"></datalist>
 <label class="cm">Subparte <small class="op">opcional</small><input id="fSp" placeholder="Ej.: Correa"></label>
-<div id="sPv"><div class="sec">Repuestos a utilizar <small>(opcional · los previstos para esta tarea)</small></div><div id="pvL"></div><button type="button" class="btn g s" data-add="prev">Agregar repuesto a utilizar</button></div>
+<div id="sPv"><div class="sec">Repuestos a utilizar <small>(opcional · los previstos para esta tarea)</small></div><div id="pvL"></div><button type="button" class="btn g s" data-add="prev">Agregar repuesto a utilizar</button> <button type="button" class="btn g s" id="bScan" hidden>Escanear número de parte</button></div>
 <div class="box cm" id="acB" style="margin:4px 0 8px"><b>Acompañantes</b> <small class="op">opcional · si la tarea la hacen dos o más personas</small>
 <div class="g2" style="margin-top:6px"><select id="acS" aria-label="Agregar acompañante"></select><input id="acN" placeholder="Nombre" hidden></div>
 <button type="button" class="btn g s" id="acA" style="margin-top:6px">Agregar acompañante</button>
@@ -948,6 +974,11 @@ Ver las fotos adjuntas abajo.</li>
 <button data-v="v5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>Más</button>
 </div></nav>
 </div>
+<div id="scO" hidden role="dialog" aria-label="Escanear número de parte"><div class="bx"><b>Escanear número de parte</b>
+<video id="scV" playsinline muted></video>
+<div class="mt" id="scM">Apunte la cámara al código de barras o QR de la bolsita.</div>
+<div id="scL"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn g s" style="margin:0;display:inline-flex;align-items:center">Sacar foto<input type="file" id="scF" accept="image/*" capture="environment" hidden></label><button type="button" class="btn" id="scX" style="flex:1">Listo</button></div></div></div>
 <div id="prt"></div>
 <script>
 (function(){function w(t){var e=document.getElementById('lgW');if(e&&/Cargando|Sigue/.test(e.textContent)){e.textContent=t;e.style.color='#D17F78'}}
@@ -1489,7 +1520,7 @@ function qphs(){$('qPh').innerHTML=qfotos.map(function(s,i){return '<div class="
 function phs(){$('phF').innerHTML=fotos.map(function(s,i){return '<div class="th"><img alt="Foto" src="'+fsrc(s)+'"><button data-x="'+i+'" aria-label="Quitar foto">×</button></div>'}).join('')}
 var CNP=false,PVS=[],arAuto=false;
 function open(t){
- CNP=false;arAuto=false;$('pan').classList.remove('cnp');$('fTp').disabled=false;$('fFe').disabled=false;$('lEs').hidden=false;
+ CNP=false;arAuto=false;$('pan').classList.remove('cnp');$('bScan').hidden=!(me&&me.rol==='supervisor');$('fTp').disabled=false;$('fFe').disabled=false;$('lEs').hidden=false;
  fromBor=null;retP=[];edit=t?t.id:null;eot=t?t.ot:null;$('pT').textContent=t?('Editar tarea'+(t.ot?' · '+fmt(t.ot):'')):'Nueva tarea';
  var v={fTi:'titulo',fEq:'equipo',fPa:'parte',fSp:'sub',fDe:'detalle',fEs:'est',fRl:'real',fTu:'turno',fFb:'fb',fCn:'contrNom'};
  for(var k in v)$(k).value=t?(t[v[k]]==null?'':t[v[k]]):'';
@@ -1730,7 +1761,7 @@ $('bS').onclick=function(){
  var ti=$('fTi').value.trim();
  var ok=okp;
  var ct=$('fCt').checked;
- var pvN=[],pvMap=[];L.prev.forEach(function(p,i){if(String(p.n).trim()||String(p.d).trim()){pvMap[i]=pvN.length;pvN.push({n:String(p.n).trim(),d:String(p.d).trim(),q:p.q})}});pvN=nq(pvN);
+ var pvN=[],pvMap=[];L.prev.forEach(function(p,i){if(String(p.n).trim()||String(p.d).trim()){pvMap[i]=pvN.length;pvN.push({n:String(p.n).trim(),d:String(p.d).trim(),q:p.q})}});pvN=nq(pvN);if(window.__saveCat)window.__saveCat(pvN);
  var exT=tasks.filter(function(x){return x.id===edit})[0],stS=$('fSt').value,pvU=[];
  if(stS==='pendiente'){pvU=((exT&&exT.parts)||[]).filter(function(x){return x.pk!=null&&x.pk<pvN.length})}
  else if(stS!=='noreal'){L.prev.forEach(function(p,i){var sv=PVS[i];if(pvMap[i]==null||!sv||!sv.on)return;var q=sv.q==null?pvN[pvMap[i]].q:(parseInt(sv.q,10)||0);if(q<1)return;pvU.push({n:pvN[pvMap[i]].n,d:pvN[pvMap[i]].d,q:q,pk:pvMap[i]})})}
@@ -2741,7 +2772,33 @@ $('ctL').addEventListener('click',function(e){var b=e.target.closest('button');i
  if(b.dataset.cla){var dd=ctDay||dstr(jd()),n=0;notas.forEach(function(x){if(x.dia===dd&&x.paso===b.dataset.cla&&x.por!==me.nombre&&!(x.lect||{})[me.nombre]){var o={};o[me.nombre]=hhmm();n++;setDoc(doc(fdb,'notas',String(x.id)),{lect:o},{merge:true}).catch(dbErr)}});if(n)msg('Lectura confirmada')}
  else if(b.dataset.cx){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar borrado';return}deleteDoc(doc(fdb,'notas',b.dataset.cx)).catch(dbErr)}});
 $('bPcd').onclick=function(){$('pcdS').hidden=!(me&&me.rol==='supervisor');$('pcd').hidden=false};
+/* V2.53 escaneo de número de parte (solo coordinadores) */
+(function(){
+var st=null,loop=null,det=null,seen={},cnt=0;
+function cat(){try{return JSON.parse(localStorage.getItem('repCat')||'{}')}catch(e){return{}}}
+window.__saveCat=function(arr){try{var c=cat();(arr||[]).forEach(function(r){if(r&&r.n&&r.d)c[String(r.d).trim()]=r.n});localStorage.setItem('repCat',JSON.stringify(c))}catch(e){}};
+function add(code){code=String(code||'').trim();if(!code||seen[code])return;seen[code]=1;cnt++;
+ var nm=cat()[code]||'';L.prev.push({n:nm,d:code,q:1});PVS.push({on:true,q:null});rows('prev');
+ try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}
+ var d=document.createElement('div');d.textContent=code+(nm?' · '+nm:'');$('scL').appendChild(d);$('scM').textContent='Leído: '+code+'. Puede seguir con otra bolsita o tocar Listo.'}
+function stop(){if(loop)clearInterval(loop);loop=null;if(st)st.getTracks().forEach(function(t){t.stop()});st=null;$('scO').hidden=true}
+function ok(){return 'BarcodeDetector' in window}
+function mk(){return new BarcodeDetector()}
+$('bScan').onclick=function(){
+ seen={};cnt=0;$('scL').innerHTML='';$('scO').hidden=false;
+ if(!ok()){$('scM').textContent='Este navegador no lee códigos. Pruebe con Chrome en el celular, o escriba el número a mano.';return}
+ det=mk();$('scM').textContent='Apunte la cámara al código de barras o QR de la bolsita.';
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('scM').textContent='No se pudo abrir la cámara. Use "Sacar foto".';return}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){st=s;var v=$('scV');v.srcObject=s;v.play();
+  loop=setInterval(function(){if(v.readyState<2)return;det.detect(v).then(function(r){r.forEach(function(b){add(b.rawValue)})}).catch(function(){})},400)
+ }).catch(function(){$('scM').textContent='No se pudo abrir la cámara (permiso). Use "Sacar foto" o escriba el número.'})};
+$('scX').onclick=stop;
+$('scF').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f)return;
+ if(!ok()){$('scM').textContent='Este navegador no lee códigos en fotos. Escriba el número a mano.';return}
+ createImageBitmap(f).then(function(im){return mk().detect(im)}).then(function(r){if(!r.length)$('scM').textContent='No se encontró ningún código en la foto. Pruebe de más cerca.';r.forEach(function(b){add(b.rawValue)})}).catch(function(){$('scM').textContent='No se pudo leer la foto.'})};
 })();
+})();
+
 </script>
 </body>
 </html>
