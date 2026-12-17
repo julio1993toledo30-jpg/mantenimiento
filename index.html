@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.51 · 16/12/2026 14:03">
+<meta name="app-version" content="V2.52 · 16/12/2026 21:50">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -74,7 +74,8 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin-bottom
 label>*{margin-top:4px;font-weight:400;color:var(--ink)}
 .sec{font-weight:800;margin:14px 0 6px;font-size:15px}
 .pr{display:grid;grid-template-columns:1fr 1fr 62px 40px;gap:6px;margin-bottom:6px}
-.pvr{display:grid;grid-template-columns:1fr 62px;gap:8px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;margin-bottom:6px}.pvr label{display:flex;align-items:center;gap:10px;margin:0;font-weight:400;color:var(--ink)}.pvr input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;margin:0;flex:none}.pvr input[type=number]{min-height:0;padding:6px}.pvr small{color:var(--mu);display:block}.pvh{background:#D6B85F18;border:1px solid #D6B85F66;color:#D6B85F;border-radius:9px;padding:7px 9px;font-size:13px;margin:0 0 8px}
+.pvr{display:grid;grid-template-columns:1fr 62px;gap:8px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;margin-bottom:6px}.pvr label{display:flex;align-items:center;gap:10px;margin:0;font-weight:400;color:var(--ink)}.pvr input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;margin:0;flex:none}.pvr input[type=number]{min-height:0;padding:6px}.pvr small{color:var(--mu);display:block}#pan.cnp .tabs{display:none}
+.pvh{background:#D6B85F18;border:1px solid #D6B85F66;color:#D6B85F;border-radius:9px;padding:7px 9px;font-size:13px;margin:0 0 8px}
 .pr button,.th button{border:1px solid var(--ln);background:var(--sf);border-radius:8px;cursor:pointer;color:var(--rd);font-size:18px;padding:0}
 .ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .th{position:relative}
@@ -877,16 +878,17 @@ Ver las fotos adjuntas abajo.</li>
 <div class="lgq"><b class="rq">*</b> Obligatorio. Tiempo real, turno y feedback se piden cuando la tarea ya no está pendiente. Subparte, repuestos y fotos son opcionales.</div>
 <div class="tabs" role="tablist"><button type="button" class="tb p on" id="tbP" data-tab="1">1 · Planificación</button><button type="button" class="tb r" id="tbR" data-tab="2">2 · Retroalimentación</button></div>
 <div class="blk p" id="tPl">
-<h3>Planificación</h3><div class="mt">La completa quien crea y organiza la tarea.</div>
+<h3 class="cnh">Planificación</h3><div class="mt cnh">La completa quien crea y organiza la tarea.</div>
 <label>Tarea <b class="rq">*</b><input id="fTi" placeholder="Ej.: Cambiar correa del compresor"></label>
+<label id="lDe">Detalle de tarea <b class="rq" id="rqDe">*</b><textarea id="fDe" rows="3" placeholder="Qué hay que hacer, herramientas, advertencias"></textarea></label>
 <div class="g2">
-<label>Tipo de mantenimiento <b class="rq">*</b><select id="fTp"></select></label>
-<div class="mt" id="fTpH" style="margin:-4px 0 10px"></div>
+<label class="cm">Tipo de mantenimiento <b class="rq">*</b><select id="fTp"></select></label>
+<div class="mt cm" id="fTpH" style="margin:-4px 0 10px"></div>
 <label>Prioridad <b class="rq">*</b><select id="fPr"><option value="baja">Baja</option><option value="media" selected>Media</option><option value="alta">Alta</option><option value="critica">Crítica</option></select></label>
 </div>
 <div class="g2">
-<label>Creada por <b class="rq">*</b><select id="fCr"></select></label>
-<label>Responsable <b class="rq">*</b><select id="fRe"></select></label>
+<label class="cm">Creada por <b class="rq">*</b><select id="fCr"></select></label>
+<label id="lRe">Responsable <b class="rq">*</b><select id="fRe"></select></label>
 </div>
 <div class="g3">
 <label>Área <b class="rq">*</b><input id="fAr" list="dlAr" placeholder="Elegir de la lista o escribir" autocomplete="off"></label>
@@ -894,31 +896,30 @@ Ver las fotos adjuntas abajo.</li>
 <label>Parte <b class="rq">*</b><input id="fPa" list="dlPt" placeholder="Elegir de la lista o escribir" autocomplete="off"></label>
 </div>
 <datalist id="dlAr"></datalist><datalist id="dlEqF"></datalist><datalist id="dlEqAll"></datalist><datalist id="dlPt"></datalist>
-<label>Subparte <small class="op">opcional</small><input id="fSp" placeholder="Ej.: Correa"></label>
-<label id="lDe">Detalle de tarea <b class="rq" id="rqDe">*</b><textarea id="fDe" rows="3" placeholder="Qué hay que hacer, herramientas, advertencias"></textarea></label>
+<label class="cm">Subparte <small class="op">opcional</small><input id="fSp" placeholder="Ej.: Correa"></label>
 <div id="sPv"><div class="sec">Repuestos a utilizar <small>(opcional · los previstos para esta tarea)</small></div><div id="pvL"></div><button type="button" class="btn g s" data-add="prev">Agregar repuesto a utilizar</button></div>
-<div class="box" id="acB" style="margin:4px 0 8px"><b>Acompañantes</b> <small class="op">opcional · si la tarea la hacen dos o más personas</small>
+<div class="box cm" id="acB" style="margin:4px 0 8px"><b>Acompañantes</b> <small class="op">opcional · si la tarea la hacen dos o más personas</small>
 <div class="g2" style="margin-top:6px"><select id="acS" aria-label="Agregar acompañante"></select><input id="acN" placeholder="Nombre" hidden></div>
 <button type="button" class="btn g s" id="acA" style="margin-top:6px">Agregar acompañante</button>
 <div id="acL" class="mt" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px"></div></div>
-<label class="ck ct" hidden><input type="checkbox" id="fCt"> Contratista</label>
+<label class="ck ct cm" hidden><input type="checkbox" id="fCt"> Contratista</label>
 <label id="lCn" hidden>Empresa contratista <b class="rq">*</b><input id="fCn" placeholder="Ej.: Frío Sur S.A."></label>
-<div class="g3">
+<div class="g3 cm">
 <label>Fecha <b class="rq">*</b><input type="date" id="fFe"></label>
 <label>Turno <b class="rq">*</b><select id="fTu"><option value="">Seleccionar</option><option>Mañana</option><option>Tarde</option><option>Noche</option></select></label>
 <label id="lEs">Tiempo estimado (min) <b class="rq">*</b><input type="number" id="fEs" min="0" step="5" inputmode="numeric"></label>
 </div>
-<div class="sm" id="fSm"></div>
-<label id="lHf" hidden>Hora aproximada de la falla <b class="rq">*</b><input type="time" id="fHf"></label>
+<div class="sm cm" id="fSm"></div>
+<label id="lHf" class="cm" hidden>Hora aproximada de la falla <b class="rq">*</b><input type="time" id="fHf"></label>
 </div>
 <div class="blk r" id="tRt" hidden>
-<h3>Retroalimentación</h3><div class="mt">La completa quien hace la tarea, al cerrarla. Mientras esté pendiente se puede dejar vacía.</div>
+<h3 class="cnh">Retroalimentación</h3><div class="mt cnh">La completa quien hace la tarea, al cerrarla. Mientras esté pendiente se puede dejar vacía.</div>
 <label>Estado <b class="rq">*</b><select id="fSt"><option value="pendiente">Pendiente</option><option value="hecha">Realizado</option><option value="noreal">No realizado</option><option value="incompleto">Incompleto</option></select></label>
 <label id="lMo" hidden>Motivo por el que no se completó <b class="rq">*</b><select id="fMo"></select></label>
 <label id="lMoO" hidden>Describí cuál fue el motivo <b class="rq">*</b><input id="fMoO" placeholder="Por qué no se completó"></label>
 <div class="g2">
 <label>Tiempo real (min) <b class="rq" id="rqRl">*</b> <small class="op" id="opRl">al cerrar</small><input type="number" id="fRl" min="0" step="5" inputmode="numeric"></label>
-<label>Horas de máquina <small class="op">opcional</small><input type="number" id="fHm" min="0" step="1" inputmode="numeric"></label>
+<label class="cm">Horas de máquina <small class="op">opcional</small><input type="number" id="fHm" min="0" step="1" inputmode="numeric"></label>
 </div>
 <div id="xpC" hidden><div class="sec">Repuestos a utilizar (previstos)</div><div class="pvh">Ya vienen tildados. Destildar los que no se utilizaron.</div><div id="pvCL"></div></div>
 <div class="sec" id="pSecU">Repuestos utilizados <small>(opcional)</small></div>
@@ -928,7 +929,7 @@ Ver las fotos adjuntas abajo.</li>
 <div class="mt" style="margin-bottom:6px">Al guardar se envía la solicitud. Los que ya se pidieron antes se ven en la orden.</div>
 <div id="npL"></div>
 <button type="button" class="btn g s" data-add="npedir">Agregar repuesto a pedir</button>
-<label style="margin-top:14px">Feedback: qué se hizo y cómo quedó <small class="op">al cerrar; si quedó incompleta o no se hizo, contá el motivo</small><textarea id="fFb" rows="3" placeholder="Qué se hizo, cómo quedó, observaciones"></textarea></label>
+<label id="lFb" style="margin-top:14px">Feedback: qué se hizo y cómo quedó <small class="op">al cerrar; si quedó incompleta o no se hizo, contá el motivo</small><textarea id="fFb" rows="3" placeholder="Qué se hizo, cómo quedó, observaciones"></textarea></label>
 <div class="sec">Fotos <small>(opcional)</small></div>
 <div class="fb"><label class="btn g s">Tomar foto<input type="file" id="fFc" accept="image/*" capture="environment"></label><label class="btn g s">Elegir de la galería<input type="file" id="fFo" accept="image/*" multiple></label></div>
 </div>
@@ -1014,7 +1015,7 @@ function setSel(id,list,v,ph){
  el.innerHTML='<option value="">'+ph+'</option>'+a.map(function(x){return '<option>'+esc(x)+'</option>'}).join('');
  el.value=v||'';
 }
-function togMo(){var a=$('fSt').value,q=$('qSt').value;$('lHf').hidden=$('fTp').value!=='Correctivo no programado';$('lDe').hidden=CNP;$('rqDe').hidden=$('fTp').value==='Correctivo no programado';$('sPv').hidden=CNP;if(!$('lHf').hidden&&!$('fHf').value)$('fHf').value=hhmm();$('lMo').hidden=!(a==='incompleto'||a==='noreal');$('lqMo').hidden=q!=='incompleto';$('lMoO').hidden=$('lMo').hidden||$('fMo').value!=='Otro';$('lqMoO').hidden=$('lqMo').hidden||$('qMo').value!=='Otro';$('fFb').placeholder=MOH[$('fMo').value]||'Qué se hizo, cómo quedó, observaciones';var rq=a!=='pendiente'||CNP;$('rqRl').hidden=!rq;$('opRl').textContent=a==='pendiente'?(CNP?'en Pendiente cargue 0':'se completa al cerrar'):(a==='noreal'?'obligatorio; si no se hizo nada, cargue 0':'obligatorio, mayor que 0');$('fRl').placeholder=(a==='pendiente'&&CNP)?'0':'';$('fTpH').textContent=TDS[$('fTp').value]||''}
+function togMo(){var a=$('fSt').value,q=$('qSt').value;$('lHf').hidden=$('fTp').value!=='Correctivo no programado';$('sPv').hidden=CNP;$('lFb').hidden=CNP;$('fDe').placeholder=CNP?'Qué pasó y qué se hizo':'Qué hay que hacer, herramientas, advertencias';if(!$('lHf').hidden&&!$('fHf').value)$('fHf').value=hhmm();$('lMo').hidden=!(a==='incompleto'||a==='noreal');$('lqMo').hidden=q!=='incompleto';$('lMoO').hidden=$('lMo').hidden||$('fMo').value!=='Otro';$('lqMoO').hidden=$('lqMo').hidden||$('qMo').value!=='Otro';$('fFb').placeholder=MOH[$('fMo').value]||'Qué se hizo, cómo quedó, observaciones';var rq=a!=='pendiente'||CNP;$('rqRl').hidden=!rq;$('opRl').textContent=a==='pendiente'?(CNP?'en Pendiente cargue 0':'se completa al cerrar'):(a==='noreal'?'obligatorio; si no se hizo nada, cargue 0':'obligatorio, mayor que 0');$('fRl').placeholder=(a==='pendiente'&&CNP)?'0':'';$('fTpH').textContent=TDS[$('fTp').value]||''}
 function ctog(){$('lCn').hidden=!$('fCt').checked}
 function syncCt(){var c=$('fRe').value==='Contratista';$('fCt').checked=c;ctog();try{sumF()}catch(e){}}
 document.addEventListener('change',function(e){if(e.target.id==='fRe')syncCt()});document.addEventListener('input',function(e){if(e.target.id==='fRe')syncCt()});
@@ -1456,7 +1457,8 @@ $('bQ').onclick=function(){
  $('fFe').value=dstr(jd());$('fFe').disabled=true;
  $('lEs').hidden=true;$('fEs').value='';
  $('fTu').value=turnoNow();
- var w=me&&me.nombre||'';if(w&&me.rol==='tecnico'){$('fRe').value=w}acRender();
+ var w=me&&me.nombre||'';if(w){$('fRe').value=w;$('fCr').value=w}acRender();
+ $('pan').classList.add('cnp');
  $('fSt').value='hecha';togMo();tabSet(1);
 };
 $('qX').onclick=function(){$('qp').hidden=true};
@@ -1487,7 +1489,7 @@ function qphs(){$('qPh').innerHTML=qfotos.map(function(s,i){return '<div class="
 function phs(){$('phF').innerHTML=fotos.map(function(s,i){return '<div class="th"><img alt="Foto" src="'+fsrc(s)+'"><button data-x="'+i+'" aria-label="Quitar foto">×</button></div>'}).join('')}
 var CNP=false,PVS=[],arAuto=false;
 function open(t){
- CNP=false;arAuto=false;$('fTp').disabled=false;$('fFe').disabled=false;$('lEs').hidden=false;
+ CNP=false;arAuto=false;$('pan').classList.remove('cnp');$('fTp').disabled=false;$('fFe').disabled=false;$('lEs').hidden=false;
  fromBor=null;retP=[];edit=t?t.id:null;eot=t?t.ot:null;$('pT').textContent=t?('Editar tarea'+(t.ot?' · '+fmt(t.ot):'')):'Nueva tarea';
  var v={fTi:'titulo',fEq:'equipo',fPa:'parte',fSp:'sub',fDe:'detalle',fEs:'est',fRl:'real',fTu:'turno',fFb:'fb',fCn:'contrNom'};
  for(var k in v)$(k).value=t?(t[v[k]]==null?'':t[v[k]]):'';
@@ -1507,7 +1509,7 @@ fotos=t?(t.fotos||[]).slice():[];
  $('fAr').value=t&&t.area||'';$('fMoO').value=t&&t.motivoOtro||'';areaDL();tabSet(t&&me&&me.rol!=='supervisor'?2:1);togMo();
  $('pan').hidden=false;$('fTi').focus();$('pan').scrollIntoView({block:'start'});
 }
-function tabSet(n){if(n===2)drawPv();$('tPl').hidden=n!==1;$('tRt').hidden=n!==2;$('tbP').classList.toggle('on',n===1);$('tbR').classList.toggle('on',n===2)}
+function tabSet(n){if(n===2||$('pan').classList.contains('cnp'))drawPv();if($('pan').classList.contains('cnp')){$('tPl').hidden=false;$('tRt').hidden=false;return}$('tPl').hidden=n!==1;$('tRt').hidden=n!==2;$('tbP').classList.toggle('on',n===1);$('tbR').classList.toggle('on',n===2)}
 function drawPv(){var h='',any=false;
  L.prev.forEach(function(p,i){if(!(String(p.n).trim()||String(p.d).trim()))return;any=true;var s=PVS[i]||(PVS[i]={on:true,q:null}),q=s.q==null?(parseInt(p.q,10)||1):s.q;
   h+='<div class="pvr"><label><input type="checkbox" data-pv="'+i+'"'+(s.on?' checked':'')+'><span><b>'+esc(p.n||p.d)+'</b>'+(p.n&&p.d?'<small>'+esc(p.d)+'</small>':'')+'</span></label><input type="number" min="1" step="1" inputmode="numeric" data-pq="'+i+'" value="'+esc(q)+'" aria-label="Cantidad"></div>'});
@@ -1718,9 +1720,9 @@ $('bS').onclick=function(){
  if($('fCt').checked)rl.push(['fCn','Nombre del contratista']);
  if($('fTp').value==='Correctivo no programado')rl.push(['fHf','Hora aproximada de la falla']);
  rl.push(['fAr','Área']);
- rl.push(['fTu','Turno'],['fEq','Sector / Equipo']);if(!(edit&&(tasks.filter(function(x){return x.id===edit})[0]||{}).parte===''))rl.push(['fPa','Parte']);if($('fTp').value!=='Correctivo no programado')rl.push(['fDe','Detalle de tarea']);rl.push(['fSt','Estado'],['fFe','Fecha']);if(!CNP)rl.push(['fEs','Tiempo estimado',1]);
+ rl.push(['fTu','Turno'],['fEq','Sector / Equipo']);if(!(edit&&(tasks.filter(function(x){return x.id===edit})[0]||{}).parte===''))rl.push(['fPa','Parte']);rl.push(['fDe','Detalle de tarea'],['fSt','Estado'],['fFe','Fecha']);if(!CNP)rl.push(['fEs','Tiempo estimado',1]);
  if(['incompleto','noreal'].indexOf($('fSt').value)>=0){rl.push(['fMo','Motivo']);if($('fMo').value==='Otro')rl.push(['fMoO','Descripción del motivo'])}
- if($('fSt').value!=='pendiente')rl.push(['fRl','Tiempo real',$('fSt').value==='noreal'?0:1],['fFb','Feedback']);else if(CNP)rl.push(['fRl','Tiempo real']);
+ if($('fSt').value!=='pendiente')rl.push(['fRl','Tiempo real',$('fSt').value==='noreal'?0:1]);if(!CNP)rl.push(['fFb','Feedback']);else if(CNP)rl.push(['fRl','Tiempo real']);
  if(!need(rl)){tabFor();return}
  if(L.npedir.some(function(p){return !String(p.n).trim()&&String(p.d).trim()})){tabSet(2);warn('Por favor, escriba el nombre del repuesto en cada fila de «Repuestos a pedir».');return}
  var ak=$('fRe').value+'|'+$('fFe').value;
@@ -1732,7 +1734,7 @@ $('bS').onclick=function(){
  var exT=tasks.filter(function(x){return x.id===edit})[0],stS=$('fSt').value,pvU=[];
  if(stS==='pendiente'){pvU=((exT&&exT.parts)||[]).filter(function(x){return x.pk!=null&&x.pk<pvN.length})}
  else if(stS!=='noreal'){L.prev.forEach(function(p,i){var sv=PVS[i];if(pvMap[i]==null||!sv||!sv.on)return;var q=sv.q==null?pvN[pvMap[i]].q:(parseInt(sv.q,10)||0);if(q<1)return;pvU.push({n:pvN[pvMap[i]].n,d:pvN[pvMap[i]].d,q:q,pk:pvMap[i]})})}
- var t={id:edit||Date.now(),titulo:ti,tipo:$('fTp').value,equipo:$('fEq').value.trim(),parte:$('fPa').value.trim(),sub:$('fSp').value.trim(),area:$('fAr').value.trim(),resp:$('fRe').value,acomp:AC.slice(),contr:ct,contrNom:ct?$('fCn').value.trim():'',detalle:$('fDe').value.trim()||($('fTp').value==='Correctivo no programado'?ti:''),prio:$('fPr').value,estado:$('fSt').value,fecha:$('fFe').value,est:$('fEs').value===''?(CNP&&$('fRl').value!==''?(+$('fRl').value)/60:''):(+$('fEs').value)/60,real:$('fRl').value===''?'':(+$('fRl').value)/60,turno:$('fTu').value,parts:pvU.concat(ok(L.parts)),prev:pvN,horas:$('fHm').value===''?'':+$('fHm').value,pedir:ok(L.pedir),fb:$('fFb').value.trim(),fotos:fotos,cre:$('fCr').value,motivo:(['incompleto','noreal'].indexOf($('fSt').value)>=0?$('fMo').value:''),motivoOtro:(['incompleto','noreal'].indexOf($('fSt').value)>=0&&$('fMo').value==='Otro'?$('fMoO').value.trim():'')};
+ var t={id:edit||Date.now(),titulo:ti,tipo:$('fTp').value,equipo:$('fEq').value.trim(),parte:$('fPa').value.trim(),sub:$('fSp').value.trim(),area:$('fAr').value.trim(),resp:$('fRe').value,acomp:AC.slice(),contr:ct,contrNom:ct?$('fCn').value.trim():'',detalle:$('fDe').value.trim(),prio:$('fPr').value,estado:$('fSt').value,fecha:$('fFe').value,est:$('fEs').value===''?(CNP&&$('fRl').value!==''?(+$('fRl').value)/60:''):(+$('fEs').value)/60,real:$('fRl').value===''?'':(+$('fRl').value)/60,turno:$('fTu').value,parts:pvU.concat(ok(L.parts)),prev:pvN,horas:$('fHm').value===''?'':+$('fHm').value,pedir:ok(L.pedir),fb:CNP&&$('fSt').value!=='pendiente'?$('fDe').value.trim():$('fFb').value.trim(),fotos:fotos,cre:$('fCr').value,motivo:(['incompleto','noreal'].indexOf($('fSt').value)>=0?$('fMo').value:''),motivoOtro:(['incompleto','noreal'].indexOf($('fSt').value)>=0&&$('fMo').value==='Otro'?$('fMoO').value.trim():'')};
  var npd=ok(L.npedir),nowP=dstr(jd())+'T'+hhmm(),corP=!!(me&&me.rol==='supervisor');
  if(npd.length)t.pedir=t.pedir.concat(npd.map(function(r){var o={n:String(r.n).trim(),d:String(r.d).trim(),q:r.q,ok:false,sol:me.nombre,solFec:nowP};if(corP){o.dec='comprar';o.nota='';o.decPor=me.nombre;o.decFec=nowP}return o}));
  var ex=tasks.filter(function(x){return x.id===edit})[0];
