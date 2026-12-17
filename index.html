@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.55 · 17/12/2026 08:44">
+<meta name="app-version" content="V2.57 · 17/12/2026 10:36">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -157,7 +157,7 @@ body{background:#fff}
 .pan:not([hidden]){left:var(--nw);padding-left:28px;padding-right:28px}
 .pan#pan:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-content:start;padding-left:max(28px,calc((100% - 1200px)/2));padding-right:max(28px,calc((100% - 1200px)/2))}
 .pan#pan>*{grid-column:1/-1}
-#pan>#tPl{grid-column:1}#pan>#tRt{grid-column:2;display:block!important}
+#pan>#tPl{grid-column:1;display:block!important}#pan>#tRt{grid-column:2;display:block!important}
 #pan .tabs{display:none}
 #pan>.bk{justify-self:start}
 #pan.cnp>#tPl,#pan.cnp>#tRt{grid-column:auto}
@@ -2474,9 +2474,10 @@ function enDrawV(){$('enV').innerHTML=ENVD.map(function(E,a){return '<div style=
 function enRes(){var E=ENVD[ENS],o=enCalc();
  $('enR').innerHTML=o.cons.length?'<div class="lb" style="margin-top:0"><b>Consumido en '+enF(o.q)+(o.q===1?' envase':' envases')+'</b></div><table style="width:100%">'+o.cons.map(function(c){return '<tr><td>'+esc(c.n)+'</td><td style="text-align:right"><b>'+enF(c.v)+' g</b></td></tr>'}).join('')+'</table>':'<div class="em">Cargue la cantidad de envases usados para ver el consumo de '+esc(E.e)+'.</div>';
  if(o.cons.length&&o.rec){$('enD').hidden=false;$('enD').innerHTML='<div class="lb" style="margin-top:0"><b>Para devolver</b></div><table style="width:100%">'+o.dev.map(function(c){return '<tr><td>'+esc(c.n)+'</td><td style="text-align:right"><b'+(c.v<0?' style="color:#D17F78"':'')+'>'+enF(c.v)+c.u+'</b></td></tr>'}).join('')+'</table>'+(o.dev.some(function(c){return c.v<0})?'<div class="mt" style="margin-top:6px;color:#D17F78">Un valor negativo significa que se consumió más de lo recibido. Revise los datos.</div>':'')}else $('enD').hidden=true}
-function enTxtF(env,f,q,m,cons,dev){var t='Envase: '+env+'\nFecha: '+(f?dmy(f):'')+'\nEnvases usados: '+enF(q)+(m?'\nMotivo: '+m:'')+'\n\nConsumido:\n'+cons.map(function(c){return '- '+c.n+': '+enF(c.v)+' g'}).join('\n');
- if(dev&&dev.length)t+='\n\nPara devolver:\n'+dev.map(function(c){return '- '+c.n+': '+enF(c.v)+c.u}).join('\n');
- return t}
+function enTxtF(env,f,q,m,cons,dev){var mo=m?String(m).split(',')[0].trim():'';mo=mo?mo.charAt(0).toLowerCase()+mo.slice(1):'';
+ var t='Buenos días, adjunto detalles de insumos utilizados'+(mo?' para '+mo:'')+'\n\nEnvase: '+env+'\nFecha: '+(f?dmy(f):'')+(m?'\nMotivo: '+m:'')+'\nEnvases usados: '+enF(q)+'\n'+cons.map(function(c){return c.n+': '+enF(c.v)+' g'}).join('\n');
+ if(dev&&dev.length)t+='\n\nMateria prima a devolver:\n'+dev.map(function(c){return c.n+': '+enF(c.v)+c.u}).join('\n');
+ return t+'\n\nCualquier consulta estamos a disposición. Saludos!'}
 function enTxt(){var E=ENVD[ENS],o=enCalc();return enTxtF(E.e,$('enF').value,o.q,$('enM').value.trim(),o.cons,o.rec?o.dev:null)}
 var ENH=[],ENLIM=30,ENMORE=false;
 function enDrawH(){$('enH').innerHTML=ENH.length?ENH.map(function(r){return '<div class="box"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(r.env)+' · '+enF(r.q)+(r.q===1?' envase':' envases')+'</b><span class="mt">'+esc(dmy(r.f||''))+'</span></div>'+(r.m?'<div class="mt">Motivo: '+esc(r.m)+'</div>':'')+'<div style="margin-top:6px">'+r.cons.map(function(c){return esc(c.n)+' <b>'+enF(c.v)+' g</b>'}).join(' · ')+'</div>'+(r.dev&&r.dev.length?'<div class="mt" style="margin-top:6px">Para devolver: '+r.dev.map(function(c){return esc(c.n)+' '+enF(c.v)+c.u}).join(' · ')+'</div>':'')+'<div class="mt" style="margin-top:4px">Cargó '+esc(r.por||'')+'</div><div class="ac" style="margin-top:8px"><button class="btn g s" data-ehc="'+r.id+'">Copiar para correo</button><button class="btn g s" data-ehd="'+r.id+'" style="color:#D17F78;border-color:#D17F7888">Borrar</button></div></div>'}).join('')+(ENMORE?'<div class="ac"><button class="btn g" id="enMo">Ver más</button></div>':''):'<div class="em">Todavía no hay pruebas guardadas.</div>'}
