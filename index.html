@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.57 · 17/12/2026 10:36">
+<meta name="app-version" content="V2.58 · 17/12/2026 12:26">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -1777,7 +1777,7 @@ $('bS').onclick=function(){
  rl.push(['fAr','Área']);
  rl.push(['fTu','Turno'],['fEq','Sector / Equipo']);if(!(edit&&(tasks.filter(function(x){return x.id===edit})[0]||{}).parte===''))rl.push(['fPa','Parte']);rl.push(['fDe','Detalle de tarea'],['fSt','Estado'],['fFe','Fecha']);if(!CNP)rl.push(['fEs','Tiempo estimado',1]);
  if(['incompleto','noreal'].indexOf($('fSt').value)>=0){rl.push(['fMo','Motivo']);if($('fMo').value==='Otro')rl.push(['fMoO','Descripción del motivo'])}
- if($('fSt').value!=='pendiente')rl.push(['fRl','Tiempo real',$('fSt').value==='noreal'?0:1]);if(!CNP)rl.push(['fFb','Feedback']);else if(CNP)rl.push(['fRl','Tiempo real']);
+ if($('fSt').value!=='pendiente'){rl.push(['fRl','Tiempo real',$('fSt').value==='noreal'?0:1]);if(!CNP)rl.push(['fFb','Feedback'])}else if(CNP)rl.push(['fRl','Tiempo real']);
  if(!need(rl)){tabFor();return}
  if(L.npedir.some(function(p){return !String(p.n).trim()&&String(p.d).trim()})){tabSet(2);warn('Por favor, escriba el nombre del repuesto en cada fila de «Repuestos a pedir».');return}
  var ak=$('fRe').value+'|'+$('fFe').value;
