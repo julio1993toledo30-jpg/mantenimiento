@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.53 · 16/12/2026 23:36">
+<meta name="app-version" content="V2.54 · 17/12/2026 07:03">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -141,26 +141,43 @@ body{background:#fff}
 .bc{background:var(--sf);border:1px dashed #5A636D;border-radius:12px;padding:12px;margin-bottom:10px}.bc h3{margin:0 0 4px;font-size:15px}.chs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chs button{background:var(--sf);color:var(--mu);border:1px solid var(--ln);border-radius:20px;padding:5px 12px;font:600 12px Archivo,sans-serif;min-height:34px;cursor:pointer}.chs button.on{background:#E08A2E26;color:var(--ac);border-color:#E08A2E88;font-weight:800}
 @media(min-width:1000px){.w{max-width:1180px}#nav .ni{max-width:1180px}#err,#okm,#upd{max-width:1156px}}
 @media(min-width:1000px){
-#nav{top:0;right:auto;bottom:0;width:220px;border-top:0;border-right:1px solid var(--ln);padding:14px 10px;overflow:auto}
+#nav{top:0;right:auto;bottom:0;width:var(--nw);border-top:0;border-right:1px solid var(--ln);padding:14px 10px;overflow:auto}
 #nav .ni{display:flex;flex-direction:column;max-width:none;margin:0;gap:4px}
 #nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;font-size:15px;padding:0 14px;border-radius:10px;text-align:left}
 #nav button.on{background:#E08A2E22}
 #nav button:hover{background:#ffffff0d}
 #nav .bdg{top:10px;left:34px}
 #nvB{order:-1;margin-bottom:6px;border:1px solid var(--ln)}
-.w{max-width:none;margin:0 0 0 220px;padding:0 0 30px}
-#err,#okm,#upd{max-width:none;margin-left:220px}
+.w{max-width:none;margin:0 0 0 var(--nw);padding:0 0 30px}
+#err,#okm,#upd{max-width:none;margin-left:var(--nw)}
 .vw{padding:16px 28px}.vw>.hd{margin:-16px -28px 0}
 #v1,#v3{--g:1}
 #v1 .act,#v3 .act{display:inline-flex;width:calc(33.33% - 10px);vertical-align:top;margin-right:12px}
 #v1 .act.red{width:calc(100% - 12px)}
-.pan:not([hidden]){left:220px;padding-left:28px;padding-right:28px}
+.pan:not([hidden]){left:var(--nw);padding-left:28px;padding-right:28px}
 .pan#pan:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-content:start;padding-left:max(28px,calc((100% - 1200px)/2));padding-right:max(28px,calc((100% - 1200px)/2))}
 .pan#pan>*{grid-column:1/-1}
 #pan>#tPl{grid-column:1}#pan>#tRt{grid-column:2;display:block!important}
 #pan .tabs{display:none}
 #pan>.bk{justify-self:start}
 #pan.cnp>#tPl,#pan.cnp>#tRt{grid-column:auto}
+}
+
+#szC{display:none}
+@media(min-width:1000px){
+html{--nw:240px;--ni:28px;--nf:16px;--nh:54px;--ci:54px}
+html.sz2{--nw:270px;--ni:34px;--nf:18px;--nh:62px;--ci:64px}
+html.sz3{--nw:300px;--ni:40px;--nf:20px;--nh:70px;--ci:74px}
+#nav svg{width:var(--ni);height:var(--ni)}
+#nav button{min-height:var(--nh);font-size:var(--nf)}
+#nav .bdg{top:calc(50% - 14px);left:calc(var(--ni) + 6px)}
+.act .ic{width:var(--ci);height:var(--ci)}.act .ic svg{width:calc(var(--ci) * .56);height:calc(var(--ci) * .56)}
+.act b{font-size:calc(var(--nf) + 2px)}.act span.d{font-size:calc(var(--nf) - 2px)}
+#nav{padding-bottom:84px}
+#szC{display:flex;position:fixed;left:0;bottom:0;width:var(--nw);z-index:51;background:var(--sf);border-top:1px solid var(--ln);padding:10px;gap:8px;align-items:center}
+#szC span{flex:1;font-size:13px;color:var(--mu);font-weight:700}
+#szC button{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:var(--ink);font-weight:800;cursor:pointer;font-size:16px}
+#szC button:hover{border-color:var(--ac);color:var(--ac)}
 }
 #scO{position:fixed;inset:0;z-index:200;background:#000d;display:flex;align-items:center;justify-content:center;padding:14px}#scO[hidden]{display:none}
 #scO .bx{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;width:100%;max-width:480px}
@@ -979,12 +996,19 @@ Ver las fotos adjuntas abajo.</li>
 <div class="mt" id="scM">Apunte la cámara al código de barras o QR de la bolsita.</div>
 <div id="scL"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn g s" style="margin:0;display:inline-flex;align-items:center">Sacar foto<input type="file" id="scF" accept="image/*" capture="environment" hidden></label><button type="button" class="btn" id="scX" style="flex:1">Listo</button></div></div></div>
+<div id="szC"><span>Tamaño</span><button type="button" data-z="-1" aria-label="Achicar íconos y letras">A−</button><button type="button" data-z="1" aria-label="Agrandar íconos y letras">A+</button></div>
 <div id="prt"></div>
 <script>
 (function(){function w(t){var e=document.getElementById('lgW');if(e&&/Cargando|Sigue/.test(e.textContent)){e.textContent=t;e.style.color='#D17F78'}}
 window.addEventListener('error',function(e){w(e.target&&e.target.tagName==='SCRIPT'?'No se pudo cargar un componente. Revise la conexión y vuelva a abrir.':'Error: '+(e.message||'')+' (línea '+(e.lineno||'?')+')')},true);
 window.addEventListener('unhandledrejection',function(e){w('Error: '+((e.reason&&e.reason.message)||e.reason))});
 setTimeout(function(){w('Sigue cargando. Revise la conexión a internet y vuelva a abrir la página.')},12000)})();
+</script>
+<script>
+(function(){var h=document.documentElement;function g(){try{return Math.min(3,Math.max(1,+localStorage.getItem('uiSz')||1))}catch(e){return 1}}
+function ap(n){h.classList.remove('sz2','sz3');if(n>1)h.classList.add('sz'+n)}
+ap(g());document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#szC button');if(!b)return;
+var n=Math.min(3,Math.max(1,g()+ +b.dataset.z));try{localStorage.setItem('uiSz',n)}catch(x){}ap(n)})})();
 </script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
