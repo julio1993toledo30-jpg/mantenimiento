@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.61 · 18/12/2026 12:46">
+<meta name="app-version" content="V2.63 · 18/12/2026 13:20">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -950,7 +950,7 @@ Ver las fotos adjuntas abajo.</li>
 <label>Prioridad<select id="rPr"><option value="baja">Baja</option><option value="media" selected>Media</option><option value="alta">Alta</option><option value="critica">Crítica</option></select></label>
 </div>
 <label>Detalle<textarea id="rDe" rows="2" placeholder="Qué hay que hacer"></textarea></label>
-<div class="ac"><button class="btn" id="rS">Guardar repetitiva</button><button class="btn g" id="rX">Cerrar</button></div>
+<div class="ac"><button class="btn" id="rS">Guardar repetitiva</button><button class="btn g" id="rC" hidden>Cancelar cambios</button><button class="btn g" id="rX">Cerrar</button></div>
 </div>
 
 <div class="pan" id="pan" hidden>
@@ -1507,7 +1507,7 @@ async function genAll(){
  genBusy=false;
 }
 function renderR(){
- $('rL').innerHTML=recs.length?recs.map(function(r){return '<div class="rl"><div><b>'+esc(r.titulo)+'</b><div class="mt">'+esc((r.dias&&r.dias.length?'Los '+r.dias.map(function(d){return ['dom','lun','mar','mié','jue','vie','sáb'][d]}).join(', '):'Cada '+r.n+' '+(r.n===1?SU1:SUN)[r.u])+(r.fin?' (sin fines de semana)':'')+(r.asig==='turno'?' · a '+({liv:'mtto liviano',pes:'mtto pesado'}[r.grupo]||'todos los técnicos')+(r.doce12?' (12 h: noche)':''):(r.resp?' · '+r.resp:''))+(r.area?' · '+r.area:'')+(r.equipo?' / '+r.equipo:'')+((r.pasos||[]).length?' · '+r.pasos.length+' pasos':'')+(r.min?' · '+r.min+' min':'')+((r.turnos||[]).length?' · turnos: '+r.turnos.join(', '):'')+((r.veces||1)>1?' · '+r.veces+' veces por '+((r.turnos||[]).length?'turno':'día'):'')+' · desde '+r.desde+(r.pausa?' · EN PAUSA':''))+'</div></div><div class="ac" style="margin:0"><button class="btn g s" data-p="'+r.k+'">'+(r.pausa?'Activar':'Pausar')+'</button><button class="btn g s d" data-x="'+r.k+'">'+(delR===r.k?'Confirmar':'Borrar')+'</button></div></div>'}).join(''):'<div class="em">Todavía no hay tareas repetitivas.</div>';
+ $('rL').innerHTML=recs.length?recs.map(function(r){return '<div class="rl"><div><b>'+esc(r.titulo)+'</b><div class="mt">'+esc((r.dias&&r.dias.length?'Los '+r.dias.map(function(d){return ['dom','lun','mar','mié','jue','vie','sáb'][d]}).join(', '):'Cada '+r.n+' '+(r.n===1?SU1:SUN)[r.u])+(r.fin?' (sin fines de semana)':'')+(r.asig==='turno'?' · a '+({liv:'mtto liviano',pes:'mtto pesado'}[r.grupo]||'todos los técnicos')+(r.doce12?' (12 h: noche)':''):(r.resp?' · '+r.resp:''))+(r.area?' · '+r.area:'')+(r.equipo?' / '+r.equipo:'')+((r.pasos||[]).length?' · '+r.pasos.length+' pasos':'')+(r.min?' · '+r.min+' min':'')+((r.turnos||[]).length?' · turnos: '+r.turnos.join(', '):'')+((r.veces||1)>1?' · '+r.veces+' veces por '+((r.turnos||[]).length?'turno':'día'):'')+' · desde '+r.desde+(r.pausa?' · EN PAUSA':''))+'</div></div><div class="ac" style="margin:0;gap:34px"><button class="btn g s" data-e="'+r.k+'">Editar</button><button class="btn g s" data-p="'+r.k+'">'+(r.pausa?'Activar':'Pausar')+'</button><button class="btn g s d" data-x="'+r.k+'">'+'Borrar'+'</button></div></div>'}).join(''):'<div class="em">Todavía no hay tareas repetitivas.</div>';
 }
 $('bR').onclick=function(){
  setSel('rTp',TIPOS,TIPOS[0],'Seleccionar');setSel('rRe',RESPONSABLES,'','Seleccionar');
@@ -1548,8 +1548,16 @@ $('iPer').onchange=renderInd;$('iTec').onchange=renderInd;
 var _rD=renderDash;renderDash=function(){_rD();renderInd()};
 $('rL').addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e){var q=recs.filter(function(x){return String(x.k)===b.dataset.e})[0];if(!q)return;rClr();EDR=q;
+  $('rTi').value=q.titulo||'';$('rTp').value=q.tipo||'';$('rRe').value=q.resp||'';$('rN').value=q.n||1;$('rU').value=q.u||'d';$('rD').value=q.desde||'';$('rW').checked=!!q.fin;
+  $('rAr').value=q.area||'';$('rEq').value=q.equipo||'';$('rM').value=q.min||'';$('rPr').value=q.prio||'media';$('rDe').value=q.detalle||'';$('rPs').value=(q.pasos||[]).join('\n');$('rV').value=q.veces||1;
+  ['rT1','rT2','rT3'].forEach(function(i){$(i).checked=(q.turnos||[]).indexOf($(i).dataset.v)>=0});
+  [].forEach.call(document.querySelectorAll('#rDi input'),function(c){c.checked=(q.dias||[]).indexOf(+c.dataset.d)>=0});
+  $('rAs').value=q.asig==='turno'?'turno':'uno';$('rAsB').hidden=q.asig!=='turno';$('rGr').value=q.grupo||'todos';$('rD12').checked=!!q.doce12;window.RLNK=q.lnk||'';
+  $('rS').textContent='Guardar cambios';$('rC').hidden=false;$('rPl').parentNode.hidden=true;
+  var h=document.querySelector('#rp .sec');if(h)h.scrollIntoView({behavior:'smooth'});msg('Editando: '+q.titulo+'. Cambie lo que necesite y toque Guardar cambios.');return}
  if(b.dataset.p){var r=recs.filter(function(x){return String(x.k)===b.dataset.p})[0];if(r)setDoc(doc(fdb,'recurrentes',String(r.k)),{pausa:!r.pausa},{merge:true}).catch(dbErr)}
- if(b.dataset.x){var k=+b.dataset.x;if(delR===k){delR=null;deleteDoc(doc(fdb,'recurrentes',String(k))).catch(dbErr)}else{delR=k;renderR()}}
+ if(b.dataset.x){var k=+b.dataset.x;var rr=recs.filter(function(x){return x.k===k})[0];if(rr&&confirm('¿Borrar la tarea repetitiva «'+rr.titulo+'»? Dejará de crearse sola. Si solo quiere frenarla un tiempo, use Pausar.'))deleteDoc(doc(fdb,'recurrentes',String(k))).catch(dbErr)}
 });
 
 var RPL=[{t:'Limpieza y orden de taller',tp:'Preventivo',ar:'EDILICIO',eq:'TALLER',m:60,d:[2,4],tu:['Tarde'],gr:'todos',d12:true,de:'Limpieza y orden general del taller.',ps:['Ordenar la mesa de trabajo y dejarla libre','Barrer y retirar residuos y restos de material del piso','Ordenar cables, mangueras y materiales tirados','Devolver cada herramienta a su lugar en el armario','Vaciar los tachos de residuos y separar lo que se recicla','Dejar los equipos de taller limpios: amoladora, soldadora, banco']},
@@ -1559,19 +1567,24 @@ $('rAs').onchange=function(){$('rAsB').hidden=$('rAs').value!=='turno'};
 $('rPl').onchange=function(){var x=RPL[$('rPl').value];if(!x)return;$('rTi').value=x.t;$('rTp').value=x.tp;$('rAr').value=x.ar;$('rEq').value=x.eq;$('rM').value=x.m;$('rDe').value=x.de;$('rPs').value=x.ps.join('\n');
  [].forEach.call(document.querySelectorAll('#rDi input'),function(c){c.checked=x.d.indexOf(+c.dataset.d)>=0});['rT1','rT2','rT3'].forEach(function(i){$(i).checked=x.tu.indexOf($(i).dataset.v)>=0});
  $('rAs').value='turno';$('rAsB').hidden=false;$('rGr').value=x.gr;$('rD12').checked=x.d12;$('rN').value=1;$('rU').value='w';window.RLNK=x.lnk||'';msg('Plantilla cargada. Revise los datos y toque Guardar repetitiva.')};
+var EDR=null;
+function rEnd(){EDR=null;$('rS').textContent='Guardar repetitiva';$('rC').hidden=true;$('rPl').parentNode.hidden=false}
+function rClr(){['rTi','rEq','rAr','rM','rDe','rPs'].forEach(function(i){$(i).value=''});$('rN').value=1;$('rW').checked=false;$('rV').value=1;['rT1','rT2','rT3'].forEach(function(i){$(i).checked=false});[].forEach.call(document.querySelectorAll('#rDi input'),function(x){x.checked=false});$('rAs').value='uno';$('rAsB').hidden=true;$('rD12').checked=false;$('rPl').value='';window.RLNK=''}
+$('rC').onclick=function(){rEnd();rClr()};
 $('rS').onclick=function(){
  var ti=$('rTi').value.trim();
  if(!ti){$('rTi').focus();$('rTi').placeholder='Ingrese el nombre de la tarea';return}
- var k=recs.reduce(function(a,r){return Math.max(a,r.k)},0)+1,u=$('rU').value,tn=['rT1','rT2','rT3'].filter(function(i){return $(i).checked}).map(function(i){return $(i).dataset.v}),ve=Math.max(1,Math.min(5,+$('rV').value||1));
+ var k=EDR?EDR.k:recs.reduce(function(a,r){return Math.max(a,r.k)},0)+1,u=$('rU').value,tn=['rT1','rT2','rT3'].filter(function(i){return $(i).checked}).map(function(i){return $(i).dataset.v}),ve=Math.max(1,Math.min(5,+$('rV').value||1));
  var dias=[].slice.call(document.querySelectorAll('#rDi input:checked')).map(function(x){return +x.dataset.d}),as=$('rAs').value;
  if(as==='turno'&&!tn.length){warn('Por favor, marque el turno en que se hace la tarea.');return}
  var r={k:k,titulo:ti,tipo:$('rTp').value,resp:$('rRe').value,n:Math.max(1,+$('rN').value||1),u:u,desde:$('rD').value||dstr(jd()),fin:$('rW').checked&&u==='d',area:$('rAr').value.trim(),equipo:$('rEq').value.trim(),min:+$('rM').value||0,prio:$('rPr').value,detalle:$('rDe').value.trim(),pausa:false,ult:'',turnos:tn,veces:ve,pasos:$('rPs').value.split('\n').map(function(x){return x.trim()}).filter(Boolean)};
  if(dias.length){r.dias=dias;r.u='w';r.n=1;r.fin=false}
  if(as==='turno'){r.asig='turno';r.grupo=$('rGr').value;r.doce12=$('rD12').checked;r.resp=''}
  if(window.RLNK)r.lnk=window.RLNK;
+ if(EDR){r.pausa=!!EDR.pausa;r.ult=EDR.ult||'';if(!r.lnk&&EDR.lnk)r.lnk=EDR.lnk}
  $('rS').disabled=true;
  setDoc(doc(fdb,'recurrentes',String(k)),r).then(function(){
-  $('rS').disabled=false;['rTi','rEq','rAr','rM','rDe','rPs'].forEach(function(i){$(i).value=''});$('rN').value=1;$('rW').checked=false;$('rV').value=1;['rT1','rT2','rT3'].forEach(function(i){$(i).checked=false});[].forEach.call(document.querySelectorAll('#rDi input'),function(x){x.checked=false});$('rAs').value='uno';$('rAsB').hidden=true;$('rD12').checked=false;$('rPl').value='';window.RLNK='';msg('Tarea repetitiva guardada');
+  $('rS').disabled=false;['rTi','rEq','rAr','rM','rDe','rPs'].forEach(function(i){$(i).value=''});$('rN').value=1;$('rW').checked=false;$('rV').value=1;['rT1','rT2','rT3'].forEach(function(i){$(i).checked=false});[].forEach.call(document.querySelectorAll('#rDi input'),function(x){x.checked=false});$('rAs').value='uno';$('rAsB').hidden=true;$('rD12').checked=false;$('rPl').value='';window.RLNK='';var ed=!!EDR;rEnd();msg(ed?'Cambios guardados':'Tarea repetitiva guardada');
  },function(e){$('rS').disabled=false;dbErr(e)});
 };
 $('bQ').onclick=function(){
