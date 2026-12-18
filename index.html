@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.60 · 18/12/2026 09:24">
+<meta name="app-version" content="V2.61 · 18/12/2026 12:46">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -1477,6 +1477,11 @@ function genOne(r,fe,tu,v,tec,ti){
   return 1;
  });
 }
+var seedT=false;
+function seedR(){if(seedT||!me||me.rol!=='supervisor'||typeof RPL==='undefined')return;seedT=true;
+ getDoc(doc(fdb,'config','semillas')).then(function(sn){if(sn.exists&&sn.exists()&&sn.data().v259)return;
+  var pr=[];RPL.forEach(function(x,i){var r={k:9001+i,titulo:x.t,tipo:x.tp,resp:'',n:1,u:'w',desde:'2026-12-21',fin:false,area:x.ar,equipo:x.eq,min:x.m,prio:'media',detalle:x.de,pausa:false,ult:'',turnos:x.tu,veces:1,dias:x.d,asig:'turno',grupo:x.gr,doce12:x.d12,pasos:x.ps};if(x.lnk)r.lnk=x.lnk;pr.push(setDoc(doc(fdb,'recurrentes',String(r.k)),r))});
+  Promise.all(pr).then(function(){return setDoc(doc(fdb,'config','semillas'),{v259:true})}).then(function(){msg('Se cargaron 3 tareas repetitivas precargadas')})}).catch(function(){seedT=false})}
 var GRP={liv:['Alderete Juan','Rodríguez Maximiliano','Sánchez Gaston'],pes:['Chanampa Carlos','Tarascio Gustavo']},jReady=false;
 function has12(t,f){return jorn.some(function(j){return j.resp===t&&(j.tipo||'doce')==='doce'&&jok(j)&&j.desde<=f&&f<=j.hasta})}
 function asigL(r,f,tn){var c=GRP[r.grupo]||RESPONSABLES,eff=tn||'Mañana';
@@ -2782,7 +2787,7 @@ onSnapshot(doc(fdb,'config','respaldo'),function(d){RESP=d.exists()?d.data():{};
 onSnapshot(doc(fdb,'config','envases'),function(d){var x=d.exists()?d.data():{};ENV_O=x.vals||{};if(!$('en').hidden&&!ENED){enDrawV();enRes()}},function(){});
 onSnapshot(doc(fdb,'config','turnos'),function(d){var x=d.exists()?d.data():{};TUR={sem:x.sem||{},cambios:x.cambios||[]};turReady=true;if(!$('tp').hidden)renderTu();aviso();render();genAll()},function(){turReady=true});
 onSnapshot(doc(fdb,'config','feriados'),function(d){var x=d.exists()?d.data():{};FER=x.f||{};SEM=x.sem||SEM0();HRS=x.hr||{1:8,2:8,3:8,4:8,5:8,6:7,0:8};ferReady=true;if(!$('fp').hidden)renderFer();render();genAll()},function(){ferReady=true;genAll()});
-onSnapshot(collection(fdb,'recurrentes'),function(q){recs=q.docs.map(function(d){var r=d.data();r.resp=nn(r.resp);return r}).sort(function(a,b){return a.k-b.k});rReady=true;renderR();genAll()},function(){rReady=true});
+onSnapshot(collection(fdb,'recurrentes'),function(q){recs=q.docs.map(function(d){var r=d.data();r.resp=nn(r.resp);return r}).sort(function(a,b){return a.k-b.k});rReady=true;renderR();seedR();genAll()},function(){rReady=true});
 onSnapshot(collection(fdb,'jornadas'),function(q){jorn=q.docs.map(function(d){var j=d.data();j.resp=nn(j.resp);if(j.aut)j.aut=nn(j.aut);if(j.sol)j.sol=nn(j.sol);return j}).sort(function(a,b){return a.k-b.k});jReady=true;renderJ();render();genAll()},function(){});
 onSnapshot(collection(fdb,'notas'),function(q){notas=q.docs.map(function(d){return d.data()});updCT()},function(){});
 onSnapshot(collection(fdb,'notifs'),function(q){nots=q.docs.map(function(d){return d.data()});updNT()},function(){});
