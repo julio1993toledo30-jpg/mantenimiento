@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.63 · 18/12/2026 13:20">
+<meta name="app-version" content="V2.64 · 21/12/2026 09:28">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -950,6 +950,8 @@ Ver las fotos adjuntas abajo.</li>
 <label>Prioridad<select id="rPr"><option value="baja">Baja</option><option value="media" selected>Media</option><option value="alta">Alta</option><option value="critica">Crítica</option></select></label>
 </div>
 <label>Detalle<textarea id="rDe" rows="2" placeholder="Qué hay que hacer"></textarea></label>
+<div class="ac" style="margin-bottom:6px"><button class="btn g" id="rRev">Revisar y crear las tareas que falten</button></div>
+<div class="mt" style="margin-bottom:10px">Úsela si cargó los turnos o las jornadas después de abrir la app. No repite las tareas que ya existen.</div>
 <div class="ac"><button class="btn" id="rS">Guardar repetitiva</button><button class="btn g" id="rC" hidden>Cancelar cambios</button><button class="btn g" id="rX">Cerrar</button></div>
 </div>
 
@@ -1497,8 +1499,10 @@ async function genAll(){
    var f=r.ult?add1(r.ult):lim;if(f<lim)f=lim;if(f>hoy)continue;
    if(r.asig==='turno'&&!(turReady&&jReady))continue;
    var ds=occ(r,f,hoy),tl=(r.turnos&&r.turnos.length)?r.turnos:[''],ve=r.veces||1;
-   if(r.asig==='turno'){for(var j2=0;j2<ds.length;j2++)for(var q2=0;q2<tl.length;q2++){var A=asigL(r,ds[j2],tl[q2]);if(!turnoOn(ds[j2],A.tu))continue;for(var a2=0;a2<A.l.length;a2++)for(var v2=1;v2<=ve;v2++)c+=await genOne(r,ds[j2],A.tu,v2,A.l[a2],RESPONSABLES.indexOf(A.l[a2])+1)}
-    await setDoc(doc(fdb,'recurrentes',String(r.k)),{ult:hoy},{merge:true});continue}
+   if(r.asig==='turno'){var fin=hoy;
+    for(var j2=0;j2<ds.length;j2++){var wk=TUR.sem[monOf(ds[j2])];if(!wk||!Object.keys(wk).length){fin=addD(ds[j2],-1);break}
+     for(var q2=0;q2<tl.length;q2++){var A=asigL(r,ds[j2],tl[q2]);if(!turnoOn(ds[j2],A.tu))continue;for(var a2=0;a2<A.l.length;a2++)for(var v2=1;v2<=ve;v2++)c+=await genOne(r,ds[j2],A.tu,v2,A.l[a2],RESPONSABLES.indexOf(A.l[a2])+1)}}
+    if(!r.ult||fin>=r.ult)await setDoc(doc(fdb,'recurrentes',String(r.k)),{ult:fin},{merge:true});continue}
    for(var j=0;j<ds.length;j++)for(var q=0;q<tl.length;q++){if(!turnoOn(ds[j],tl[q]))continue;for(var v=1;v<=ve;v++)c+=await genOne(r,ds[j],tl[q],v)}
    await setDoc(doc(fdb,'recurrentes',String(r.k)),{ult:hoy},{merge:true});
   }
@@ -1567,6 +1571,9 @@ $('rAs').onchange=function(){$('rAsB').hidden=$('rAs').value!=='turno'};
 $('rPl').onchange=function(){var x=RPL[$('rPl').value];if(!x)return;$('rTi').value=x.t;$('rTp').value=x.tp;$('rAr').value=x.ar;$('rEq').value=x.eq;$('rM').value=x.m;$('rDe').value=x.de;$('rPs').value=x.ps.join('\n');
  [].forEach.call(document.querySelectorAll('#rDi input'),function(c){c.checked=x.d.indexOf(+c.dataset.d)>=0});['rT1','rT2','rT3'].forEach(function(i){$(i).checked=x.tu.indexOf($(i).dataset.v)>=0});
  $('rAs').value='turno';$('rAsB').hidden=false;$('rGr').value=x.gr;$('rD12').checked=x.d12;$('rN').value=1;$('rU').value='w';window.RLNK=x.lnk||'';msg('Plantilla cargada. Revise los datos y toque Guardar repetitiva.')};
+$('rRev').onclick=function(){if(!recs.length){warn('Todavía no hay tareas repetitivas.');return}
+ if(!Object.keys(TUR.sem[monOf(dstr(jd()))]||{}).length){warn('Primero cargue los turnos de esta semana (Planificar → Turnos).');return}
+ $('rRev').disabled=true;Promise.all(recs.filter(function(r){return !r.pausa}).map(function(r){return setDoc(doc(fdb,'recurrentes',String(r.k)),{ult:''},{merge:true})})).then(function(){$('rRev').disabled=false;msg('Revisando las tareas repetitivas…')},function(e){$('rRev').disabled=false;dbErr(e)})};
 var EDR=null;
 function rEnd(){EDR=null;$('rS').textContent='Guardar repetitiva';$('rC').hidden=true;$('rPl').parentNode.hidden=false}
 function rClr(){['rTi','rEq','rAr','rM','rDe','rPs'].forEach(function(i){$(i).value=''});$('rN').value=1;$('rW').checked=false;$('rV').value=1;['rT1','rT2','rT3'].forEach(function(i){$(i).checked=false});[].forEach.call(document.querySelectorAll('#rDi input'),function(x){x.checked=false});$('rAs').value='uno';$('rAsB').hidden=true;$('rD12').checked=false;$('rPl').value='';window.RLNK=''}
