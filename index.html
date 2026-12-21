@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.66 · 21/12/2026 12:38">
+<meta name="app-version" content="V2.68 · 21/12/2026 16:20">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -316,6 +316,7 @@ html.sz3{--nw:300px;--ni:40px;--nf:20px;--nh:70px;--ci:74px}
 </div>
 <div class="mgv" id="mg5" hidden><button class="bk2" data-mg="home">‹ Más</button><h2 style="margin:0 0 12px;font-size:20px">Cuenta y datos</h2>
 <button class="act" id="bRp"><div class="ic" style="background:linear-gradient(145deg,#5FB07F,#388259)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg></div><div class="tx"><b>Reporte en PDF</b><span>Resumen y detalle de órdenes por semana, mes o rango (coordinadores)</span></div></button>
+<button class="act" id="bPap"><div class="ic" style="background:linear-gradient(145deg,#B08968,#7F5539)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></div><div class="tx"><b>Papelera</b><span>Recuperar tareas borradas</span></div></button>
 <button class="act" id="bX"><div class="ic" style="background:linear-gradient(145deg,#5FB07F,#388259)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></div><div><b>Exportar respaldo (Excel)</b><span class="d">Todas las tareas y registros, en un Excel</span></div></button>
 <button class="act" id="bPw"><div class="ic" style="background:linear-gradient(145deg,#6FA0E0,#3F6FB5)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg></div><div><b>Cambiar contraseña</b><span class="d">Elegir una contraseña nueva</span></div></button>
 <button class="act" id="bPr" hidden style="display:none!important"><div class="ic" style="background:linear-gradient(145deg,#98A2AE,#69737F)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6z"/><circle cx="17.5" cy="9" r="2.8" opacity=".75"/><path d="M17 14.2c3.2.1 5.5 2 5.5 5.3H18c0-2-.4-3.7-1-5.3z" opacity=".75"/></svg></div><div><b>Quién usa la app</b><span class="d">Conectados y última conexión</span></div></button>
@@ -390,6 +391,12 @@ html.sz3{--nw:300px;--ni:40px;--nf:20px;--nh:70px;--ci:74px}
 <label>Importancia <b class="rq">*</b><select id="mjI"><option value="">Seleccionar</option><option>Baja</option><option>Media</option><option>Alta</option></select></label>
 <div class="ac"><button class="btn" id="mjS">Enviar sugerencia</button></div>
 <div id="mjL" style="margin-top:16px"></div>
+</div>
+<div class="pan" id="pap" hidden>
+<button class="bk" data-bk="pap">‹ Volver</button>
+<h2>Papelera</h2>
+<div class="mt" style="margin-bottom:12px">Acá quedan las tareas que se borran. Se guardan 30 días: podés <b>restaurarlas</b> con un toque y vuelven con su detalle, repuestos y fotos.</div>
+<div id="papL"></div>
 </div>
 <div class="pan" id="rpt" hidden>
 <button class="bk" data-bk="rpt">‹ Volver</button>
@@ -1097,7 +1104,7 @@ function saveTask(t){normRev(t);try{var pv=tasks.filter(function(x){return x.id=
  try{if(me&&me.nombre){t.modPor=me.nombre;t.modEn=dstr(jd())+' '+hhmm()}}catch(e){}
  if(col){col.doc(String(t.id)).set(t).then(function(){$('err').hidden=true},dbErr);return}
  tasks=tasks.some(function(x){return x.id===t.id})?tasks.map(function(x){return x.id===t.id?t:x}):tasks.concat([t]);save();render()}
-function delTask(id){if(col){col.doc(String(id)).delete().then(function(){$('err').hidden=true},dbErr);return}tasks=tasks.filter(function(x){return x.id!==id});save();render()}
+function delTask(id,quiet){if(col){var tk=tasks.filter(function(x){return x.id===id})[0],pr=Promise.resolve();if(tk&&!quiet){try{pr=setDoc(doc(fdb,'papelera',String(id)),{id:id,t:JSON.parse(JSON.stringify(tk)),ts:Date.now(),por:me.nombre}).catch(function(){})}catch(e){}}pr.then(function(){return col.doc(String(id)).delete()}).then(function(){$('err').hidden=true},dbErr);return}tasks=tasks.filter(function(x){return x.id!==id});save();render()}
 function fsrc(u){u=String(u==null?'':u);return /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(u)?u:''}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function mn(h){return Math.round((+h||0)*60)}
@@ -1363,7 +1370,7 @@ $('fAd').onclick=function(){if(!need([['fXd','Desde'],['fMt','Motivo']]))return;
  saveFer().then(function(){$('fXd').value='';$('fHa').value='';$('fMt').value='';$('fXh').value='';msg('Excepción cargada');renderFer();render()})};
 $('fL').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.e){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar';return}var ar=ferL(b.dataset.e).slice();ar.splice(+b.dataset.i||0,1);if(ar.length)FER[b.dataset.e]=ar;else delete FER[b.dataset.e];saveFer().then(function(){renderFer();render()})}
- else if(b.dataset.q){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar quitar';return}pendSin().forEach(function(t){delTask(t.id)});msg('Tareas repetitivas quitadas')}});
+ else if(b.dataset.q){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar quitar';return}pendSin().forEach(function(t){delTask(t.id,1)});msg('Tareas repetitivas quitadas')}});
 
 var TUR={sem:{},cambios:[]},turReady=false,twk='';
 function monOf(f){var d=new Date(f+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return dstr(d)}
@@ -1726,6 +1733,8 @@ function impParse(txt){
   var l2=l.replace(/:\s*$/,'');
   if(!box&&l2.indexOf(':')<0&&!/^\d+\s*[.)]/.test(l2)){var tc=impTec(l2);if(tc){cur.tec=tc;cur.bor=false;rep=false;last=null;return}}
   if(!box&&!rep&&last&&/^\d+\s*[.)]\s+/.test(l)){last.steps.push(l);return}
+  var mdt=!box&&!rep&&last?l.match(/^detalle\s*:\s*(.+)$/i):null;
+  if(mdt){last.steps.push(mdt[1].trim());return}
   if(rep&&last&&!box&&(/^\d/.test(l)||l.indexOf(':')<0)){
    var rp=impRep(l);
    if(rp){if(rp.q<1)rp.q=1;last.reps.push(rp)}
@@ -1806,7 +1815,7 @@ $('impR').addEventListener('click',function(e){var b=e.target.closest('#impC');i
  b.disabled=true;
  var go=function(n0){
   B.tasks.forEach(function(x,k){var tu=turnoTec(x.tec,x.f);if(['Mañana','Tarde','Noche'].indexOf(tu)<0)tu='Mañana';
-   saveTask({id:Date.now()+k,ot:n0+1+k,titulo:x.ti,tipo:'Correctivo programado',equipo:x.rs.e||'',parte:x.o.pa||'',sub:'',area:x.rs.a||'',resp:x.tec,contr:false,contrNom:'',detalle:x.det,prio:'media',estado:'pendiente',fecha:x.f,est:x.est/60,real:'',turno:tu,horaFalla:'',horaCarga:hhmm(),parts:[],prev:x.o.reps.map(function(r){return{n:r.n,d:r.d,q:r.q}}),pedir:[],fb:'',fotos:[],cre:me.nombre,importada:true})});
+   saveTask({id:Date.now()+k,ot:n0+1+k,titulo:x.ti,tipo:/PREVENTIV/i.test(x.det)?'Preventivo':'Correctivo programado',equipo:x.rs.e||'',parte:x.o.pa||'',sub:'',area:x.rs.a||'',resp:x.tec,contr:false,contrNom:'',detalle:x.det,prio:'media',estado:'pendiente',fecha:x.f,est:x.est/60,real:'',turno:tu,horaFalla:'',horaCarga:hhmm(),parts:[],prev:x.o.reps.map(function(r){return{n:r.n,d:r.d,q:r.q}}),pedir:[],fb:'',fotos:[],cre:me.nombre,importada:true})});
   B.bors.forEach(function(x,k){var id=Date.now()+1000+k;
    setDoc(doc(fdb,'borradores',String(id)),{id:id,tipo:'sup',titulo:x.ti,origen:'Importado de OneNote',fechaPed:x.f,pidio:me.nombre,equipo:x.eq,prio:'media',estMin:x.est,detalle:x.det,fotos:[],cre:me.nombre,estado:'abierto'}).catch(dbErr)});
   try{Object.keys(IMP.sel).forEach(function(k){var v=IMP.sel[k];if(v&&v!=='-'&&k.charAt(0)!=='#'){var p=v.split('||');IMPMAP[k]={a:p[0],e:p[1]}}});localStorage.setItem('mant-impmap',JSON.stringify(IMPMAP))}catch(x){}
@@ -2724,7 +2733,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function show(id){
  VW.forEach(function(x){$(x).hidden=x!==id});
  [].forEach.call(document.querySelectorAll('#nav button'),function(b){b.classList.toggle('on',b.dataset.v===id)});
- ['qp','rp','pan','jp','sp','vp','np','bp','bf','cp','pp','pv','rc','rf','pw','nl','pr','ct','nt','pcd','fp','tp','tcp','ap','mp','zp','rpt','dvp','rbp','prp','dcp','lgp','eqp','erp','epp','pdl','imp','en','hm','du','vrl','vrf'].forEach(function(x){$(x).hidden=true});edit=null;
+ ['qp','rp','pan','jp','sp','vp','np','bp','bf','cp','pp','pv','rc','rf','pw','nl','pr','ct','nt','pcd','fp','tp','tcp','ap','mp','zp','rpt','dvp','rbp','prp','dcp','lgp','eqp','erp','epp','pdl','imp','en','hm','du','vrl','vrf','pap'].forEach(function(x){$(x).hidden=true});edit=null;
  window.scrollTo(0,0);if(id==='dp')renderDash();
 }
 $('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
@@ -2732,7 +2741,7 @@ $('nav').addEventListener('click',function(e){var b=e.target.closest('button');i
   if(op.length){var t=op[op.length-1];t.hidden=true;if(t.id==='pan')edit=null}else if(!$('v1').hidden===false){show('v1')}return}
  show(b.dataset.v)});
 document.addEventListener('click',function(e){var b=e.target.closest('.bk');if(b){$(b.dataset.bk).hidden=true;if(b.dataset.bk==='pan')edit=null}});
-['qp','rp','pan','jp','sp','vp','np','bp','bf','cp','pp','pv','rc','rf','pw','nl','pr','ct','nt','pcd','fp','tp','tcp','ap','mp','zp','rpt','dvp','rbp','prp','dcp','lgp','eqp','erp','epp','pdl','imp','en','hm','du','vrl','vrf'].forEach(function(id){new MutationObserver(function(){if(!$(id).hidden){$(id).scrollTop=0}}).observe($(id),{attributes:true,attributeFilter:['hidden']})});
+['qp','rp','pan','jp','sp','vp','np','bp','bf','cp','pp','pv','rc','rf','pw','nl','pr','ct','nt','pcd','fp','tp','tcp','ap','mp','zp','rpt','dvp','rbp','prp','dcp','lgp','eqp','erp','epp','pdl','imp','en','hm','du','vrl','vrf','pap'].forEach(function(id){new MutationObserver(function(){if(!$(id).hidden){$(id).scrollTop=0}}).observe($(id),{attributes:true,attributeFilter:['hidden']})});
 $('fQ').addEventListener('input',render);
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('mo'))openD[d.dataset.id]=d.open},true);
 var VER=(document.querySelector('meta[name="app-version"]')||{}).content||'';
@@ -2812,6 +2821,7 @@ var DOM='@mtto.app',started=false,me={email:'',nombre:'',rol:''};
 try{$('lgL').src=LOGO}catch(e){}
 function startData(){if(started)return;started=true;
 if(me.rol==='supervisor')onSnapshot(collection(fdb,'presencia'),function(q){pres=q.docs.map(function(d){return d.data()});if(!$('pr').hidden)renderPr()},function(){});
+if(me.rol==='supervisor')onSnapshot(collection(fdb,'papelera'),function(q){PAP=q.docs.map(function(d){return d.data()});var lim=Date.now()-30*864e5;PAP.forEach(function(r){if(r.ts&&r.ts<lim)deleteDoc(doc(fdb,'papelera',String(r.id))).catch(function(){})});PAP=PAP.filter(function(r){return !r.ts||r.ts>=lim});if(!$('pap').hidden)papDraw()},function(){});
 
 onSnapshot(collection(fdb,'mejoras'),function(q){MEJ=q.docs.map(function(d){return d.data()});if(!$('mp').hidden)renderMj()},function(){});
 onSnapshot(doc(fdb,'config','equipos'),function(d){var x=d.exists()?d.data():{};EQ=x.v===EQV&&x.l&&x.l.length?x.l:null;areaDL();if(!$('eqp').hidden)renderEq()},function(){});
@@ -2839,7 +2849,7 @@ $('lgF').addEventListener('submit',function(e){e.preventDefault();
 function applyRole(){setTimeout(mgUpd,0);HOYF=(me.rol==='tecnico'&&RESPONSABLES.indexOf(me.nombre)>=0)?me.nombre:'';
  var sup=me.rol==='supervisor',pb=document.querySelector('#nav button[data-v=v3]');
  if(pb)pb.style.display=sup?'':'none';$('bPr').style.display=sup?'':'none';
- $('bPed').style.display=sup?'':'none';$('bEn').style.display=sup?'':'none';$('bRp').style.display=sup?'':'none';$('bJ').style.display=sup?'':'none';$('bAp').style.display=sup?'':'none';$('bGs').style.display=sup?'':'none';$('bEq').style.display=sup?'':'none';aviso();
+ $('bPed').style.display=sup?'':'none';$('bEn').style.display=sup?'':'none';$('bRp').style.display=sup?'':'none';$('bPap').style.display=sup?'':'none';$('bJ').style.display=sup?'':'none';$('bAp').style.display=sup?'':'none';$('bGs').style.display=sup?'':'none';$('bEq').style.display=sup?'':'none';aviso();
  $('sesT').textContent='Sesión: '+me.nombre+' · '+(sup?'Coordinador':'Técnico');
  if(!sup&&!$('v3').hidden)show('v1')}
 onAuthStateChanged(auth,async function(u){
@@ -2905,6 +2915,7 @@ $('ctL').addEventListener('click',function(e){var b=e.target.closest('button');i
 $('bPcd').onclick=function(){$('pcdS').hidden=!(me&&me.rol==='supervisor');$('pcd').hidden=false};
 
 
+/* V2.67 importador: líneas «Detalle:» y tipo Preventivo */
 /* V2.66 reporte por correo */
 var CORR=[];
 function cmDraw(){$('cmL').innerHTML=CORR.length?CORR.map(function(c,i){return '<div class="rl" style="padding:8px 12px"><div style="flex:1;word-break:break-all">'+esc(c)+'</div><button type="button" class="btn g s d" data-cmx="'+i+'" aria-label="Quitar '+esc(c)+'">Quitar</button></div>'}).join(''):'<div class="em" style="padding:10px">Todavía no hay correos. Agregue el primero abajo.</div>'}
@@ -2995,6 +3006,17 @@ $('scF').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f
  if(!ok()){manual(f,msg);return}
  createImageBitmap(f).then(function(im){return mk().detect(im)}).then(function(r){if(!r.length){manual(f,msg);return}r.forEach(function(b){add(b.rawValue)})}).catch(function(){manual(f,msg)})};
 })();
+
+/* V2.68 Papelera de tareas */
+var PAP=[];
+function papFh(ts){try{return new Date(ts).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}catch(e){return ''}}
+function papDraw(){var L=PAP.slice().sort(function(a,b){return b.ts-a.ts});
+ $('papL').innerHTML=L.length?L.map(function(r){var t=r.t||{};return '<div class="box" style="margin-bottom:10px"><b>'+esc(t.titulo||'Sin título')+'</b><div class="mt" style="margin:4px 0 0">'+(t.ot?'OT '+esc(String(t.ot))+' · ':'')+esc(t.resp||'Sin técnico')+(t.fecha?' · '+dmy(t.fecha):'')+(t.equipo?' · '+esc(t.equipo):'')+'</div><div class="mt" style="margin:2px 0 8px">Borrada por '+esc(r.por||'—')+' el '+papFh(r.ts)+'</div><button class="btn" data-pr="'+esc(String(r.id))+'">Restaurar</button></div>'}).join(''):'<div class="box"><div class="mt" style="margin:0">La papelera está vacía.</div></div>'}
+$('bPap').onclick=function(){papDraw();$('pap').hidden=false;window.scrollTo(0,0)};
+$('papL').addEventListener('click',function(e){var b=e.target.closest('[data-pr]');if(!b)return;var id=b.dataset.pr,r=PAP.filter(function(x){return String(x.id)===id})[0];if(!r)return;
+ if(tasks.some(function(x){return String(x.id)===id})){warn('Esa tarea ya existe de nuevo. Se puede borrar de la papelera sola en 30 días.');return}
+ b.disabled=true;
+ setDoc(doc(fdb,'tareas',id),r.t).then(function(){return deleteDoc(doc(fdb,'papelera',id))}).then(function(){msg('Tarea restaurada')},function(){b.disabled=false;warn('No se pudo restaurar. Probá de nuevo.')})});
 })();
 
 </script>
