@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.64 · 21/12/2026 09:28">
+<meta name="app-version" content="V2.65 · 21/12/2026 10:41">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -568,10 +568,11 @@ html.sz3{--nw:300px;--ni:40px;--nf:20px;--nh:70px;--ci:74px}
 <div class="mt" style="margin-bottom:12px">Por ejemplo: algo que se vio al pasar por una máquina y conviene arreglar. El coordinador la revisa y la planifica cuando haya un momento.</div>
 <div class="lgq"><b class="rq">*</b> Obligatorio.</div>
 <label>Quién informa <b class="rq">*</b><select id="nW"></select></label>
+<label>Área <b class="rq">*</b><select id="nSeS"></select></label>
+<input id="nSe" placeholder="Escriba el área" hidden style="margin-top:-4px">
+<label>Sector / Equipo <b class="rq">*</b><select id="nEqS"></select></label>
+<input id="nEq" placeholder="Escriba el sector o equipo" hidden style="margin-top:-4px">
 <label>Qué se notó <b class="rq">*</b><input id="nTi" placeholder="Ej.: Mangueras de aire gastadas"></label>
-<label>Área <b class="rq">*</b><input id="nSe" placeholder="Ej.: Producción, Taller" list="dlSe"></label>
-<datalist id="dlSe"></datalist>
-<label>Sector / Equipo <b class="rq">*</b><input id="nEq" placeholder="Ej.: Prensa 2"></label>
 <label>Detalle <b class="rq">*</b><textarea id="nDe" rows="3" placeholder="Qué se vio y desde cuándo"></textarea></label>
 <div class="sec">Fotos <small>(opcional)</small></div>
 <div class="fb"><label class="btn g s">Tomar foto<input type="file" id="nFc" data-ph="n" accept="image/*" capture="environment"></label><label class="btn g s">Elegir de la galería<input type="file" id="nFo" data-ph="n" accept="image/*" multiple></label></div>
@@ -2785,7 +2786,12 @@ $('nlL').addEventListener('click',function(e){var b=e.target.closest('button');i
  if(!t){warn('Escriba el comentario.');return}
  setDoc(doc(fdb,'borradores',id),{coms:(bo.coms||[]).concat([{por:me.nombre,en:dstr(jd())+' '+hhmm(),txt:t}])},{merge:true}).then(function(){
   if(me.nombre===bo.pidio){CREADORES.forEach(function(s){if(s!==me.nombre)notify(s,me.nombre+' comentó el relato "'+bo.titulo+'": '+t)})}else notify(bo.pidio,'Avance en su relato "'+bo.titulo+'" ('+me.nombre+'): '+t);msg('Comentario enviado')},dbErr)});
-$('nNew').onclick=function(){var w=me.nombre||'';setSel('nW',RESPONSABLES.concat(CREADORES),w,'Seleccionar');['nTi','nSe','nEq','nDe'].forEach(function(i){$(i).value=''});FB.n=[];phx('n');$('nMsg').textContent='';$('np').hidden=false;$('nTi').focus()};
+function relOpt(l,ph){return '<option value="">'+ph+'</option>'+l.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'<option value="__otro">Otro (escribir)…</option>'}
+function relEq(){var a=$('nSeS').value,g=eqL().filter(function(x){return x.a===a})[0],l=g?g.e:(a&&a!=='__otro'?[]:[].concat.apply([],eqL().map(function(x){return x.e})));$('nEqS').innerHTML=relOpt(l.slice().sort(),a?'Seleccionar sector / equipo':'Primero elija el área');$('nEq').value='';$('nEq').hidden=true}
+function relFill(){$('nSeS').innerHTML=relOpt(eqL().map(function(x){return x.a}),'Seleccionar área');$('nSe').hidden=true;relEq();$('nEqS').innerHTML=relOpt([],'Primero elija el área')}
+$('nSeS').onchange=function(){var v=this.value;$('nSe').hidden=v!=='__otro';$('nSe').value=v==='__otro'?'':v;if(v==='__otro')$('nSe').focus();relEq()};
+$('nEqS').onchange=function(){var v=this.value;$('nEq').hidden=v!=='__otro';$('nEq').value=v==='__otro'?'':v;if(v==='__otro')$('nEq').focus()};
+$('nNew').onclick=function(){var w=me.nombre||'';setSel('nW',RESPONSABLES.concat(CREADORES),w,'Seleccionar');['nTi','nSe','nEq','nDe'].forEach(function(i){$(i).value=''});FB.n=[];phx('n');$('nMsg').textContent='';relFill();$('np').hidden=false;$('nSeS').focus()};
 $('bNv').onclick=function(){renderNL();$('nl').hidden=false};
 function beat(){if(!me||!me.email||document.hidden)return;setDoc(doc(fdb,'presencia',me.email),{nombre:me.nombre,rol:me.rol,t:Date.now()}).catch(function(){})}
 setInterval(beat,240000);document.addEventListener('visibilitychange',function(){if(!document.hidden)beat()});
