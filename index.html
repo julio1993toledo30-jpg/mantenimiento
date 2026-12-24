@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V2.75 · 23/12/2026 23:27">
+<meta name="app-version" content="V2.76 · 23/12/2026 23:48">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -28,6 +28,17 @@ button,select,input,textarea{font:inherit;color:var(--ink)}
 select,input,textarea{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;min-height:44px}
 select option{background:var(--sf)}
 .act{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:14px;min-height:72px;padding:10px 16px;margin-bottom:12px;cursor:pointer;color:var(--ink)}.act>div:not(.ic){flex:1;min-width:0}.bg,.mgb{display:block;margin-top:6px}.bg:empty,.mgb:empty{display:none}.bg .tg,.mgb .tg{color:var(--ac)!important;background:#E08A2E22!important;border-color:#E08A2E88!important;font-size:12px;padding:2px 10px;margin-right:6px}.bg .tg svg,.mgb .tg svg{stroke:var(--ac)!important}.msep{color:var(--mu);font-size:11px;letter-spacing:.08em;margin:14px 2px 8px;min-height:4px}
+#mgL{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#mgL .msep{grid-column:1/-1;margin:14px 2px 0;font-weight:700}
+#mgL .act{position:relative;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;margin-bottom:0;min-height:116px;padding:14px 8px}
+#mgL .act>div:not(.ic){flex:none;width:100%}
+#mgL .act b{font-size:14px;line-height:1.2}
+#mgL .act>div:not(.ic) span{display:block;font-size:11.5px;line-height:1.25;margin-top:3px;font-weight:400;color:var(--mu)}
+#mgL .act>span{display:none}
+#mgL .act .bg,#mgL .act .mgb{position:absolute;top:6px;right:8px;margin:0}
+.nw{position:absolute;right:-4px;top:-8px;background:var(--ac);color:var(--acx);font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;letter-spacing:.03em;font-style:normal}
+@media(min-width:760px){#mgL{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){#mgL{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .act .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 2px 6px #0007,inset 0 1px 0 #ffffff40}
 .act b{display:block;font-size:17px}.act span.d{font-size:13px;color:var(--mu)}
 .act.red{background:#C4574F;border-color:#C4574F;color:#fff;min-height:64px}.act.red span.d{color:#fff;opacity:.95}
@@ -277,14 +288,15 @@ html.sz3{--nw:300px;--ni:40px;--nf:20px;--nh:70px;--ci:74px}
 <div class="mt" id="ver" style="margin:0 2px 12px"></div>
 <div class="mt" id="sesT" style="margin:12px 2px 6px"></div>
 <div id="mgL">
+<div class="msep">COMUNICACIÓN Y PERSONAL</div>
 <button class="act" id="mgc1" data-mg="1"><div class="ic" style="background:linear-gradient(145deg,#E3B945,#B98A1C)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm7-6.5V11a7 7 0 0 0-5.2-6.8v-.7a1.8 1.8 0 0 0-3.6 0v.7A7 7 0 0 0 5 11v4.5l-2 2V19h18v-1.5z"/></svg></div><div><b>Comunicación</b><span class="d">Notificaciones y cambio de turno</span><span class="mgb"></span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 <button class="act" id="mgc2" data-mg="2"><div class="ic" style="background:linear-gradient(145deg,#6FA0E0,#3F6FB5)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6z"/><circle cx="17.5" cy="9" r="2.8" opacity=".75"/><path d="M17 14.2c3.2.1 5.5 2 5.5 5.3H18c0-2-.4-3.7-1-5.3z" opacity=".75"/></svg></div><div><b>Personal</b><span class="d">Turnos, horarios y solicitudes</span><span class="mgb"></span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 <button class="act" id="mgc6" data-mg="6"><div class="ic" style="background:linear-gradient(145deg,#EE9A3E,#C26E12)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 5v2h2V8zm4 0v2h6V8zm-4 4v2h2v-2zm4 0v2h6v-2zm-4 4v2h2v-2zm4 0v2h6v-2z"/></svg></div><div><b>Catálogo de equipos</b><span class="d">Áreas y equipos de la planta</span><span class="mgb"></span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 <div class="msep">ANOMALÍAS Y REPUESTOS</div>
 <button class="act" id="mNv"><div class="ic" style="background:linear-gradient(145deg,#E5675F,#B83A33)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.5 1.5 21h21zM11 9h2v6h-2zm0 8h2v2h-2z"/></svg></div><div><b>Relato de anomalía</b><span class="d">Contar lo que se vio y ver las respuestas</span></div></button>
 <button class="act" id="bPed"><div class="ic" style="background:linear-gradient(145deg,#EE9A3E,#C26E12)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M2 3h3l.6 2H21l-2.4 8.5H8.2l.4 1.5H19v2H7L4.2 5H2z"/><circle cx="9" cy="20" r="1.8"/><circle cx="18" cy="20" r="1.8"/></svg></div><div><b>Pedidos</b><span class="d">Pedir, seguir y recibir repuestos</span><span id="pBd" class="bg"></span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
-<button class="act" id="bPs"><div class="ic" style="background:linear-gradient(145deg,#6FA0E0,#3F6FB5)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20 8l-8-5-8 5v8l8 5 8-5V8zm-8-2.7L16.9 8 12 10.7 7.1 8 12 5.3zM6 9.7l5 2.8v5.5l-5-3.1V9.7zm7 8.3v-5.5l5-2.8v5.2l-5 3.1z"/></svg></div><div class="tx"><b>Pedidos lista de servicio Tetra Pak</b><span>Repuestos a controlar y extras de cada servicio</span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
-<button class="act" id="bHr"><div class="ic" style="background:linear-gradient(145deg,#78AD8B,#3E7A57)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.9 3.9.1.1L9 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.3 2.5.8-1.3-3.6-2.1V8H12z"/></svg></div><div class="tx"><b>Historial de repuestos</b><span>Cambiados y a pedir, de todas las órdenes</span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
+<button class="act" id="bPs"><i class="nw">NUEVO</i><div class="ic" style="background:linear-gradient(145deg,#6FA0E0,#3F6FB5)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20 8l-8-5-8 5v8l8 5 8-5V8zm-8-2.7L16.9 8 12 10.7 7.1 8 12 5.3zM6 9.7l5 2.8v5.5l-5-3.1V9.7zm7 8.3v-5.5l5-2.8v5.2l-5 3.1z"/></svg></div><div class="tx"><b>Pedidos lista de servicio Tetra Pak</b><span>Repuestos a controlar y extras de cada servicio</span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
+<button class="act" id="bHr"><i class="nw">NUEVO</i><div class="ic" style="background:linear-gradient(145deg,#78AD8B,#3E7A57)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.9 3.9.1.1L9 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.3 2.5.8-1.3-3.6-2.1V8H12z"/></svg></div><div class="tx"><b>Historial lista de servicio</b><span>Repuestos de Tetra Pak: cambiados y a pedir</span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 <button class="act" id="bRc"><div class="ic" style="background:linear-gradient(145deg,#EE9A3E,#C26E12)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></div><div><b>Historial de repuestos cambiados</b><span class="d">Cuándo se cambió cada pieza y por qué</span></div><span style="margin-left:auto"></span><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 <div class="msep">PLANTA</div>
 <button class="act" id="bEn"><div class="ic" style="background:linear-gradient(145deg,#C49A6C,#8F6A3F)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11zm0 2.2 5.8 2.9L12 10 6.2 7.1zM5 8.7l6 3v7.6l-6-3zm14 0v7.6l-6 3v-7.6z"/></svg></div><div><b>Devolución de envases</b><span class="d">Calcular insumos consumidos y a devolver</span></div><span style="margin-left:auto"></span><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
@@ -292,7 +304,7 @@ html.sz3{--nw:300px;--ni:40px;--nf:20px;--nh:70px;--ci:74px}
 <button class="act" id="bSv"><div class="ic" style="background:linear-gradient(145deg,#6FA0E0,#3F6FB5)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V7h2v2zm8 8h-6v-2h6v2zm0-4h-6v-2h6v2zm0-4h-6V7h6v2z"/></svg></div><div class="tx"><b>Listas de servicio</b><span>Tareas de Tetra Pak por línea</span></div></button>
 <button class="act" id="bDu"><div class="ic" style="background:linear-gradient(145deg,#5BB6E0,#2D86B8)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.5c3.5 4.4 6 7.4 6 11a6 6 0 0 1-12 0c0-3.6 2.5-6.6 6-11z"/></svg></div><div><b>Medición de dureza</b><span class="d">Calculadora de dureza del agua (EDTA)</span></div><span style="margin-left:auto"></span><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 <button class="act" id="bVr"><div class="ic" style="background:linear-gradient(145deg,#6FCF8E,#2F8F55)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div><div><b>Relevamiento de variadores</b><span class="d">Parámetros del PowerFlex 4 (de qué máquina a cuál)</span></div><span style="margin-left:auto"></span><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
-<div class="msep"></div>
+<div class="msep">AYUDA Y CUENTA</div>
 <button class="act" id="mgc4" data-mg="4"><div class="ic" style="background:linear-gradient(145deg,#9C86D4,#6C55A8)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 15h2v2h-2zm1-11a3.6 3.6 0 0 0-3.6 3.6h2a1.6 1.6 0 1 1 2.4 1.4c-1.2.7-1.8 1.4-1.8 2.8v.6h2v-.4c0-.8.4-1.2 1.2-1.7A3.5 3.5 0 0 0 12 6z"/></svg></div><div><b>Ayuda</b><span class="d">Cómo usar la app y guías en PDF</span><span class="mgb"></span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 <button class="act" id="mgc5" data-mg="5"><div class="ic" style="background:linear-gradient(145deg,#5FB07F,#388259)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></div><div><b>Cuenta y datos</b><span class="d">Exportar, contraseña y cerrar sesión</span><span class="mgb"></span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 </div>
@@ -320,7 +332,9 @@ html.sz3{--nw:300px;--ni:40px;--nf:20px;--nh:70px;--ci:74px}
 <div class="mgv" id="mg5" hidden><button class="bk2" data-mg="home">‹ Más</button><h2 style="margin:0 0 12px;font-size:20px">Cuenta y datos</h2>
 <button class="act" id="bRp"><div class="ic" style="background:linear-gradient(145deg,#5FB07F,#388259)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg></div><div class="tx"><b>Reporte en PDF</b><span>Resumen y detalle de órdenes por semana, mes o rango (coordinadores)</span></div></button>
 <button class="act" id="bPap"><div class="ic" style="background:linear-gradient(145deg,#B08968,#7F5539)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></div><div class="tx"><b>Papelera</b><span>Recuperar tareas borradas</span></div></button>
-<button class="act" id="bX"><div class="ic" style="background:linear-gradient(145deg,#5FB07F,#388259)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></div><div><b>Exportar respaldo (Excel)</b><span class="d">Todas las tareas y registros, en un Excel</span></div></button>
+<button class="act" id="bX"><div class="ic" style="background:linear-gradient(145deg,#5FB07F,#388259)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></div><div><b>Respaldo Excel</b><span class="d">Todas las tareas, pedidos, listas y registros, por hojas</span></div></button>
+<button class="act" id="bXf"><div class="ic" style="background:linear-gradient(145deg,#C49A6C,#8F6A3F)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg></div><div><b>Respaldo de fotos (ZIP)</b><span class="d">Todas las fotos, una carpeta por orden</span></div></button>
+<button class="act" id="bXj"><div class="ic" style="background:linear-gradient(145deg,#9C86D4,#6C55A8)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></div><div><b>Respaldo técnico</b><span class="d">Para recuperar la base completa si hiciera falta</span></div></button>
 <button class="act" id="bPw"><div class="ic" style="background:linear-gradient(145deg,#6FA0E0,#3F6FB5)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6z"/></svg></div><div><b>Cambiar contraseña</b><span class="d">Elegir una contraseña nueva</span></div></button>
 <button class="act" id="bPr" hidden style="display:none!important"><div class="ic" style="background:linear-gradient(145deg,#98A2AE,#69737F)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6z"/><circle cx="17.5" cy="9" r="2.8" opacity=".75"/><path d="M17 14.2c3.2.1 5.5 2 5.5 5.3H18c0-2-.4-3.7-1-5.3z" opacity=".75"/></svg></div><div><b>Quién usa la app</b><span class="d">Conectados y última conexión</span></div></button>
 <button class="act" id="bOut"><div class="ic" style="background:linear-gradient(145deg,#E5675F,#B83A33)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4V5z"/></svg></div><div><b>Cerrar sesión</b><span class="d">Salir de este dispositivo</span></div></button>
@@ -403,7 +417,7 @@ html.sz3{--nw:300px;--ni:40px;--nf:20px;--nh:70px;--ci:74px}
 </div>
 <div class="pan" id="hr" hidden>
 <button class="bk" data-bk="hr">‹ Volver</button>
-<h2>Historial de repuestos</h2>
+<h2>Historial lista de servicio</h2>
 <div id="hrBody"></div>
 </div>
 <div class="pan" id="ps" hidden>
@@ -2005,14 +2019,15 @@ function gRows(arr,skip){var ks=[];arr.forEach(function(o){Object.keys(o).forEac
 function resAviso(){var el=$('resAv');if(!el)return;if(!me||me.rol!=='supervisor'){el.innerHTML='';return}
  var u=RESP.ult?Math.floor((Date.now()-new Date(RESP.ult))/864e5):null;
  if(u!=null&&u<7){el.innerHTML='';return}
- el.innerHTML='<div class="box" style="border-color:#E08A2E"><b>Respaldo semanal pendiente</b><div class="mt">'+(u==null?'Todavía no se hizo ningún respaldo.':'Último respaldo: hace '+u+' días ('+esc(RESP.por||'')+').')+' Entre en <b>Más › Exportar respaldo (Excel)</b> y guarde el archivo.</div></div>'}
+ el.innerHTML='<div class="box" style="border-color:#E08A2E"><b>Respaldo semanal pendiente</b><div class="mt">'+(u==null?'Todavía no se hizo ningún respaldo.':'Último respaldo: hace '+u+' días ('+esc(RESP.por||'')+').')+' Entre en <b>Más › Cuenta y datos › Respaldo Excel</b> y guarde el archivo.</div></div>'}
 $('bX').onclick=function(){
  var bt=$('bX');if(bt.disabled)return;bt.disabled=true;msg('Preparando el respaldo…');
   var xlG=function(c){return getDocs(query(collection(fdb,c),orderBy('id','desc'),limit(2000))).then(function(q){return q.docs.map(function(d){return d.data()}).reverse()}).catch(function(){return null})};
- Promise.all([ldXls(),xlG('envases'),xlG('dureza')]).then(function(R){
+ var gx=function(c){return getDocs(collection(fdb,c)).then(function(q){return q.docs.map(function(d){var o=d.data();if(o.id==null&&c==='config')o.id=d.id;return o})}).catch(function(){return null})};
+ Promise.all([ldXls(),xlG('envases'),xlG('dureza'),gx('cambios'),gx('horometros'),gx('variadores'),gx('servicios'),gx('papelera'),gx('mejoras'),getDocs(collection(fdb,'config')).then(function(q){return q.docs.map(function(d){return {id:d.id,data:d.data()}})}).catch(function(){return null})]).then(function(R){
   var q=function(x){return x==null?'':x},j=function(a){return (a||[]).map(function(p){return p.q+' x '+p.n+(p.d?' ('+p.d+')':'')+(p.ok?' [pedido]':'')}).join('; ')};
-  var rows=[['OT','Tarea','Tipo de mantenimiento','Creada por','Equipo','Parte','Subparte','Responsable','Acompañantes','Contratista','Prioridad','Estado','Fecha','Turno','Minutos estimados','Minutos reales','Detalle de tarea','Repuestos utilizados','Repuestos a pedir','Feedback','Semana','Motivo','Hora falla','Hora carga','Revisión','Revisó','Comentario de revisión','Historial de revisiones','Repuestos a utilizar']];
-  tasks.forEach(function(t){rows.push([t.ot?fmt(t.ot):'',t.titulo,t.tipo,t.cre,t.equipo,t.parte,t.sub,t.resp,acList(t.acomp),t.contr?(t.contrNom||'Sí'):'',PL[t.prio],EL[t.estado],t.fecha,t.turno,mn(t.est),(t.real===''||t.real==null?'':mn(t.real)),t.detalle,j(t.parts),j(t.pedir),t.fb,t.fecha?wnum(t.fecha):'',t.motivo||'',t.horaFalla||'',t.horaCarga||'',({revision:'En revisión',aprobada:'Aprobada',rehacer:'A rehacer',revisada:'Revisada'})[t.rev]||'',t.revPor||'',t.revCom||'',(t.hist||[]).map(function(x){return x.rev+' · '+(x.por||'')+' · '+String(x.fec||'').slice(0,10)+(x.com?' · '+x.com:'')}).join(' | '),j(t.prev)].map(q))});
+  var rows=[['OT','Tarea','Tipo de mantenimiento','Creada por','Equipo','Parte','Subparte','Responsable','Acompañantes','Contratista','Prioridad','Estado','Fecha','Turno','Minutos estimados','Minutos reales','Detalle de tarea','Repuestos utilizados','Repuestos a pedir','Feedback','Semana','Motivo','Hora falla','Hora carga','Revisión','Revisó','Comentario de revisión','Historial de revisiones','Repuestos a utilizar','Fotos (archivos en el ZIP)']];
+  tasks.forEach(function(t){rows.push([t.ot?fmt(t.ot):'',t.titulo,t.tipo,t.cre,t.equipo,t.parte,t.sub,t.resp,acList(t.acomp),t.contr?(t.contrNom||'Sí'):'',PL[t.prio],EL[t.estado],t.fecha,t.turno,mn(t.est),(t.real===''||t.real==null?'':mn(t.real)),t.detalle,j(t.parts),j(t.pedir),t.fb,t.fecha?wnum(t.fecha):'',t.motivo||'',t.horaFalla||'',t.horaCarga||'',({revision:'En revisión',aprobada:'Aprobada',rehacer:'A rehacer',revisada:'Revisada'})[t.rev]||'',t.revPor||'',t.revCom||'',(t.hist||[]).map(function(x){return x.rev+' · '+(x.por||'')+' · '+String(x.fec||'').slice(0,10)+(x.com?' · '+x.com:'')}).join(' | '),j(t.prev),bkNames(t).join('; ')].map(q))});
   var wb=XLSX.utils.book_new();
   var add=function(n,r){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(r),n)};
   add('Órdenes',rows);
@@ -2023,6 +2038,7 @@ $('bX').onclick=function(){
   add('Pedidos',gRows(peds));
   if(R[1]){var er=[['Fecha','Envase','Envases usados','Motivo','Consumido','Para devolver','Cargó']];R[1].sort(function(a,b){return String(a.f).localeCompare(String(b.f))||a.id-b.id}).forEach(function(r){er.push([r.f,r.env,r.q,r.m||'',(r.cons||[]).map(function(c){return c.n+': '+c.v+' g'}).join('; '),r.dev?r.dev.map(function(c){return c.n+': '+c.v+(c.u||'')}).join('; '):'',r.por||''])});add('Envases',er)}
   if(R[2]){var dr=[['Fecha','Hora','Columna','Punto de muestreo','ml de EDTA','Volumen de muestra (ml)','Factor F','Dureza (ppm)','Clasificación','Cargó']];R[2].sort(function(a,b){return String(a.f).localeCompare(String(b.f))||a.id-b.id}).forEach(function(r){dr.push([r.f,r.h||'',r.col||'',r.punto,r.ml,r.vol,r.F,r.ppm,r.cl||'',r.por||''])});add('Dureza',dr)}
+  bkSheets(add,R);
   var d=jd(),ds=dstr(d);
   XLSX.writeFile(wb,'respaldo-mantenimiento-'+ds+'.xlsx');
   RESP={ult:new Date().toISOString(),por:me.nombre};
@@ -2876,7 +2892,7 @@ $('lgF').addEventListener('submit',function(e){e.preventDefault();
 function applyRole(){setTimeout(mgUpd,0);HOYF=(me.rol==='tecnico'&&RESPONSABLES.indexOf(me.nombre)>=0)?me.nombre:'';
  var sup=me.rol==='supervisor',pb=document.querySelector('#nav button[data-v=v3]');
  if(pb)pb.style.display=sup?'':'none';$('bPr').style.display=sup?'':'none';
- $('bPed').style.display=sup?'':'none';$('bPs').style.display=sup?'':'none';$('bHr').style.display=sup?'':'none';$('bEn').style.display=sup?'':'none';$('bRp').style.display=sup?'':'none';$('bPap').style.display=sup?'':'none';$('bJ').style.display=sup?'':'none';$('bAp').style.display=sup?'':'none';$('bGs').style.display=sup?'':'none';$('bEq').style.display=sup?'':'none';aviso();
+ $('bPed').style.display=sup?'':'none';$('bPs').style.display=sup?'':'none';$('bHr').style.display=sup?'':'none';$('bXf').style.display=sup?'':'none';$('bXj').style.display=sup?'':'none';$('bEn').style.display=sup?'':'none';$('bRp').style.display=sup?'':'none';$('bPap').style.display=sup?'':'none';$('bJ').style.display=sup?'':'none';$('bAp').style.display=sup?'':'none';$('bGs').style.display=sup?'':'none';$('bEq').style.display=sup?'':'none';aviso();
  $('sesT').textContent='Sesión: '+me.nombre+' · '+(sup?'Coordinador':'Técnico');
  if(!sup&&!$('v3').hidden)show('v1')}
 onAuthStateChanged(auth,async function(u){
@@ -3332,7 +3348,7 @@ $('psBody').addEventListener('click',function(e){var b=e.target.closest('[data-p
 });
 
 /* V2.75 Historial de repuestos */
-var HRST={v:'list',q:'',ty:'',or:'',eq:'',d1:'',d2:'',g:'',lim:60};
+var HRST={v:'list',q:'',ty:'',or:'Preventivo Tetra Pak',eq:'',d1:'',d2:'',g:'',lim:60};
 function hrOr(t){return pvIsSv(t)?'Preventivo Tetra Pak':(t.tipo||'Sin tipo')}
 function hrAll(){var o=[];tasks.forEach(function(t){var og=hrOr(t),eq=t.equipo||'';
  if(t.estado==='hecha'||t.estado==='incompleto')(t.parts||[]).forEach(function(p){if(p&&p.n)o.push({t:t,p:p,ty:'cam',og:og,eq:eq,f:t.fecha||'',who:t.resp||''})});
@@ -3374,12 +3390,57 @@ function hrXls(){var F=hrFil(hrAll());if(!F.length){warn('No hay renglones para 
   var wb=XLSX.utils.book_new();function sh(r,w){var x=XLSX.utils.aoa_to_sheet(r);x['!cols']=w.map(function(n){return {wch:n}});return x}
   XLSX.utils.book_append_sheet(wb,sh(D,[16,34,10,7,22,12,11,24,20]),'Detalle');XLSX.utils.book_append_sheet(wb,sh(R,[16,34,10,10]),'Resumen por n.º de parte');
   XLSX.writeFile(wb,'historial-repuestos.xlsx');msg('Excel descargado')}).catch(function(){warn('No se pudo preparar el Excel. Revise la conexión.')})}
-$('bHr').onclick=function(){HRST.v='list';HRST.lim=60;hrDraw();$('hr').hidden=false;window.scrollTo(0,0)};
+$('bHr').onclick=function(){HRST.v='list';HRST.or='Preventivo Tetra Pak';HRST.lim=60;hrDraw();$('hr').hidden=false;window.scrollTo(0,0)};
 $('hrBody').addEventListener('click',function(e){var b=e.target.closest('[data-hr]');if(!b)return;var k=b.dataset.hr,v=b.dataset.v;
  if(k==='ty'||k==='or'){HRST[k]=v;HRST.lim=60}else if(k==='det'){HRST.g=v;HRST.v='det'}else if(k==='back'){HRST.v='list'}else if(k==='more'){HRST.lim+=60}else if(k==='xls'){hrXls();return}
  hrDraw()});
 $('hrBody').addEventListener('input',function(e){var i=e.target.id;if(i==='hrQ'){HRST.q=e.target.value;HRST.lim=60;hrDraw()}});
 $('hrBody').addEventListener('change',function(e){var i=e.target.id;if(i==='hrEq')HRST.eq=e.target.value;else if(i==='hrD1')HRST.d1=e.target.value;else if(i==='hrD2')HRST.d2=e.target.value;else return;HRST.lim=60;hrDraw()});
+
+/* V2.76 Respaldos completos */
+function bkFolder(t){return t.ot?fmt(t.ot):'ID-'+t.id}
+function bkExt(u){var m=/^data:image\/(png|jpe?g|webp|gif);base64,/.exec(u);return m?(m[1]==='jpeg'?'jpg':m[1]):'jpg'}
+function bkNames(t){var o=[];(t.fotos||[]).forEach(function(u,i){if(fsrc(u))o.push(bkFolder(t)+'/orden-'+(i+1)+'.'+bkExt(u))});(t.fotosF||[]).forEach(function(u,i){if(fsrc(u))o.push(bkFolder(t)+'/cierre-'+(i+1)+'.'+bkExt(u))});return o}
+function bkSheets(add,R){
+ if(R[6]){var L=[['Servicio','Orden','Equipo','Línea','N.º de tarea','Acción','Tarea','Componente','Intervalo','Duración (min)','Ref. MM','Estado','Planificada en']],S=[['Servicio','Orden','Tarea (padre)','N.º de tarea','Acción','Tarea','Componente','Intervalo']],P=[['Servicio','Orden','N.º de tarea','N.º de parte','Descripción','Cantidad','Es de cambio','Es de seguimiento']];
+  R[6].sort(function(a,b){return String(a.srv+a.orden).localeCompare(String(b.srv+b.orden))}).forEach(function(d){(d.tareas||[]).forEach(function(t){var pl=svPlanned({o:d.orden,c:t.c});L.push([d.srvT||d.srv,d.orden,d.eq||'',d.lin||'',String(t.c).replace('*',''),t.a||'',t.t||'',t.k||'',t.i||'',t.d||0,t.r||'',!pl?'Sin planificar':(pl.estado==='hecha'?'Hecha':'Planificada'),pl&&pl.ot?fmt(pl.ot):''])});
+   (d.seg||[]).forEach(function(g){S.push([d.srvT||d.srv,d.orden,String(g.p||'').replace('*',''),String(g.c||'').replace('*',''),g.a||'',g.t||'',g.k||'',g.i||''])});
+   (d.rep||[]).forEach(function(r){P.push([d.srvT||d.srv,d.orden,String(r.c||'').replace('*',''),r.pn||'',r.d||'',r.q||0,r.x?'Sí':'',r.s?'Sí':''])})});
+  add('Listas de servicio',L);add('Servicio - seguimientos',S);add('Servicio - repuestos',P)}
+ var PV=[['Servicio','N.º de parte','Repuesto','Motivo','Cantidad pedida','Cantidad recibida','Estado','OT','N.º tarea Tetra','Equipo','Pidió','Fecha del pedido','Fecha de recepción','Instalado en OT']];
+ pvAll().forEach(function(x){var e=pvEs(x.p);PV.push([pvSrvK(x.k),pvPN(x.p)||'',x.p.n,x.p.cl==='extra'?'Extra al servicio':'A controlar',+x.p.q||0,+x.p.rec||0,e==='rec'?'Recibido':e==='par'?'Recibido parcial':e==='ped'?'Pedido':'Cargado',x.t.ot?fmt(x.t.ot):'',pvTN(x.t),x.t.equipo||'',x.p.sol||'',x.p.solFec?String(x.p.solFec).slice(0,16).replace('T',' '):'',x.p.recFec?String(x.p.recFec).slice(0,16).replace('T',' '):'',x.p.inst?fmt(x.p.inst):''])});
+ add('Pedidos lista de servicio',PV);
+ var HI=[['N.º de parte','Repuesto','Tipo','Cantidad','Equipo','Fecha','OT','Origen','Responsable']];hrAll().forEach(function(x){HI.push([pvPN(x.p)||'',x.p.n,x.ty==='cam'?'Cambiado':'A pedir',+x.p.q||0,x.eq,x.f?dmy(x.f):'',x.t.ot?fmt(x.t.ot):'',x.og,x.who])});add('Historial de repuestos',HI);
+ if(R[3])add('Repuestos cambiados',gRows(R[3]));
+ if(R[4])add('Horómetros',gRows(R[4]));
+ if(R[5])add('Variadores',gRows(R[5]));
+ if(R[7]){var PA=[['OT','Tarea','Estado al borrar','Borrada por','Fecha']];R[7].forEach(function(d){var t=d.t||{};PA.push([t.ot?fmt(t.ot):'',t.titulo||'',t.estado||'',d.por||'',d.ts?String(d.ts).slice(0,16).replace('T',' '):''])});add('Papelera',PA)}
+ if(R[8])add('Mejoras sugeridas',gRows(R[8]));
+ if(R[9]){var CF=[['Documento','Contenido']];R[9].forEach(function(d){var v=JSON.stringify(d.data);CF.push([d.id,v.length>32000?v.slice(0,32000):v])});add('Configuración',CF)}}
+function bkDl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},5000)}
+function bkLoadZip(){return new Promise(function(ok,no){if(window.JSZip)return ok();var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';sc.onload=function(){window.JSZip?ok():no()};sc.onerror=no;document.head.appendChild(sc)})}
+$('bXf').onclick=function(){var bt=$('bXf');if(bt.disabled)return;bt.disabled=true;msg('Juntando las fotos…');
+ var gx=function(c){return getDocs(collection(fdb,c)).then(function(q){return q.docs.map(function(d){return d.data()})}).catch(function(){return null})};
+ Promise.all([bkLoadZip(),gx('tareas'),gx('borradores'),gx('pedidos')]).then(function(R){
+  var zip=new JSZip(),idx=[['Archivo','Tipo','Origen','Tarea','Equipo','Fecha']],n=0,
+   put=function(path,u,tipo,org,tit,eq,f){var m=/^data:image\/(?:png|jpe?g|webp|gif);base64,(.*)$/.exec(fsrc(u));if(!m)return;zip.file(path,m[1],{base64:true});idx.push([path,tipo,org,tit||'',eq||'',f||'']);n++};
+  (R[1]||tasks).forEach(function(t){var fo=bkFolder(t);(t.fotos||[]).forEach(function(u,i){put(fo+'/orden-'+(i+1)+'.'+bkExt(u),u,'Foto de la orden',fo,t.titulo,t.equipo,t.fecha)});(t.fotosF||[]).forEach(function(u,i){put(fo+'/cierre-'+(i+1)+'.'+bkExt(u),u,'Foto del cierre',fo,t.titulo,t.equipo,t.fecha)})});
+  (R[2]||[]).forEach(function(b){var fo='Relatos y borradores/B-'+b.id;(b.fotos||[]).forEach(function(u,i){put(fo+'/foto-'+(i+1)+'.'+bkExt(u),u,'Relato o borrador','B-'+b.id,b.titulo||b.txt||'',b.equipo||'',b.fecha||'')})});
+  (R[3]||[]).forEach(function(b){var fo='Pedidos/P-'+b.id;(b.fotos||[]).forEach(function(u,i){put(fo+'/foto-'+(i+1)+'.'+bkExt(u),u,'Pedido','P-'+b.id,b.titulo||'','',b.fecha||'')})});
+  if(!n){bt.disabled=false;warn('No hay fotos para respaldar.');return}
+  zip.file('indice-fotos.csv','\ufeff'+idx.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(';')}).join('\r\n'));
+  zip.file('LEEME.txt','Respaldo de fotos de la app de mantenimiento.\r\nFecha: '+dstr(jd())+'\r\nCantidad de fotos: '+n+'\r\nCada carpeta es una orden de trabajo (OT-xxxx). "orden-N" son las fotos que cargó el coordinador y "cierre-N" las del cierre. El archivo indice-fotos.csv lista todas.');
+  var last=-1;return zip.generateAsync({type:'blob',compression:'STORE'},function(m){var p=Math.floor(m.percent/10)*10;if(p!==last){last=p;msg('Armando el ZIP… '+p+'%')}}).then(function(bl){bkDl(bl,'respaldo-fotos-'+dstr(jd())+'.zip');bt.disabled=false;msg('Respaldo de fotos descargado ('+n+' fotos)')})
+ }).catch(function(){bt.disabled=false;warn('No se pudo armar el ZIP. Revise la conexión e intente de nuevo.')})};
+$('bXj').onclick=function(){var bt=$('bXj');if(bt.disabled)return;bt.disabled=true;msg('Preparando el respaldo técnico…');
+ var cols=['tareas','config','recurrentes','jornadas','borradores','pedidos','cambios','notas','envases','dureza','horometros','variadores','servicios','papelera','mejoras'],fail=[];
+ Promise.all(cols.map(function(c){return getDocs(collection(fdb,c)).then(function(q){return q.docs.map(function(d){return {_id:d.id,data:d.data()}})}).catch(function(){fail.push(c);return null})})).then(function(R){
+  var out={app:'mantenimiento',version:($('ver')&&$('ver').textContent)||'',fecha:new Date().toISOString(),por:me?me.nombre:'',nota:'Las fotos no van en este archivo: están en el respaldo de fotos (ZIP). Donde había fotos figura la cantidad.',noSePudoLeer:fail,colecciones:{}};
+  cols.forEach(function(c,i){if(R[i])out.colecciones[c]=R[i]});
+  var txt=JSON.stringify(out,function(k,v){return (k==='fotos'||k==='fotosF')&&Array.isArray(v)?v.length:v});
+  bkDl(new Blob([txt],{type:'application/json'}),'respaldo-tecnico-'+dstr(jd())+'.json');bt.disabled=false;msg('Respaldo técnico descargado'+(fail.length?' (no se pudo leer: '+fail.join(', ')+')':''))
+ }).catch(function(){bt.disabled=false;warn('No se pudo preparar el respaldo técnico.')})};
+(function(){try{if(dstr(jd())>'2027-01-31')document.querySelectorAll('.nw').forEach(function(e){e.remove()})}catch(e){}})();
 })();
 
 </script>
