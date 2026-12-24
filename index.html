@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.3 · 24/12/2026 11:02">
+<meta name="app-version" content="V3.4 · 24/12/2026 11:10">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -1339,7 +1339,7 @@ function render(){
  var np_=0,pr_=0,cm_=0;tasks.forEach(function(t){np_+=nPed(t);(t.pedir||[]).forEach(function(p){if(esp(p))pr_++});cm_+=pend2(t).length});$('pBd').innerHTML=(np_?'<span class="tg" style="color:#E08A2E;background:#E08A2E26;border-color:#E08A2E55">'+np_+' pendiente'+(np_===1?'':'s')+'</span> ':'')+(pr_?'<span class="tg" style="color:#7FA3D1;background:#7FA3D126;border-color:#7FA3D155">'+pr_+' en proceso</span> ':'')+(cm_?'<span class="tg" style="color:#78AD8B;background:#78AD8B26;border-color:#78AD8B55">'+cm_+' completado'+(cm_===1?'':'s')+'</span>':'');if(!$('pp').hidden)renderPI();if(!$('pdl').hidden)renderPH();
  $('vPend').innerHTML=rv.length?chp('#D6B85F',rv.length+(rv.length===1?' tarea':' tareas')):'';if(!$('vp').hidden)renderV();
  var hs=dstr(jd());
- var HDS=HOYD||hs,dia=tasks.filter(function(t){return t.fecha===HDS&&hTec(t,HOYF)}).sort(hSort),prev=tasks.filter(function(t){return isOpen(t)&&t.fecha&&t.fecha<hs&&hTec(t,HOYF)}).sort(hSort);
+ var HDS=HOYD||hs,dia=tasks.filter(function(t){return (t.fecha===HDS&&hTec(t,HOYF))||(t.partes||[]).some(function(q){return q.fecha===HDS&&(!HOYF||q.tec===HOYF)})}).sort(hSort),prev=tasks.filter(function(t){return isOpen(t)&&t.fecha&&t.fecha<hs&&hTec(t,HOYF)}).sort(hSort);
  $('pas').innerHTML='';
  var tb=function(k,l,n){var on=HOYT===k;return '<button type="button" data-ht="'+k+'" style="flex:1;min-width:130px;min-height:44px;border-radius:10px;font-weight:800;font-size:13px;border:1px solid '+(on?'#7FA3D1':'var(--ln)')+';background:'+(on?'#7FA3D133':'var(--sf)')+';color:'+(on?'var(--ink)':'#C3C9D1')+'">'+l+' ('+n+')</button>'},
   cb=function(n,l){var on=HOYF===n;return '<button type="button" data-hf="'+esc(n)+'" style="min-height:36px;padding:0 12px;border-radius:18px;font-size:12px;font-weight:700;border:1px solid '+(on?'#78AD8B':'var(--ln)')+';background:'+(on?'#78AD8B33':'var(--sf)')+';color:'+(on?'var(--ink)':'#C3C9D1')+'">'+esc(l)+'</button>'};
