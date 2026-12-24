@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.2 · 24/12/2026 10:31">
+<meta name="app-version" content="V3.3 · 24/12/2026 11:02">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -36,6 +36,7 @@ select option{background:var(--sf)}
 #mgL .act>div:not(.ic) span{display:block;font-size:11.5px;line-height:1.25;margin-top:3px;font-weight:400;color:var(--mu)}
 #mgL .act>span{display:none}
 #mgL .act .bg,#mgL .act .mgb{position:absolute;top:6px;right:8px;margin:0}
+#vuBody{font-size:13px}#vuBody b{font-size:13px}#vuBody .mt{font-size:12px}#vuBody h3{font-size:16px}#vuBody label{font-size:12px}#vuBody input,#vuBody select{font-size:14px}
 .nw{position:absolute;right:-4px;top:-8px;background:var(--ac);color:var(--acx);font-size:10px;font-weight:800;padding:2px 7px;border-radius:8px;letter-spacing:.03em;font-style:normal}
 @media(min-width:760px){#mgL{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1100px){#mgL{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -1335,18 +1336,18 @@ function render(){
  var rz=tasks.filter(function(t){return t.rehaceDe&&t.estado==='pendiente'}),rv=tasks.filter(function(t){return t.rev==='revision'||sinTomar(t)});
  $('rhz').innerHTML=rz.length?'<div class="al"><h2>Tareas para rehacer ('+rz.length+')</h2>'+rz.map(cardH).join('')+'</div>':'';
  $('bgI').hidden=!rz.length;$('bgI').textContent=rz.length;$('bgP').hidden=!rv.length;$('bgP').textContent=rv.length;
- var np_=0;tasks.forEach(function(t){np_+=nPed(t)});$('pBd').innerHTML=np_?'<span class="tg" style="color:#E08A2E;background:#E08A2E26;border-color:#E08A2E55">'+np_+' a pedir</span>':'';if(!$('pp').hidden)renderPI();if(!$('pdl').hidden)renderPH();
+ var np_=0,pr_=0,cm_=0;tasks.forEach(function(t){np_+=nPed(t);(t.pedir||[]).forEach(function(p){if(esp(p))pr_++});cm_+=pend2(t).length});$('pBd').innerHTML=(np_?'<span class="tg" style="color:#E08A2E;background:#E08A2E26;border-color:#E08A2E55">'+np_+' pendiente'+(np_===1?'':'s')+'</span> ':'')+(pr_?'<span class="tg" style="color:#7FA3D1;background:#7FA3D126;border-color:#7FA3D155">'+pr_+' en proceso</span> ':'')+(cm_?'<span class="tg" style="color:#78AD8B;background:#78AD8B26;border-color:#78AD8B55">'+cm_+' completado'+(cm_===1?'':'s')+'</span>':'');if(!$('pp').hidden)renderPI();if(!$('pdl').hidden)renderPH();
  $('vPend').innerHTML=rv.length?chp('#D6B85F',rv.length+(rv.length===1?' tarea':' tareas')):'';if(!$('vp').hidden)renderV();
  var hs=dstr(jd());
- var dia=tasks.filter(function(t){return t.fecha===hs&&hTec(t,HOYF)}).sort(hSort),prev=tasks.filter(function(t){return isOpen(t)&&t.fecha&&t.fecha<hs&&hTec(t,HOYF)}).sort(hSort);
+ var HDS=HOYD||hs,dia=tasks.filter(function(t){return t.fecha===HDS&&hTec(t,HOYF)}).sort(hSort),prev=tasks.filter(function(t){return isOpen(t)&&t.fecha&&t.fecha<hs&&hTec(t,HOYF)}).sort(hSort);
  $('pas').innerHTML='';
  var tb=function(k,l,n){var on=HOYT===k;return '<button type="button" data-ht="'+k+'" style="flex:1;min-width:130px;min-height:44px;border-radius:10px;font-weight:800;font-size:13px;border:1px solid '+(on?'#7FA3D1':'var(--ln)')+';background:'+(on?'#7FA3D133':'var(--sf)')+';color:'+(on?'var(--ink)':'#C3C9D1')+'">'+l+' ('+n+')</button>'},
   cb=function(n,l){var on=HOYF===n;return '<button type="button" data-hf="'+esc(n)+'" style="min-height:36px;padding:0 12px;border-radius:18px;font-size:12px;font-weight:700;border:1px solid '+(on?'#78AD8B':'var(--ln)')+';background:'+(on?'#78AD8B33':'var(--sf)')+';color:'+(on?'var(--ink)':'#C3C9D1')+'">'+esc(l)+'</button>'};
  var names=RESPONSABLES.concat(me&&me.rol==='supervisor'?['Contratista']:[]);
- $('hf').innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">'+cb('','Todos')+names.map(function(n){return cb(n,n)}).join('')+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">'+tb('dia','Tareas del día',dia.length)+tb('prev','Abiertas de días anteriores',prev.length)+'</div>';
+ $('hf').innerHTML='<div style="display:flex;gap:6px;align-items:center;margin-bottom:10px"><button type="button" class="btn g s" data-hd="-1" style="min-height:40px;padding:0 12px">‹</button><input type="date" id="hdI" value="'+HDS+'" style="flex:1;min-height:40px"><button type="button" class="btn g s" data-hd="1" style="min-height:40px;padding:0 12px">›</button>'+(HDS!==hs?'<button type="button" class="btn s" data-hd="0" style="min-height:40px;padding:0 12px">Hoy</button>':'')+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">'+cb('','Todos')+names.map(function(n){return cb(n,n)}).join('')+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">'+tb('dia',HDS===hs?'Tareas del día':'Tareas del '+dmy(HDS).slice(0,5),dia.length)+tb('prev','Abiertas de días anteriores',prev.length)+'</div>';
  var L=HOYT==='prev'?prev:dia;
- var rs='';if(HOYT==='dia'&&HOYF&&HOYF!=='Contratista'){var pl=loadMin(HOYF,hs,null),re=loadReal(HOYF,hs),mt=metaFor(HOYF,hs),df=re-pl;rs='<div class="box" style="margin-bottom:10px"><b>'+esc(HOYF)+' · hoy</b><div class="mt" style="margin-top:4px">Planificado <b>'+pl+' min</b> · Realizado <b>'+re+' min</b>'+(re!==pl?' · diferencia <b style="color:'+(df>0?'#D17F78':'#E08A2E')+'">'+(df>0?'+':'−')+Math.abs(df)+' min</b>':' · coinciden')+' · Meta del día '+mt+' min</div></div>'}
- $('hoy').innerHTML=rs+(L.length?(HOYT==='prev'?'<div class="mt" style="margin-bottom:8px">Tareas que quedaron abiertas. Quien continúe una falla, toca <b>Tomar esta tarea</b>: queda registrado el traspaso.</div>':'')+L.map(cardH).join(''):'<div class="em">'+(HOYT==='prev'?'No hay tareas abiertas de días anteriores.':'No hay tareas para hoy.')+'</div>');
+ var rs='';if(HOYT==='dia'&&HOYF&&HOYF!=='Contratista'){var pl=loadMin(HOYF,HDS,null),re=loadReal(HOYF,HDS),mt=metaFor(HOYF,HDS),df=re-pl;rs='<div class="box" style="margin-bottom:10px"><b>'+esc(HOYF)+' · '+(HDS===hs?'hoy':dmy(HDS).slice(0,5))+'</b><div class="mt" style="margin-top:4px">Planificado <b>'+pl+' min</b> · Realizado <b>'+re+' min</b>'+(re!==pl?' · diferencia <b style="color:'+(df>0?'#D17F78':'#E08A2E')+'">'+(df>0?'+':'−')+Math.abs(df)+' min</b>':' · coinciden')+' · Meta del día '+mt+' min</div></div>'}
+ $('hoy').innerHTML=rs+(L.length?(HOYT==='prev'?'<div class="mt" style="margin-bottom:8px">Tareas que quedaron abiertas. Quien continúe una falla, toca <b>Tomar esta tarea</b>: queda registrado el traspaso.</div>':'')+L.map(cardH).join(''):'<div class="em">'+(HOYT==='prev'?'No hay tareas abiertas de días anteriores.':(HDS===hs?'No hay tareas para hoy.':'No hay tareas para el '+dmy(HDS)+(HOYF?' de '+esc(HOYF):'')+'.'))+'</div>');
  var f=[$('fT').value,$('fE').value,$('fU').value,$('fD').value,$('fY').value,$('fK').value,$('fW').value,$('fR').value],nf=f.filter(Boolean).length,q=$('fQ').value.trim().toLowerCase(),qd=q.replace(/^ot[-\s]*/,'');
  $('fN').textContent='Filtros'+(nf?' ('+nf+')':'');
  var ts=tasks.filter(function(t){
@@ -1490,7 +1491,7 @@ $('mjL').addEventListener('click',function(e){var b=e.target.closest('button');i
  if(b.dataset.mgd){var id=b.dataset.mgd,m=MEJ.filter(function(x){return String(x.id)===id})[0];if(!m)return;
   var es=$('mjL').querySelector('select[data-mj="'+id+'"]').value,rs=$('mjL').querySelector('input[data-mj="'+id+'"]').value.trim();
   setDoc(doc(fdb,'mejoras',id),{estado:es,resp:rs,respPor:me.nombre},{merge:true}).then(function(){if(m.por!==me.nombre&&(es!==m.estado||rs!==(m.resp||'')))notify(m.por,'Su sugerencia "'+m.titulo+'" quedó '+es+(rs?': '+rs:''));msg('Guardado')},dbErr)}});
-var HOYF='',HOYT='dia';
+var HOYF='',HOYT='dia',HOYD='';
 function hRank(t){var o={'Correctivo no programado':0,'Correctivo programado':1,'Predictivo':2,'Preventivo':3};var p={critica:0,alta:1,media:2,baja:3};return [(t.tipo in o)?o[t.tipo]:4,(t.prio in p)?p[t.prio]:4]}
 function hSort(a,b){var x=hRank(a),y=hRank(b);return x[0]-y[0]||x[1]-y[1]||String(a.fecha).localeCompare(String(b.fecha))||(a.ot||0)-(b.ot||0)}
 function hTec(t,n){return !n||(n==='Contratista'?t.resp==='Contratista':(t.resp===n||conAc(t,n)||(t.partes||[]).some(function(q){return q.tec===n})))}
@@ -1979,7 +1980,8 @@ function onList(e){
  if(a==='edit')open(t);
  if(a==='del'){if(delArm===id){delArm=null;delTask(id)}else delArm=id;render()}
 }
-$('hf').addEventListener('click',function(e){var b=e.target.closest('[data-hf],[data-ht]');if(!b)return;if(b.hasAttribute('data-hf'))HOYF=b.getAttribute('data-hf');else HOYT=b.getAttribute('data-ht');render()});
+$('hf').addEventListener('click',function(e){var b=e.target.closest('[data-hf],[data-ht],[data-hd]');if(!b)return;if(b.hasAttribute('data-hd')){var n=+b.getAttribute('data-hd');if(!n)HOYD='';else{var d=new Date((HOYD||dstr(jd()))+'T12:00:00');d.setDate(d.getDate()+n);HOYD=dstr(d)}HOYT='dia'}else if(b.hasAttribute('data-hf'))HOYF=b.getAttribute('data-hf');else HOYT=b.getAttribute('data-ht');render()});
+$('hf').addEventListener('change',function(e){if(e.target.id==='hdI'){HOYD=e.target.value&&e.target.value!==dstr(jd())?e.target.value:'';HOYT='dia';render()}});
 $('list').addEventListener('click',onList);$('hoy').addEventListener('click',onList);$('rhz').addEventListener('click',onList);$('pas').addEventListener('click',onList);
 var RPG=null;
 function rpRange(k){var t=jd(),y=t.getFullYear(),m=t.getMonth(),mo=monOf(dstr(t));
@@ -3505,15 +3507,19 @@ function vuDraw(){var el=$('vuBody');if(!el)return;if(VUST.v==='det'){vuDet();re
 function vuDet(){var el=$('vuBody'),r=vuRows().filter(function(x){return x.k===VUST.k})[0];if(!r){VUST.v='list';vuDraw();return}
  var it=r.it||{},u=VUST.u||it.u||'m',md=VUST.med!=null?VUST.med:(it.med||(vuMed(r.eq)||{}).id||''),M=HMD.filter(function(m){return m.id===md})[0]||null,ct=VUST.ct!=null?VUST.ct:(it.ct||(M&&M.it[0][0])||'');
  var sug='';if(r.ch.length>=2){var fs=r.ch.map(function(c){return c.f}).filter(Boolean).sort();if(u==='m'){var d=vuMonths(fs[0],fs[fs.length-1])/(fs.length-1);if(d>0)sug='Según el historial se cambió en promedio cada <b>'+(Math.round(d*10)/10).toString().replace('.',',')+' meses</b>. <button class="btn g s" data-vu="usar" data-v="'+Math.max(1,Math.round(d))+'" style="min-height:30px;padding:2px 10px">Usar '+Math.max(1,Math.round(d))+'</button>'}else if(M){var hs=fs.map(function(f){var x=vuHs(M.id,ct||'h',f);return x?x.base:null}).filter(function(x){return x!=null});if(hs.length>=2){var d2=(hs[hs.length-1]-hs[0])/(hs.length-1);if(d2>0)sug='Según el historial se cambió en promedio cada <b>'+Math.round(d2).toLocaleString('es-AR')+' h</b>. <button class="btn g s" data-vu="usar" data-v="'+Math.round(d2/100)*100+'" style="min-height:30px;padding:2px 10px">Usar '+(Math.round(d2/100)*100).toLocaleString('es-AR')+'</button>'}}}
- var h='<button class="btn g s" data-vu="back" style="min-height:34px">‹ Todos los repuestos</button><h3 style="margin:10px 0 2px">'+svEsc(r.n)+'</h3>'+(r.es?'<div class="mt" style="font-style:italic">'+svEsc(r.es)+'</div>':'')+'<div class="mt">'+svEsc(r.eq||'Sin equipo')+(r.pn?' · N.º de parte '+svEsc(r.pn):'')+'</div><div style="margin-top:6px">'+vuChip(r.st)+'</div>'+vuBar(r)+'<div class="mt">'+svEsc(r.txt)+'</div>'
- +(r.tp?'<div class="box" style="margin-top:10px"><b>Horas recomendadas por Tetra Pak</b><div class="mt" style="margin-top:4px">'+(r.tp.plan?'Cambio planificado cada <b>'+hF(r.tp.h)+'</b>':'Se revisa cada <b>'+hF(r.tp.h)+'</b> y se cambia si hace falta')+' · lista de servicio 44.000 h</div></div>':'')+(r.menos?'<div class="note" style="margin-top:8px">Dura menos de lo que recomienda Tetra Pak. Podés pedirles que lo manden antes.</div>':'')+'<div class="box" style="margin-top:10px"><b>'+(u==='h'?'Horas recomendadas por mantenimiento':'Vida útil según mantenimiento (meses)')+'</b><div class="fl" style="margin-top:6px"><button class="btn s'+(u==='h'?'':' g')+'" data-vu="u" data-v="h" style="min-height:34px">Por horas</button><button class="btn s'+(u==='m'?'':' g')+'" data-vu="u" data-v="m" style="min-height:34px">Por meses</button></div>'
- +'<label style="margin-top:8px">'+(u==='h'?'Cada cuántas horas se cambia':'Cada cuántos meses se cambia')+'<input id="vuV" inputmode="numeric" value="'+svEsc(it.v||'')+'" placeholder="'+(u==='h'?'Ej.: 3000':'Ej.: 12')+'"></label>';
+ var h='<button class="btn g s" data-vu="back" style="min-height:34px">‹ Todos los repuestos</button><h3 style="margin:10px 0 2px">'+svEsc(r.n)+'</h3>'+(r.es?'<div class="mt" style="font-style:italic">'+svEsc(r.es)+'</div>':'')+'<div class="mt">'+svEsc(r.eq||'Sin equipo')+(r.pn?' · N.º de parte '+svEsc(r.pn):'')+'</div><div style="margin-top:6px">'+vuChip(r.st)+'</div>'+vuBar(r)+'<div class="mt">'+svEsc(r.txt)+'</div>'+vuBox2(r)
+ +'<div class="box" style="margin-top:10px"><b>'+(r.it?'Cambiar la vida útil':'Cargar la vida útil')+'</b><div class="mt">Según mantenimiento</div><div class="fl" style="margin-top:6px"><button class="btn s'+(u==='h'?'':' g')+'" data-vu="u" data-v="h" style="min-height:34px">Por horas</button><button class="btn s'+(u==='m'?'':' g')+'" data-vu="u" data-v="m" style="min-height:34px">Por meses</button></div>'
+ +'<label style="margin-top:8px">'+(u==='h'?'Cada cuántas horas se cambia':'Cada cuántos meses se cambia')+'<input id="vuV" inputmode="numeric" value="'+svEsc(VUST.vv!=null?VUST.vv:(it.v||''))+'" placeholder="'+(u==='h'?'Ej.: 3000':'Ej.: 12')+'"></label>';
  if(u==='h')h+='<label style="margin-top:8px">Horómetro<select id="vuMd"><option value="">Elegir</option>'+HMD.map(function(m){return '<option'+(md===m.id?' selected':'')+' value="'+m.id+'">'+svEsc(m.n)+'</option>'}).join('')+'</select></label>'+(M&&M.it.length>1?'<label style="margin-top:8px">Contador<select id="vuCt">'+M.it.map(function(c){return '<option'+(ct===c[0]?' selected':'')+' value="'+c[0]+'">'+svEsc(c[1])+'</option>'}).join('')+'</select></label>':'');
- h+='<label style="margin-top:8px">Fecha del último cambio (solo si no está en el historial)<input id="vuF0" type="date" value="'+svEsc(it.f0||'')+'"></label>'+(sug?'<div class="note" style="margin-top:8px">'+sug+'</div>':'')
+ h+=(sug?'<div class="note" style="margin-top:8px">'+sug+'</div>':'')+'<details style="margin-top:8px"><summary class="mt">Más opciones</summary><label style="margin-top:6px">Fecha del último cambio (solo si no está en el historial)<input id="vuF0" type="date" value="'+svEsc(VUST.ff!=null?VUST.ff:(it.f0||''))+'"></label></details>'
  +'<div class="g2" style="margin-top:10px"><button class="btn s" data-vu="save">Guardar</button>'+(r.it?'<button class="btn g s d" data-vu="del">Quitar vida útil</button>':'')+'</div></div>'
  +'<button class="btn s" data-vu="ord" style="width:100%;margin-top:8px">Crear orden de cambio</button>'
- +'<div class="box" style="margin-top:10px"><b>Cambios registrados</b>'+(r.ch.length?r.ch.slice(0,12).map(function(c){var hx=(u==='h'&&M)?vuHs(M.id,ct||'h',c.f):null;return '<div class="mt" style="margin-top:4px">'+dmy(c.f)+' · '+(c.ot?fmt(c.ot):'')+(hx?' · a las '+hx.base.toLocaleString('es-AR')+' h':'')+'</div>'}).join(''):'<div class="mt">Todavía no hay cambios en las órdenes.</div>')+'</div>';
+ +'<div class="box" style="margin-top:10px"><b>Cambios registrados</b><div class="mt">Tocá uno para ver la orden</div>'+(r.ch.length?r.ch.slice(0,12).map(function(c){var hx=(u==='h'&&M)?vuHs(M.id,ct||'h',c.f):null,tk=tasks.filter(function(x){return x.id===c.id})[0],on=VUST.ot===c.id;return '<button class="btn g s" data-vu="ot" data-v="'+c.id+'" style="width:100%;text-align:left;margin-top:6px;min-height:40px;justify-content:space-between"><span>'+dmy(c.f)+' · '+(c.ot?fmt(c.ot):'')+(hx?' · '+hx.base.toLocaleString('es-AR')+' h':'')+'</span><span>'+(on?'▴':'▾')+'</span></button>'+(on&&tk?vuOT(tk):'')}).join(''):'<div class="mt">Todavía no hay cambios en las órdenes.</div>')+'</div>';
  el.innerHTML=h}
+function vuOT(t){var im=(t.fotos||[]).concat(t.fotosF||[]).filter(fsrc),ps=(t.parts||[]).filter(function(p){return p&&p.n});
+ return '<div class="box" style="margin-top:6px;background:#12151a"><b>'+(t.ot?fmt(t.ot)+' · ':'')+esc(t.titulo)+'</b><div class="mt">'+[t.tipo,t.equipo,t.resp&&('Resp.: '+t.resp),EL[t.estado]||t.estado,t.fecha&&dmy(t.fecha)].filter(Boolean).map(esc).join(' · ')+'</div>'
+ +(t.detalle?'<div class="lb">Detalle de la tarea</div><div class="det">'+esc(t.detalle)+'</div>':'')+(t.fb?'<div class="lb">Feedback del técnico</div><div class="det">'+esc(t.fb)+'</div>':'')
+ +(ps.length?'<div class="lb">Repuestos cambiados</div><div class="det">'+esc(ps.map(function(p){return p.n+(p.d?' · '+p.d:'')+' × '+p.q}).join('\n'))+'</div>':'')+(im.length?'<div class="fl" style="margin-top:6px">'+im.map(function(x){return '<img class="im" alt="Foto" src="'+fsrc(x)+'">'}).join('')+'</div>':'')+'</div>'}
 function vuSave(){var r=vuRows().filter(function(x){return x.k===VUST.k})[0];if(!r)return;var u=VUST.u||(r.it&&r.it.u)||'m',v=parseInt(String(($('vuV')||{}).value||'').replace(/\D/g,''),10);
  if(!(v>0)){warn('Por favor, escriba un número mayor que cero.');return}
  var it={n:r.n,pn:r.pn,pt:r.pt||'',eq:r.eq,u:u,v:v,f0:($('vuF0')||{}).value||''};
@@ -3532,13 +3538,13 @@ document.addEventListener('change',function(e){var d=e.target.dataset;if(!e.targ
 onSnapshot(doc(fdb,'config','vidautil'),function(d){VU={items:(d.exists()&&d.data().items)||{}};vuAv();if(!$('vu').hidden)vuDraw()},function(){});
 $('bVu').onclick=function(){VUST.v='list';VUST.f='';$('vu').hidden=false;vuDraw();window.scrollTo(0,0)};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#vuAvB');if(b){VUST.v='list';VUST.f='';$('vu').hidden=false;vuDraw();window.scrollTo(0,0)}});
-$('vuBody').addEventListener('click',function(e){var b=e.target.closest('[data-vu]');if(!b)return;var a=b.dataset.vu,v=b.dataset.v;
- if(a==='f'){VUST.f=v;vuDraw()}else if(a==='det'){VUST.v='det';VUST.k=b.dataset.k;VUST.u=null;VUST.med=null;VUST.ct=null;vuDraw();window.scrollTo(0,0)}
+$('vuBody').addEventListener('click',function(e){if(e.target.classList.contains('im')){e.target.classList.toggle('big');return}var b=e.target.closest('[data-vu]');if(!b)return;var a=b.dataset.vu,v=b.dataset.v;if(a==='ot'){VUST.ot=VUST.ot===+v?null:+v;vuKeep();vuDraw();return}
+ if(a==='f'){VUST.f=v;vuDraw()}else if(a==='det'){VUST.v='det';VUST.k=b.dataset.k;VUST.u=null;VUST.med=null;VUST.ct=null;VUST.vv=null;VUST.ff=null;VUST.ot=null;vuDraw();window.scrollTo(0,0)}
  else if(a==='back'){VUST.v='list';vuDraw()}else if(a==='u'){VUST.u=v;vuKeep();vuDraw()}else if(a==='usar'){$('vuV').value=v}
  else if(a==='save')vuSave();
  else if(a==='del'){delete VU.items[VUST.k];vuPut().then(function(){msg('Se quitó la vida útil');VUST.v='list';vuDraw();vuAv()})}
  else if(a==='ord')vuOrden()});
-function vuKeep(){var v=$('vuV'),m=$('vuMd'),c=$('vuCt');if(m)VUST.med=m.value;if(c)VUST.ct=c.value}
+function vuKeep(){var v=$('vuV'),m=$('vuMd'),c=$('vuCt'),f=$('vuF0');if(m)VUST.med=m.value;if(c)VUST.ct=c.value;if(v)VUST.vv=v.value;if(f)VUST.ff=f.value}
 $('vuBody').addEventListener('input',function(e){if(e.target.id==='vuQ'){VUST.q=e.target.value;vuDraw()}});
 $('vuBody').addEventListener('change',function(e){if(e.target.id==='vuEq'){VUST.eq=e.target.value;vuDraw()}else if(e.target.id==='vuMd'){VUST.med=e.target.value;VUST.ct=null;vuKeep0()}else if(e.target.id==='vuCt'){VUST.ct=e.target.value}});
 function vuKeep0(){var v=($('vuV')||{}).value,f=($('vuF0')||{}).value;vuDet();if($('vuV'))$('vuV').value=v||'';if($('vuF0'))$('vuF0').value=f||''}
