@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.5 · 24/12/2026 11:30">
+<meta name="app-version" content="V3.6 · 26/12/2026 16:33">
 <meta name="theme-color" content="#1E2329">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
@@ -207,7 +207,14 @@ html.sz3{--nw:300px;--ni:40px;--nf:20px;--nh:70px;--ci:74px}
 .vr-p{border-top:1px solid var(--ln);padding:10px 0}.vr-p .r{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.vr-p input,.vr-p select{margin-top:6px}.vr-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vr-b{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--sf)}.vr-b .vt{font-weight:800;font-size:13px;letter-spacing:.04em;color:var(--ac)}.vr-c{cursor:pointer}
 @media print{#prt tr{page-break-inside:avoid}}
 .du-st{margin:0 0 12px;padding-left:1.4em}.du-fg{margin:0 0 14px;padding:12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}.du-fg figcaption{font-size:12.5px;color:var(--mu);margin-top:8px}.du-st ul{margin:6px 0 0;padding-left:1.1em;font-size:14px}.du-st ul li{border:0;padding:2px 0}.du-bx{margin:0 0 12px}.du-ml{margin:6px 0;padding-left:1.1em}.du-ml li{padding:2px 0}.du-wa{border:2px solid #D17F78;background:#D17F7820;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}.du-wa b{color:#E8928B;letter-spacing:.06em}.du-wa p{margin:10px 0 0}.du-pp{margin:6px 0 0;padding-left:1.2em}.du-pp li{padding:1px 0}.du-st li{padding:8px 0;border-bottom:1px solid var(--ln)}.du-sc{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#7fd1ff 0%,#7fd1ff 20%,#ffe066 20%,#ffe066 40%,#ffa94d 40%,#ffa94d 60%,#ff6b6b 60%);margin-top:12px}.du-mk{position:absolute;top:-6px;width:4px;height:26px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #000}.du-tk{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:4px}.du-ph{display:grid;grid-template-columns:1fr 1fr;gap:10px}.du-ph figure{margin:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--sf)}.du-ph img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}.du-ph figcaption{padding:8px 10px;font-size:13px}.du-dl dt{font-weight:700;margin-top:10px}.du-dl dd{margin:2px 0 0;color:var(--mu)}.ftb button{border:1px solid var(--ln);background:transparent;color:var(--mu);border-radius:9px;padding:10px 4px;font-weight:700;font-size:13px;min-height:44px;cursor:pointer}.ftb button.on{background:#E08A2E22;border-color:var(--ac);color:var(--ac)}.bnr{display:block;width:100%;text-align:left;background:#E08A2E18;border:1px solid var(--ac);border-radius:12px;padding:11px;margin-bottom:10px;color:var(--ink);font-size:14px;cursor:pointer}.bnr small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
-#tp.ro #tSv,#tp.ro #tIn,#fp.ro #fExc,#fp.ro #fL button,#fp.ro #fS+*{display:none}#tp.ro #tRows,#fp.ro #fS{pointer-events:none;opacity:.85}.ro-n{display:none}</style>
+#tp.ro #tSv,#tp.ro #tIn,#fp.ro #fExc,#fp.ro #fL button,#fp.ro #fS+*{display:none}#tp.ro #tRows,#fp.ro #fS{pointer-events:none;opacity:.85}.ro-n{display:none}
+#mgL .act .bg,#mgL .act .mgb{position:static;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+#mgL .act .bg:empty,#mgL .act .mgb:empty{display:none}
+#mgL .act .bg .tg,#mgL .act .mgb .tg{margin-right:0;font-size:11.5px;padding:2px 8px}
+.mt,.sm{font-size:13px}label{font-size:13px}.lb{font-size:14px;font-weight:800;margin:12px 0 4px}.sec{font-size:16px}
+select,input,textarea{font-size:15px}
+#vuBody{font-size:14px}#vuBody b{font-size:14px}#vuBody .mt{font-size:13px}#vuBody label{font-size:13px}#vuBody input,#vuBody select{font-size:15px}#vuBody h3{font-size:16px}
+</style>
 </head>
 <body>
 <div id="lgn"><div class="bx"><div style="text-align:center"><img id="lgL" alt="Logo" style="width:64px;height:auto"></div><h1 style="text-align:center">Mantenimiento</h1><div id="lgW" class="mt" style="text-align:center">Cargando…</div>
@@ -3171,7 +3178,7 @@ function svEsc(s){return esc(String(s==null?'':s))}
 function svEst(r){var p=svPlanned(r);return !p?'pend':(p.estado==='hecha'?'hecha':'plan')}
 function svSel(lin,srv){return svRows(lin,srv).filter(function(r){return SVST.sel[r.key]&&!svPlanned(r)})}
 function svFilt(rows){var q=nz(SVST.fq);return rows.filter(function(r){return (!SVST.fs||svEst(r)===SVST.fs)&&(!SVST.fa||r.a===SVST.fa)&&(!SVST.fi||r.i===SVST.fi)&&(!SVST.fe||r.eq===SVST.fe)&&(!SVST.fp||svParte(r)===SVST.fp)&&(!q||nz(r.t+' '+r.k+' '+r.a+' '+r.r+' '+r.c).indexOf(q)>=0)})}
-function svChip(k,v,lab,on){return '<button class="btn s'+(on?'':' g')+'" style="min-height:34px;padding:4px 10px;font-size:13px" data-sv="'+k+'" data-v="'+svEsc(v)+'">'+svEsc(lab)+'</button>'}
+function svChip(k,v,lab,on){return '<button class="btn s'+(on?'':' g')+'" style="min-height:38px;padding:4px 12px;font-size:14px" data-sv="'+k+'" data-v="'+svEsc(v)+'">'+svEsc(lab)+'</button>'}
 function svStat(ds){var n=0,m=0,pl=0,hc=0;ds.forEach(function(d){(d.tareas||[]).forEach(function(t){n++;m+=svMin(t.d);var q=svPlanned({o:d.orden,c:t.c});if(q){if(q.estado==='hecha')hc++;else pl++}})});return{n:n,m:m,pl:pl,hc:hc}}
 function svSubt(st){return st.n+' tareas · '+svHm(st.m)+(st.hc?' · '+st.hc+' hechas':'')+(st.pl?' · '+st.pl+' planificadas':'')}
 var SVICO='<div class="ic" style="background:linear-gradient(145deg,#6FA0E0,#3F6FB5)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V7h2v2zm8 8h-6v-2h6v2zm0-4h-6v-2h6v2zm0-4h-6V7h6v2z"/></svg></div>';
@@ -3193,12 +3200,12 @@ function svLista(){var lin=SVST.lin,srv=SVST.srv,all=svRows(lin,srv),vis=svFilt(
  if(sup)h+='<div id="svBar" style="position:sticky;top:calc(-1*max(14px,env(safe-area-inset-top)));z-index:3;background:var(--bg);padding:max(14px,env(safe-area-inset-top)) 0 8px;border-bottom:1px solid var(--ln);margin-bottom:8px"></div>';
  var ce={pend:0,plan:0,hecha:0};all.forEach(function(r){ce[svEst(r)]++});
  var pc={};all.forEach(function(r){var q=svParte(r);pc[q]=(pc[q]||0)+1});var pk=Object.keys(pc).sort(function(a,b){return (a==='Sin parte')-(b==='Sin parte')||pc[b]-pc[a]});
- if(pk.length>1)h+='<div class="lb">Parte</div><div class="fl">'+svChip('fp','','Todas',!SVST.fp)+pk.map(function(x){return svChip('fp',x,x+' ('+pc[x]+')',SVST.fp===x)}).join('')+'</div>';
- h+='<div class="lb">Estado</div><div class="fl">'+svChip('fs','','Todas ('+all.length+')',!SVST.fs)+svChip('fs','pend','Sin planificar ('+ce.pend+')',SVST.fs==='pend')+svChip('fs','plan','Planificadas ('+ce.plan+')',SVST.fs==='plan')+svChip('fs','hecha','Hechas ('+ce.hecha+')',SVST.fs==='hecha')+'</div>';
+ h+='<input type="search" id="svQ" value="'+svEsc(SVST.fq)+'" placeholder="🔍 Buscar: rueda, filtro, N.º de tarea, MM…" aria-label="Buscar" style="margin:4px 0 6px">';
+ h+='<div class="lb">Estado de tarea</div><div class="fl">'+svChip('fs','','Todas ('+all.length+')',!SVST.fs)+svChip('fs','pend','Sin planificar ('+ce.pend+')',SVST.fs==='pend')+svChip('fs','plan','Planificadas ('+ce.plan+')',SVST.fs==='plan')+svChip('fs','hecha','Hechas ('+ce.hecha+')',SVST.fs==='hecha')+'</div>';
+ h+='<div class="lb">Tipo de tarea</div><div class="fl">'+svChip('fa','','Todas',!SVST.fa)+cnt('a').map(function(x){return svChip('fa',x,x,SVST.fa===x)}).join('')+'</div>';
  h+='<div class="lb">Equipo</div><div class="fl">'+svChip('fe','','Todos',!SVST.fe)+cnt('eq').map(function(x){return svChip('fe',x,svShort(x),SVST.fe===x)}).join('')+'</div>';
- h+='<div class="lb">Qué hay que hacer</div><div class="fl">'+svChip('fa','','Todas',!SVST.fa)+cnt('a').map(function(x){return svChip('fa',x,x,SVST.fa===x)}).join('')+'</div>';
- h+='<div class="lb">Cada cuánto</div><div class="fl">'+svChip('fi','','Todos',!SVST.fi)+cnt('i').sort(function(a,b){return parseInt(a)-parseInt(b)}).map(function(x){return svChip('fi',x,x,SVST.fi===x)}).join('')+'</div>';
- h+='<label style="margin-top:10px">Buscar<input type="search" id="svQ" value="'+svEsc(SVST.fq)+'" placeholder="Rueda, filtro, N.º de tarea, MM…"></label>';
+ h+='<div class="lb">Frecuencia</div><div class="fl">'+svChip('fi','','Todas',!SVST.fi)+cnt('i').sort(function(a,b){return parseInt(a)-parseInt(b)}).map(function(x){return svChip('fi',x,x,SVST.fi===x)}).join('')+'</div>';
+ if(pk.length>1)h+='<div class="lb">Parte de la máquina</div><select id="svPs" aria-label="Parte de la máquina" style="margin-bottom:6px"><option value="">Todas las partes ('+all.length+')</option>'+pk.map(function(x){return '<option value="'+svEsc(x)+'"'+(SVST.fp===x?' selected':'')+'>'+svEsc(x)+' ('+pc[x]+')</option>'}).join('')+'</select>';
  var tm=0;vis.forEach(function(r){tm+=r.d?svMin(r.d):0});
  h+='<div class="mt" style="margin:4px 0 8px">Se ven '+vis.length+' de '+all.length+' tareas · '+svHm(vis.reduce(function(a,r){return a+svMin(r.d)},0))+'</div>';
  if(sup)h+='<div class="ac" style="margin:0 0 8px"><button class="btn g s" data-sv="all">Tildar las que se ven</button><button class="btn g s" data-sv="none">Quitar tildes</button></div>';
@@ -3285,6 +3292,7 @@ $('svBody').addEventListener('change',function(e){var t=e.target;
  if(t.name==='svMo'){SVST.pl.modo=t.value;svDraw()}});
 $('svBody').addEventListener('input',function(e){if(e.target.id==='svQ'){SVST.fq=e.target.value;var el=e.target;clearTimeout(svQt);svQt=setTimeout(function(){SVST.keep=true;svDraw();var q=$('svQ');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},250)}});
 var svQt=0;
+$('svBody').addEventListener('change',function(e){if(e.target.id==='svPs'){SVST.fp=e.target.value;SVST.keep=true;svDraw()}});
 $('svBody').addEventListener('click',function(e){var b=e.target.closest('#svCr,#svGu');if(!b||b.disabled)return;if(b.id==='svCr')svCrear(b);else svGuardar(b)});
 
 
