@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.11 · 28/12/2026 09:20">
+<meta name="app-version" content="V3.12 · 28/12/2026 09:30">
 <meta name="theme-color" content="#1E2329">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icono-192.png">
@@ -596,7 +596,7 @@ input,select,textarea{font-size:17px}
 <label>Autorizó <b class="rq">*</b><select id="jAu"></select></label>
 </div>
 <label id="gNo">Nota <small class="op">(opcional)</small><input id="jN" placeholder="Ej.: cubre a un compañero"></label>
-<div class="ac"><button class="btn" id="jS">Guardar jornada de 12 h</button></div>
+<div class="ac"><button class="btn" id="jS">Guardar jornada de 12 h</button> <button class="btn g" id="jCx" hidden>Cancelar edición</button></div>
 <div class="sec">Registro</div>
 <div id="jL"></div>
 <div class="box" style="margin-top:14px"><h2>Resumen de horas extra</h2>
@@ -2117,7 +2117,7 @@ function renderJ(){
  var hs=dstr(jd()),pe=jorn.filter(function(j){return j.estado==='solicitada'});
  $('jPend').innerHTML=pe.length?chp('#D6B85F',pe.length+(pe.length===1?' solicitud':' solicitudes')):'';
  $('jQ').innerHTML=pe.length?'<div class="box">'+pe.map(function(j){var t=j.tipo||'doce';return '<div class="rl" style="flex-wrap:wrap"><div><b>'+esc(j.resp)+'</b> '+chp(JC[t],t==='ausencia'&&/Vacaciones/.test(j.motivo||'')?'Vacaciones':JN[t])+'<div class="mt">'+esc(jdesc(j))+'</div></div><div class="ac" style="margin:0"><button class="btn s" data-ap="'+j.k+'" data-e="aprobada">Aprobar</button><button class="btn g s d" data-ap="'+j.k+'" data-e="rechazada">Rechazar</button></div></div>'}).join('')+'</div>':'<div class="em">No hay solicitudes para aprobar.</div>';
- $('jL').innerHTML=jorn.filter(function(j){return !j.tipo||j.tipo==='doce'||j.tipo==='extra'}).length?jorn.filter(function(j){return !j.tipo||j.tipo==='doce'||j.tipo==='extra'}).sort(function(a,b){return b.desde.localeCompare(a.desde)}).map(function(j){var t=j.tipo||'doce',act=jok(j)&&j.desde<=hs&&hs<=j.hasta;return '<div class="rl"><div><b>'+esc(j.resp)+'</b> '+chp(JC[t],JN[t])+(j.estado&&j.estado!=='aprobada'?' '+chp(EC[j.estado]||'#9AA0A8',j.estado==='solicitada'?'Solicitada':'Rechazada'):'')+(act?' '+chp('#78AD8B','Hoy'):'')+'<div class="mt">'+esc(jdesc(j))+'</div></div><div class="ac" style="margin:0"><button class="btn g s d" data-j="'+j.k+'">'+(delJ===j.k?'Confirmar':'Borrar')+'</button></div></div>'}).join(''):'<div class="em">Todavía no hay horas extra ni turnos de 12 h registrados.</div>';
+ $('jL').innerHTML=jorn.filter(function(j){return !j.tipo||j.tipo==='doce'||j.tipo==='extra'}).length?jorn.filter(function(j){return !j.tipo||j.tipo==='doce'||j.tipo==='extra'}).sort(function(a,b){return b.desde.localeCompare(a.desde)}).map(function(j){var t=j.tipo||'doce',act=jok(j)&&j.desde<=hs&&hs<=j.hasta;return '<div class="rl"><div><b>'+esc(j.resp)+'</b> '+chp(JC[t],JN[t])+(j.estado&&j.estado!=='aprobada'?' '+chp(EC[j.estado]||'#9AA0A8',j.estado==='solicitada'?'Solicitada':'Rechazada'):'')+(act?' '+chp('#78AD8B','Hoy'):'')+'<div class="mt">'+esc(jdesc(j))+'</div></div><div class="ac" style="margin:0"><button class="btn g s" data-ed="'+j.k+'">Editar</button> <button class="btn g s d" data-j="'+j.k+'">'+(delJ===j.k?'Confirmar':'Borrar')+'</button></div></div>'}).join(''):'<div class="em">Todavía no hay horas extra ni turnos de 12 h registrados.</div>';
  renderRes();renderS();
 }
 function renderS(){var su=!!(me&&me.rol==='supervisor'),nm=me?me.nombre:'',isA=function(j){return j.tipo==='ausencia'||j.tipo==='permiso'};
@@ -2147,20 +2147,24 @@ $('sPr').onclick=function(){
  $('prt').innerHTML=x;var old=document.title;document.title='Horas extra '+d+' al '+h;window.onafterprint=function(){document.title=old;$('prt').innerHTML='';window.onafterprint=null};setTimeout(function(){window.print()},150);
 };
 $('rsD').onchange=$('rsH').onchange=renderRes;
-$('jT').addEventListener('click',function(e){var b=e.target.closest('button');if(b)jtabSet(b.dataset.jt)});
+var EDJ=null;
+function jEdOff(){EDJ=null;$('jCx').hidden=true;jtabSet(jtab)}
+$('jCx').onclick=function(){jEdOff();['jN','jOt','jMt','jHr'].forEach(function(i){$(i).value=''})};
+$('jT').addEventListener('click',function(e){var b=e.target.closest('button');if(b){EDJ=null;$('jCx').hidden=true;jtabSet(b.dataset.jt)}});
+$('jL').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.ed)return;var k=+b.dataset.ed,j=jorn.filter(function(x){return x.k===k})[0];if(!j)return;var ex=j.tipo==='extra';EDJ=null;jtabSet(ex?'extra':'doce');$('jR').value=j.resp;if(ex){$('jFe').value=j.desde;$('jTu').value=j.turno||'';$('jHr').value=j.horas||'';$('jOt').value=j.ot||'';$('jMt').value=j.motivo||'';$('jAu').value=j.aut||''}else{$('jD').value=j.desde;$('jH').value=j.hasta;$('jN').value=j.nota||''}EDJ=k;$('jCx').hidden=false;$('jS').textContent='Guardar cambios';delJ=null;renderJ();window.scrollTo(0,0);msg('Editando: cambiá lo que haga falta y tocá Guardar cambios')});
 $('bJ').onclick=function(){setSel('jR',RESPONSABLES,'','Seleccionar');setSel('jAm',AUSM,'','Seleccionar');setSel('jAu',CREADORES,'','Seleccionar');var t=dstr(jd()),m=t.slice(0,8)+'01';$('jD').value=$('jH').value=$('jFe').value=$('jPf').value=t;$('rsD').value=m;$('rsH').value=t;['jN','jOt','jMt','jHr'].forEach(function(i){$(i).value=''});$('jTu').value='';jtabSet('doce');renderJ();$('jp').hidden=false};
 $('jS').onclick=function(){
  var l=[['jR','Técnico']],d;
  if(jtab==='extra')l.push(['jFe','Fecha'],['jTu','Turno'],['jHr','Cantidad de horas',1],['jMt','Motivo'],['jAu','Autorizó']);else if(jtab==='perm')l.push(['jPf','Fecha'],['jPh','Horas de permiso',1],['jPm','Motivo']);else{l.push(['jD','Desde'],['jH','Hasta']);if(jtab==='aus')l.push(['jAm','Motivo de la ausencia'])}
  if(!need(l))return;
  if(jtab!=='extra'&&jtab!=='perm'&&$('jH').value<$('jD').value){$('jH').classList.add('bad');warn('La fecha "hasta" no puede ser anterior a "desde".');return}
- var k=jorn.reduce(function(a,j){return Math.max(a,j.k)},0)+1;
+ var k=EDJ||jorn.reduce(function(a,j){return Math.max(a,j.k)},0)+1;
  if(jtab==='extra'){var h=+$('jHr').value;d={k:k,tipo:'extra',resp:$('jR').value,desde:$('jFe').value,hasta:$('jFe').value,turno:$('jTu').value,horas:h,min:Math.round(h*60),motivo:$('jMt').value.trim(),ot:$('jOt').value.trim(),aut:$('jAu').value}}
  else if(jtab==='perm'){var hp=+$('jPh').value;d={k:k,tipo:'permiso',resp:$('jR').value,desde:$('jPf').value,hasta:$('jPf').value,horas:hp,min:Math.round(hp*60),motivo:$('jPm').value.trim()}}
  else if(jtab==='aus')d={k:k,tipo:'ausencia',resp:$('jR').value,desde:$('jD').value,hasta:$('jH').value,min:0,motivo:$('jAm').value,nota:$('jN').value.trim()};
  else d={k:k,tipo:'doce',resp:$('jR').value,desde:$('jD').value,hasta:$('jH').value,min:JMIN,nota:$('jN').value.trim()};
  $('jS').disabled=true;
- setDoc(doc(fdb,'jornadas',String(k)),d).then(function(){$('jS').disabled=false;['jN','jOt','jMt','jHr','jPh','jPm'].forEach(function(i){$(i).value=''});msg('Guardado en el registro')},function(e){$('jS').disabled=false;dbErr(e)});
+ setDoc(doc(fdb,'jornadas',String(k)),d,EDJ?{merge:true}:undefined).then(function(){var ed=EDJ;jEdOff();$('jS').disabled=false;['jN','jOt','jMt','jHr','jPh','jPm'].forEach(function(i){$(i).value=''});msg(ed?'Cambios guardados':'Guardado en el registro')},function(e){$('jS').disabled=false;dbErr(e)});
 };
 $('jL').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.j)return;var k=+b.dataset.j;if(delJ===k){delJ=null;deleteDoc(doc(fdb,'jornadas',String(k))).catch(dbErr)}else{delJ=k;renderJ()}});
 
