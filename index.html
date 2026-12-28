@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.8 · 28/12/2026 08:49">
+<meta name="app-version" content="V3.9 · 28/12/2026 09:07">
 <meta name="theme-color" content="#1E2329">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icono-192.png">
@@ -1802,7 +1802,7 @@ function impRep(l){var m;
  if((m=l.match(/^(\d{1,4})\s+(.+)$/)))return{n:m[2].trim(),d:'',q:+m[1]};
  return null}
 function impParse(txt){
- var lines=String(txt||'').split(/\r?\n/),it=[],warns=[],cur={f:'',tec:'',bor:false},last=null,rep=false,hoy=dstr(jd()),yr=+hoy.slice(0,4);
+ var lines=String(txt||'').split(/\r?\n/),it=[],warns=[],cur={f:'',tec:'',bor:false},last=null,rep=false,det=false,hoy=dstr(jd()),yr=+hoy.slice(0,4);
  lines.forEach(function(raw){
   var l=raw.replace(/[​﻿ ]/g,' ').trim();if(!l)return;
   var box=false,mb=l.match(/^(?:[☐☑✓✔□■○◯•▪]|\[[ xX]?\]|[-*])\s*/);
@@ -1810,12 +1810,14 @@ function impParse(txt){
   if(!l)return;
   var u=nz(l),md=u.match(/^(?:(?:LUNES|MARTES|MIERCOLES|JUEVES|VIERNES|SABADO|DOMINGO) )?(\d{1,2}) (\d{1,2})(?: (\d{2,4}))?$/);
   if(!box&&md){var dd=+md[1],mo=+md[2],yy=md[3]?+md[3]:yr;if(yy<100)yy+=2000;
-   if(dd>=1&&dd<=31&&mo>=1&&mo<=12){cur.f=yy+'-'+String(mo).padStart(2,'0')+'-'+String(dd).padStart(2,'0');cur.tec='';cur.bor=false;rep=false;last=null;return}}
-  if(!box&&/^BORRADORES?$/.test(u)){cur.bor=true;cur.tec='';rep=false;last=null;return}
-  if(!box&&/^REPUESTOS( A UTILIZAR| UTILIZADOS| A USAR)?$/.test(u)){if(last)rep=true;else warns.push('Encontré «'+l+'» sin una tarea antes y lo ignoré.');return}
+   if(dd>=1&&dd<=31&&mo>=1&&mo<=12){cur.f=yy+'-'+String(mo).padStart(2,'0')+'-'+String(dd).padStart(2,'0');cur.tec='';cur.bor=false;rep=false;det=false;last=null;return}}
+  if(!box&&/^BORRADORES?$/.test(u)){cur.bor=true;cur.tec='';rep=false;det=false;last=null;return}
+  if(!box&&/^REPUESTOS( A UTILIZAR| UTILIZADOS| A USAR)?$/.test(u)){det=false;if(last)rep=true;else warns.push('Encontré «'+l+'» sin una tarea antes y lo ignoré.');return}
   var l2=l.replace(/:\s*$/,'');
-  if(!box&&l2.indexOf(':')<0&&!/^\d+\s*[.)]/.test(l2)){var tc=impTec(l2);if(tc){cur.tec=tc;cur.bor=false;rep=false;last=null;return}}
-  if(!box&&!rep&&last&&/^\d+\s*[.)]\s+/.test(l)){last.steps.push(l);return}
+  if(!box&&!rep&&last&&/^detalles?\s*:?\s*$/i.test(l)){det=true;return}
+  if(!box&&l2.indexOf(':')<0&&!/^\d+\s*[.)\-–—]/.test(l2)){var tc=impTec(l2);if(tc){cur.tec=tc;cur.bor=false;rep=false;det=false;last=null;return}}
+  if(!rep&&last&&/^\d+\s*[.)\-–—]\s+/.test(l)){last.steps.push(l);return}
+  if(!rep&&last&&det&&!last.bor&&l.indexOf(':')<0&&!/\(\d{1,3}\)\s*\.?$/.test(l)){last.steps.push(l);return}
   var mdt=!box&&!rep&&last?l.match(/^detalle\s*:\s*(.+)$/i):null;
   if(mdt){last.steps.push(mdt[1].trim());return}
   if(rep&&last&&!box&&(/^\d/.test(l)||l.indexOf(':')<0)){
@@ -1824,16 +1826,16 @@ function impParse(txt){
    else{last.reps.push({n:l,d:'',q:1});warns.push('Repuesto sin cantidad clara: «'+l+'». Puse 1 unidad.')}
    return}
  if(!box&&!rep&&last&&!last.bor&&(/^\d{1,4}\s*[xX×]\s*\S/.test(l)||/^[0-9]{3,}[0-9A-Za-z]*(?:-[0-9A-Za-z]+)+\s+.+\s+\d{1,4}\s*(?:u|un|unid|unidades?|pzs?|pc)?\.?$/i.test(l))){var rp0=impRep(l);if(rp0){if(rp0.q<1)rp0.q=1;last.reps.push(rp0);return}}
-  rep=false;
+  rep=false;det=false;
   var est='',t=l,m2=t.match(/^(.*?)\s*\((\d{1,3})(?:\s*min\.?)?\)\s*\.?$/i)||t.match(/^(.*?)\s+(\d{1,3})\s*(?:min(?:uto)?s?)\.?$/i);
   if(m2){t=m2[1].trim();est=+m2[2]}
   else if((m2=t.match(/^(.*?)\s+(\d{1,2}(?:[.,]\d)?)\s*(?:h|hs|hr|hrs|horas?)\.?$/i))){t=m2[1].trim();est=Math.round(parseFloat(m2[2].replace(',','.'))*60)}
   else if((m2=t.match(/^(.*?\.)\s*(\d{2,3})\s*$/))&&+m2[2]>=10&&+m2[2]<=480&&+m2[2]%5===0){t=m2[1].replace(/\.$/,'').trim();est=+m2[2]}
   var pre='',rest=t,pa='',ix=t.indexOf(':'),md2=t.match(/^(.{1,60}?)\s+[-–—]\s+(.+)$/);
   var e0=md2&&md2[1].indexOf(':')<0?impEq(md2[1]):null;
-  if(e0&&(e0.st==='ok'||(e0.c&&e0.c.length)||e0.area)){pre=md2[1].trim();var r2=md2[2].trim(),i2=r2.indexOf(':');if(i2>0&&i2<=60){pa=r2.slice(0,i2).trim();rest=r2.slice(i2+1).trim()}else rest=r2;if(!rest){rest=t;pre='';pa=''}}
+  if(e0&&(e0.st==='ok'||(e0.c&&e0.c.length)||e0.area)){pre=md2[1].trim();var r2=md2[2].trim(),i2=r2.indexOf(':');if(i2>0&&i2<=60){pa=r2.slice(0,i2).trim();rest=r2.slice(i2+1).trim()}else rest=r2;if(!rest){rest=t.replace(/[:\s]+$/,'');pre='';pa=''}}
   else{if(ix>0&&ix<=60){pre=t.slice(0,ix).trim();rest=t.slice(ix+1).trim()}
-  if(!rest){rest=t;pre=''}}
+  if(!rest){rest=t.replace(/[:\s]+$/,'');pre=''}}
   var o={i:it.length,f:cur.f,tec:cur.bor?'':cur.tec,bor:cur.bor,pre:pre,pa:pa,rest:rest,est:est,steps:[],reps:[]};
   it.push(o);last=o});
  return{items:it,warns:warns}}
