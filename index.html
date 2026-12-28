@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.12 · 28/12/2026 09:30">
+<meta name="app-version" content="V3.13 · 28/12/2026 10:00">
 <meta name="theme-color" content="#1E2329">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icono-192.png">
@@ -228,6 +228,15 @@ select,input,textarea{font-size:15px}
 input,select,textarea{font-size:17px}
 .hd .s{font-size:15px}
 }
+#pp{max-width:860px}
+.npb{padding:16px}.npt{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:12px}.npt span{font-weight:800;font-size:17px;color:var(--ac)}.npt small{color:var(--mu);font-size:13px}
+.npg{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+#pp .npb input,#pp .npb select,#pp .npb textarea{min-height:46px;font-size:16px}#pp .npb textarea{min-height:92px}
+.nch{margin-bottom:4px}.nch span{font-size:12px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;padding-left:4px}
+.npbar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 16px}
+.npbar span{font-weight:700}.npbar .btn{min-height:50px;font-size:17px;padding:0 28px}
+@media(max-width:999px){.npbar{bottom:68px}}
+@media(max-width:520px){.npg{grid-template-columns:1fr}.npbar .btn{padding:0 18px}}
 </style>
 </head>
 <body>
@@ -719,22 +728,24 @@ input,select,textarea{font-size:17px}
 <h2>Realizar pedido</h2>
 <div class="mt" style="margin-bottom:12px">Indique para qué es el pedido y qué se necesita.<span id="pHt"> Pueden sumarse los repuestos a pedir que ya están cargados en las órdenes.</span></div>
 <div class="lgq"><b class="rq">*</b> Obligatorio.</div>
-<div class="g2"><label>Solicita <b class="rq">*</b><select id="pSo"></select></label><label>Urgencia <b class="rq">*</b><select id="pUr"><option>Normal</option><option>Urgente</option></select></label></div>
-<label>Tipo de pedido <b class="rq">*</b><select id="pTp"></select></label>
-<label id="lPtO" hidden>Describí qué es <b class="rq">*</b><input id="pTpO" placeholder="Motivo / de qué se trata el pedido"></label>
-<label>Para qué es el pedido <b class="rq">*</b><input id="pPa" placeholder="Ej.: Tablero de la prensa 3, cambio de cableado"></label>
-<label>Detalle <b class="rq">*</b><textarea id="pDe" rows="3" placeholder="Medidas, marca, observaciones"></textarea></label>
-<div class="sec">Fotos <small>(opcional)</small></div>
-<div class="fb"><label class="btn g s">Tomar foto<input type="file" id="pFc" data-ph="p" accept="image/*" capture="environment"></label><label class="btn g s">Elegir de la galería<input type="file" id="pFo" data-ph="p" accept="image/*" multiple></label></div>
-<div id="pMsg" role="status"></div>
-<div class="ph" id="pPh"></div>
-<div id="piWr"><div class="sec">Repuestos a pedir de las órdenes</div>
+<div class="box npb"><div class="npt"><span>1 · ¿Para qué es?</span><small>Quién lo pide y para qué</small></div>
+<div class="npg"><label>Solicita <b class="rq">*</b><select id="pSo"></select></label><label>Urgencia <b class="rq">*</b><select id="pUr"><option>Normal</option><option>Urgente</option></select></label>
+<label>Tipo de pedido <b class="rq">*</b><select id="pTp"></select></label><label>Para qué es el pedido <b class="rq">*</b><input id="pPa" placeholder="Ej.: Tablero de la prensa 3, cambio de cableado"></label></div>
+<label id="lPtO" hidden>Describí qué es <b class="rq">*</b><input id="pTpO" placeholder="Motivo / de qué se trata el pedido"></label></div>
+<div class="box npb"><div class="npt"><span>2 · ¿Qué se necesita?</span><small>Un renglón por cada repuesto</small></div>
+<div id="piWr"><div class="sec" style="margin-top:0">Repuestos a pedir de las órdenes</div>
 <div id="piOT"></div></div>
 <div class="sec" id="piOs">Otros ítems <small>(que no están en una orden)</small></div>
+<div class="pr nch"><span>Repuesto</span><span>Medida o N.º de parte</span><span>Cant.</span><span></span></div>
 <div id="piL"></div>
-<button class="btn g s" data-add="pitems">Agregar ítem</button>
-<div class="mt" id="pCnt" style="margin-top:10px"></div>
-<div class="ac"><button class="btn" id="pG">Generar pedido</button></div>
+<button class="btn g s" data-add="pitems">+ Agregar otro ítem</button></div>
+<div class="box npb"><div class="npt"><span>3 · Más datos</span><small>Opcional</small></div>
+<label>Detalle <small class="op">(opcional)</small><textarea id="pDe" rows="3" placeholder="Medidas, marca, observaciones"></textarea></label>
+<div class="sec">Fotos</div>
+<div class="fb"><label class="btn g s">Tomar foto<input type="file" id="pFc" data-ph="p" accept="image/*" capture="environment"></label><label class="btn g s">Elegir de la galería<input type="file" id="pFo" data-ph="p" accept="image/*" multiple></label></div>
+<div id="pMsg" role="status"></div>
+<div class="ph" id="pPh"></div></div>
+<div class="npbar"><span id="pCnt"></span><button class="btn" id="pG">Generar pedido</button></div>
 </div>
 
 <div class="pan" id="hm" hidden>
@@ -2474,7 +2485,7 @@ function pend(){var o=[];tasks.forEach(function(t){(t.pedir||[]).forEach(functio
 function pcount(){var s=(PFREE?0:pend().filter(function(x){return PS[x.t.id+'|'+x.i]!==false}).length)+okp(L.pitems).length;$('pCnt').textContent=s+(s===1?' ítem seleccionado':' ítems seleccionados')}
 function renderPI(){
  var g={},ks=[];pend().forEach(function(x){if(!g[x.t.id]){g[x.t.id]={t:x.t,a:[]};ks.push(x.t.id)}g[x.t.id].a.push(x)});
- $('piOT').innerHTML=ks.length?ks.map(function(k){var G=g[k];return '<div class="box"><div class="lb" style="margin-top:0">'+(G.t.ot?fmt(G.t.ot)+' · ':'')+esc(G.t.titulo)+'</div>'+G.a.map(function(x){var key=G.t.id+'|'+x.i;if(PS[key]===undefined)PS[key]=true;return '<label class="ck"><input type="checkbox" data-ps="'+key+'"'+(PS[key]?' checked':'')+'> '+esc(x.p.n)+(x.p.d?' · '+esc(x.p.d):'')+' <b>× '+esc(x.p.q)+'</b></label>'}).join('')+'</div>'}).join(''):'<div class="em">No hay repuestos a pedir cargados en las órdenes.</div>';
+ $('piOT').innerHTML=ks.length?ks.map(function(k){var G=g[k];return '<div class="box"><div class="lb" style="margin-top:0">'+(G.t.ot?fmt(G.t.ot)+' · ':'')+esc(G.t.titulo)+(G.t.equipo?' · '+esc(G.t.equipo):'')+'</div>'+G.a.map(function(x){var key=G.t.id+'|'+x.i;if(PS[key]===undefined)PS[key]=true;return '<label class="ck"><input type="checkbox" data-ps="'+key+'"'+(PS[key]?' checked':'')+'> '+esc(x.p.n)+(x.p.d?' · '+esc(x.p.d):'')+' <b>× '+esc(x.p.q)+'</b></label>'}).join('')+'</div>'}).join(''):'<div class="em">No hay repuestos a pedir cargados en las órdenes.</div>';
  pcount();
 }
 $('piOT').addEventListener('change',function(e){if(e.target.dataset.ps){PS[e.target.dataset.ps]=e.target.checked;pcount()}});
@@ -2507,7 +2518,7 @@ $('pdN').onclick=function(){openNewPed(true)};
 function openNewPedRel(bo){openNewPed(true);PREL=bo.id;$('pPa').value='Relato: '+bo.titulo;$('pDe').value=bo.detalle?String(bo.detalle).slice(0,300):''}
 function nextPed(cb){nextCnt('ped',cb,$('pG'))}
 $('pG').onclick=function(){
- if(!need([['pSo','Solicita'],['pTp','Tipo de pedido']].concat($('pTp').value==='Otro'?[['pTpO','Qué es el pedido (Otro)']]:[]).concat([['pPa','Para qué es el pedido'],['pDe','Detalle']])))return;
+ if(!need([['pSo','Solicita'],['pTp','Tipo de pedido']].concat($('pTp').value==='Otro'?[['pTpO','Qué es el pedido (Otro)']]:[]).concat([['pPa','Para qué es el pedido']])))return;
  var sel=PFREE?[]:pend().filter(function(x){return PS[x.t.id+'|'+x.i]!==false}),man=okp(L.pitems);
  if(!sel.length&&!man.length){warn('Por favor, seleccione o agregue al menos un ítem.');return}
  if(JSON.stringify(FB.p).length>900000){warn('Las fotos ocupan demasiado espacio: quite alguna.');return}
