@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.13 · 28/12/2026 10:00">
+<meta name="app-version" content="V3.14 · 28/12/2026 10:45">
 <meta name="theme-color" content="#1E2329">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icono-192.png">
@@ -1377,7 +1377,7 @@ function render(){
  var rz=tasks.filter(function(t){return t.rehaceDe&&t.estado==='pendiente'}),rv=tasks.filter(function(t){return t.rev==='revision'||sinTomar(t)});
  $('rhz').innerHTML=rz.length?'<div class="al"><h2>Tareas para rehacer ('+rz.length+')</h2>'+rz.map(cardH).join('')+'</div>':'';
  $('bgI').hidden=!rz.length;$('bgI').textContent=rz.length;$('bgP').hidden=!rv.length;$('bgP').textContent=rv.length;
- var np_=0,pr_=0,cm_=0;tasks.forEach(function(t){np_+=nPed(t)});(peds||[]).forEach(function(x){if(pedStat(x)==='k')cm_++;else pr_++});$('pBd').innerHTML=(np_?'<span class="tg" style="color:#E08A2E;background:#E08A2E26;border-color:#E08A2E55">'+np_+' pendiente'+(np_===1?'':'s')+'</span> ':'')+(pr_?'<span class="tg" style="color:#7FA3D1;background:#7FA3D126;border-color:#7FA3D155">'+pr_+' en proceso</span> ':'')+(cm_?'<span class="tg" style="color:#78AD8B;background:#78AD8B26;border-color:#78AD8B55">'+cm_+' completado'+(cm_===1?'':'s')+'</span>':'');if(!$('pp').hidden)renderPI();if(!$('pdl').hidden)renderPH();
+ var np_=0,pr_=0,cm_=0;tasks.forEach(function(t){np_+=nPed(t)});(peds||[]).forEach(function(x){var tb=pedTab(x);if(tb==='z')np_++;else if(tb==='k')cm_++;else pr_++});$('pBd').innerHTML=(np_?'<span class="tg" style="color:#E08A2E;background:#E08A2E26;border-color:#E08A2E55">'+np_+' pendiente'+(np_===1?'':'s')+'</span> ':'')+(pr_?'<span class="tg" style="color:#7FA3D1;background:#7FA3D126;border-color:#7FA3D155">'+pr_+' en proceso</span> ':'')+(cm_?'<span class="tg" style="color:#78AD8B;background:#78AD8B26;border-color:#78AD8B55">'+cm_+' completado'+(cm_===1?'':'s')+'</span>':'');if(!$('pp').hidden)renderPI();if(!$('pdl').hidden)renderPH();
  $('vPend').innerHTML=rv.length?chp('#D6B85F',rv.length+(rv.length===1?' tarea':' tareas')):'';if(!$('vp').hidden)renderV();
  var hs=dstr(jd());
  var HDS=LDD||$('fD').value||hs,dia=tasks.filter(function(t){return (t.fecha===HDS&&hTec(t,HOYF))||(t.partes||[]).some(function(q){return q.fecha===HDS&&(!HOYF||q.tec===HOYF)})}).sort(hSort),prev=tasks.filter(function(t){return isOpen(t)&&t.fecha&&t.fecha<hs&&hTec(t,HOYF)}).sort(hSort);
@@ -2491,7 +2491,15 @@ function renderPI(){
 $('piOT').addEventListener('change',function(e){if(e.target.dataset.ps){PS[e.target.dataset.ps]=e.target.checked;pcount()}});
 $('piL').addEventListener('input',pcount);$('piL').addEventListener('click',function(){setTimeout(pcount,0)});$('pp').addEventListener('click',function(e){if(e.target.dataset&&e.target.dataset.add==='pitems')setTimeout(pcount,0)});
 var PDF='z',PFREE=false,PREL=null;
-function pedStat(p){var n=(p.items||[]).length,r=(p.items||[]).filter(function(x){return x.lleg}).length;return n&&r===n?'k':r?'c':'p'}
+function pedRec(i){return i.lleg?(+i.q||0):(i.ent||[]).reduce(function(a,e){return a+(+e.q||0)},0)}
+function pedStat(p){var it=p.items||[],n=it.length,r=it.filter(function(x){return x.lleg}).length,pa=it.some(function(x){return !x.lleg&&pedRec(x)>0});return n&&r===n?'k':(r||pa)?'c':'p'}
+function pedTab(p){return p.pend?'z':(pedStat(p)==='k'?'k':'e')}
+function pedUn(p){var q=0,r=0;(p.items||[]).forEach(function(i){var a=+i.q||0;q+=a;r+=Math.min(a,pedRec(i))});return{q:q,r:r}}
+function pedChip(x){var n=(x.items||[]).length,r=(x.items||[]).filter(function(i){return i.lleg}).length,st=pedStat(x),u=pedUn(x);
+ if(x.pend)return chp('#D6B85F','Pendiente de encargar');
+ return st==='k'?chp('#78AD8B','Llegó todo · '+r+' de '+n):st==='c'?chp('#D6B85F','Llegaron '+u.r+' de '+u.q+' unidades'):chp('#D6B85F','Encargado · no llegó ningún repuesto')}
+function pedRow(x){var n=(x.items||[]).length,sin=pedSin(x),lib=pedLib(x),cor=me&&me.rol==='supervisor';
+ return '<div style="margin-bottom:8px"><button class="act" data-pv="'+x.id+'" style="min-height:52px;margin-bottom:0"><div><b>'+fmtP(x.num)+' · '+esc(x.tipo)+'</b><span class="d">'+esc(dmy(x.fecha))+' · '+n+(n===1?' ítem':' ítems')+' · '+esc(x.para)+'</span>'+pedOriTxt(x)+'<span style="margin-top:6px;display:block">'+pedChip(x)+(sin.length+lib.length?' '+chp('#78AD8B','Recibidos sin instalar: '+(sin.length+lib.length)):'')+'</span></div></button>'+(x.pend&&cor?'<button class="btn s" data-pe="'+x.id+'" style="width:100%;margin-top:6px">Encargar este pedido</button>':'')+(sin.length+lib.length?'<button class="btn g s" data-pl="'+x.id+'" style="width:100%;margin-top:6px">Generar OT con lo recibido</button>':'')+'</div>'}
 function pedLib(p){return (p.items||[]).map(function(i,k){return{i:i,k:k}}).filter(function(x){return x.i.lleg&&!x.i.ot&&!x.i.inst})}
 function openPG(p){var L2=pedLib(p);if(!L2.length){warn('No hay ítems recibidos para instalar.');return}
  PGV={id:'pg'+p.id,pg:p,ot:'',titulo:'Pedido '+fmtP(p.num),fb:'',equipo:'',parte:'',area:'',pedir:L2.map(function(x){return{n:x.i.n,d:x.i.d||'',q:x.i.q,lleg:true,_k:x.k}})};
@@ -2499,17 +2507,19 @@ function openPG(p){var L2=pedLib(p);if(!L2.length){warn('No hay ítems recibidos
 function pedSin(p){return recSin().filter(function(x){return x.t.pedir[x.j].ped===p.num})}
 function recSin(){var o=[];tasks.forEach(function(t){pend2(t).forEach(function(j){o.push({t:t,j:j})})});return o}
 function renderPH(){if(!$('pdG'))return;
- var all=peds.slice().sort(function(a,b){return b.num-a.num}),c={e:0,k:0};all.forEach(function(x){c[pedStat(x)==='k'?'k':'e']++});
- var np=pend().length;c.z=np;$('pdX').innerHTML='';
+ var all=peds.slice().sort(function(a,b){return b.num-a.num}),c={e:0,k:0,z:pend().length};all.forEach(function(x){c[pedTab(x)]++});$('pdX').innerHTML='';
  if(PDF==='p'||PDF==='c')PDF='e';
  $('pdT').innerHTML=[['z','Pendiente'],['e','En proceso'],['k','Completado']].map(function(x){return '<button data-ft="'+x[0]+'"'+(PDF===x[0]?' class="on"':'')+'>'+x[1]+' · '+c[x[0]]+'</button>'}).join('');
- var l=all.filter(function(x){return PDF==='k'?pedStat(x)==='k':pedStat(x)!=='k'});
- if(PDF==='z'){var g={},ks=[];pend().forEach(function(x){if(!g[x.t.id]){g[x.t.id]={t:x.t,a:[]};ks.push(x.t.id)}g[x.t.id].a.push(x)});
-  $('pdG').innerHTML=ks.length?'<div class="mt" style="margin-bottom:8px">Repuestos cargados en las órdenes que todavía no están en ningún pedido.</div>'+ks.map(function(k){var G=g[k];return '<div class="box"><b>'+(G.t.ot?fmt(G.t.ot)+' · ':'')+esc(G.t.titulo)+'</b>'+G.a.map(function(x){return '<div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:8px"><b>'+esc(x.p.n)+'</b>'+(x.p.d?' · '+esc(x.p.d):'')+' · ×'+esc(x.p.q)+'<div class="mt">'+(x.p.sol?'Pidió '+esc(x.p.sol)+(x.p.solFec?' · '+esc(dmy(String(x.p.solFec).slice(0,10))):''):'Cargado en la orden')+'</div><div style="margin-top:4px">'+(x.p.dec==='comprar'?chp('#E08A2E','Comprar'):chp('#D6B85F','Por decidir'))+'</div></div>'}).join('')+'</div>'}).join('')+'<div class="ac"><button class="btn" id="pdA" style="width:100%">Armar pedido con estos repuestos</button></div>':'<div class="em">No hay repuestos pendientes de pedir.</div>';return}
- $('pdG').innerHTML=l.length?l.map(function(x){var n=(x.items||[]).length,r=(x.items||[]).filter(function(i){return i.lleg}).length,st=pedStat(x),sin=pedSin(x),lib=pedLib(x);return '<div style="margin-bottom:8px"><button class="act" data-pv="'+x.id+'" style="min-height:52px;margin-bottom:0"><div><b>'+fmtP(x.num)+' · '+esc(x.tipo)+'</b><span class="d">'+esc(dmy(x.fecha))+' · '+n+(n===1?' ítem':' ítems')+' · '+esc(x.para)+'</span>'+pedOriTxt(x)+'<span style="margin-top:6px;display:inline-block">'+(st==='k'?chp('#78AD8B','Llegó todo · '+r+' de '+n):st==='c'?chp('#D6B85F','Faltan '+(n-r)+' de '+n):chp('#D6B85F','No llegó nada · 0 de '+n))+(sin.length+lib.length?' '+chp('#78AD8B','Recibidos sin instalar: '+(sin.length+lib.length)):'')+'</span></div></button>'+(sin.length+lib.length?'<button class="btn g s" data-pl="'+x.id+'" style="width:100%;margin-top:6px">Generar OT con lo recibido</button>':'')+'</div>'}).join(''):'<div class="em">'+(PDF==='k'?'Todavía no hay pedidos completados.':'No hay pedidos en proceso.')+'</div>'}
+ if(PDF==='z'){var g={},ks=[],pp=all.filter(function(x){return pedTab(x)==='z'});pend().forEach(function(x){if(!g[x.t.id]){g[x.t.id]={t:x.t,a:[]};ks.push(x.t.id)}g[x.t.id].a.push(x)});
+  var h1=pp.length?'<div class="sec" style="margin-top:0">Pedidos cargados, sin encargar</div><div class="mt" style="margin-bottom:8px">Un coordinador los encarga y pasan a «En proceso».</div>'+pp.map(pedRow).join(''):'';
+  var h2=ks.length?'<div class="sec"'+(pp.length?'':' style="margin-top:0"')+'>Repuestos de órdenes sin pedido</div>'+'<div class="mt" style="margin-bottom:8px">Repuestos cargados en las órdenes que todavía no están en ningún pedido.</div>'+ks.map(function(k){var G=g[k];return '<div class="box"><b>'+(G.t.ot?fmt(G.t.ot)+' · ':'')+esc(G.t.titulo)+'</b>'+G.a.map(function(x){return '<div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:8px"><b>'+esc(x.p.n)+'</b>'+(x.p.d?' · '+esc(x.p.d):'')+' · ×'+esc(x.p.q)+'<div class="mt">'+(x.p.sol?'Pidió '+esc(x.p.sol)+(x.p.solFec?' · '+esc(dmy(String(x.p.solFec).slice(0,10))):''):'Cargado en la orden')+'</div><div style="margin-top:4px">'+(x.p.dec==='comprar'?chp('#E08A2E','Comprar'):chp('#D6B85F','Por decidir'))+'</div></div>'}).join('')+'</div>'}).join('')+'<div class="ac"><button class="btn" id="pdA" style="width:100%">Armar pedido con estos repuestos</button></div>':'';
+  $('pdG').innerHTML=(h1+h2)||'<div class="em">No hay nada pendiente.</div>';return}
+ var l=all.filter(function(x){return pedTab(x)===PDF});
+ $('pdG').innerHTML=l.length?l.map(pedRow).join(''):'<div class="em">'+(PDF==='k'?'Todavía no hay pedidos completados.':'No hay pedidos en proceso.')+'</div>'}
 $('pdT').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.ft)return;PDF=b.dataset.ft;renderPH()});
 $('pdG').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.pl)return;var q=peds.filter(function(x){return String(x.id)===b.dataset.pl})[0];if(!q)return;var a=pedSin(q),l=pedLib(q);if(a.length&&l.length)openPV(q);else if(l.length)openPG(q);else openLG(a)});
 $('pdG').addEventListener('click',function(e){if(e.target.id==='pdA')openNewPed(false)});
+$('pdG').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.pe)return;var q=peds.filter(function(x){return String(x.id)===b.dataset.pe})[0];if(q){PVF={k:'enc'};openPV(q,true)}});
 $('pdG').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.pv)return;var q=peds.filter(function(x){return String(x.id)===b.dataset.pv})[0];if(q)openPV(q)});
 function openNewPed(free){PREL=null;PFREE=!!free;$('piWr').hidden=PFREE;$('pHt').hidden=PFREE;$('piOs').innerHTML=PFREE?'Ítems del pedido':'Otros ítems <small>(que no están en una orden)</small>';var w=me.nombre||'';
  setSel('pSo',CREADORES.concat(RESPONSABLES),w,'Seleccionar');setSel('pTp',PTIPOS,'','Seleccionar');$('pTpO').value='';$('lPtO').hidden=true;$('pUr').value='Normal';['pPa','pDe'].forEach(function(i){$(i).value=''});FB.p=[];phx('p');$('pMsg').textContent='';L.pitems=[];rows('pitems');PS={};renderPI();$('pp').hidden=false}
@@ -2526,22 +2536,25 @@ $('pG').onclick=function(){
  $('pG').disabled=true;
  nextPed(function(n){
   var items=sel.map(function(x){return{n:x.p.n,d:x.p.d||'',q:x.p.q,ot:x.t.ot||''}}).concat(man.map(function(p){return{n:p.n,d:p.d,q:p.q,ot:''}}));
-  var d={id:Date.now(),num:n,fecha:dstr(jd()),hora:hhmm(),sol:$('pSo').value,urg:$('pUr').value,tipo:$('pTp').value==='Otro'?'Otro: '+$('pTpO').value.trim():$('pTp').value,para:$('pPa').value.trim(),detalle:$('pDe').value.trim(),fotos:FB.p.slice(),items:items};
+  var d={id:Date.now(),num:n,fecha:dstr(jd()),hora:hhmm(),sol:$('pSo').value,urg:$('pUr').value,tipo:$('pTp').value==='Otro'?'Otro: '+$('pTpO').value.trim():$('pTp').value,para:$('pPa').value.trim(),detalle:$('pDe').value.trim(),fotos:FB.p.slice(),items:items,pend:true};
   if(PREL)d.rel=PREL;
   setDoc(doc(fdb,'pedidos',String(d.id)),d).then(function(){
    var by={};sel.forEach(function(x){(by[x.t.id]=by[x.t.id]||{t:x.t,i:[]}).i.push(x.i)});
    Object.keys(by).forEach(function(k){var t=by[k].t;by[k].i.forEach(function(i){t.pedir[i].ok=true;t.pedir[i].ped=n});saveTask(t)});
-   $('pG').disabled=false;$('pp').hidden=true;msg('Pedido '+fmtP(n)+' generado');openPV(d);
+   $('pG').disabled=false;$('pp').hidden=true;msg('Pedido '+fmtP(n)+' cargado: queda pendiente de encargar');openPV(d);
   },function(e){$('pG').disabled=false;dbErr(e)});
  });
 };
-var pvCur=null;
+var pvCur=null,PVF=null;
 function tItem(t,p,i,rec){var j=(t.pedir||[]).findIndex(function(x){return x.ped===p.num&&!!x.lleg===!!rec&&String(x.n)===String(i.n)&&String(x.d||'')===String(i.d||'')&&String(x.q)===String(i.q)});return j}
-function undRec(p,k){var i=p.items[k];if(!i||!i.lleg)return;if(i.inst){warn('Ya se creó la OT de instalación ('+fmt(i.inst)+'). No se puede deshacer.');return}var t=i.ot?tasks.filter(function(x){return String(x.ot)===String(i.ot)})[0]:null;
- if(t){var j=tItem(t,p,i,true);if(j>=0){var q=t.pedir[j];delete q.lleg;delete q.llegPor;delete q.llegFec;saveTask(t)}}
- delete i.lleg;delete i.llegFec;delete i.llegPor;setDoc(doc(fdb,'pedidos',String(p.id)),p).catch(dbErr);openPV(p);render();renderPH();msg('Se quitó «Recibido»')}
+function undRec(p,k){var i=p.items[k];if(!i||(!i.lleg&&!(i.ent||[]).length))return;if(i.inst){warn('Ya se creó la OT de instalación ('+fmt(i.inst)+'). No se puede deshacer.');return}
+ var ee=!!(i.ent&&i.ent.length);if(ee){i.ent.pop();if(!i.ent.length)delete i.ent}
+ if(i.lleg){var t=i.ot?tasks.filter(function(x){return String(x.ot)===String(i.ot)})[0]:null;
+  if(t){var j=tItem(t,p,i,true);if(j>=0){var q=t.pedir[j];delete q.lleg;delete q.llegPor;delete q.llegFec;saveTask(t)}}
+  delete i.lleg;delete i.llegFec;delete i.llegPor}
+ setDoc(doc(fdb,'pedidos',String(p.id)),p).catch(dbErr);openPV(p);render();renderPH();msg(ee?'Se quitó la última entrega':'Se quitó «Recibido»')}
 function delPed(p){
- if((p.items||[]).some(function(i){return i.lleg})){warn('Este pedido tiene repuestos recibidos. Primero toque «Deshacer» en cada uno.');return}
+ if((p.items||[]).some(function(i){return i.lleg||(i.ent||[]).length})){warn('Este pedido tiene repuestos recibidos. Primero toque «Deshacer» en cada uno.');return}
  if(!confirm('¿Borrar el pedido '+fmtP(p.num)+'? Los repuestos que vienen de órdenes vuelven a «Comprar».'))return;
  var ts={};(p.items||[]).forEach(function(i){if(!i.ot)return;var t=tasks.filter(function(x){return String(x.ot)===String(i.ot)})[0];if(!t)return;var j=tItem(t,p,i,false);if(j<0)return;t.pedir[j].ok=false;delete t.pedir[j].ped;ts[t.id]=t});
  Object.keys(ts).forEach(function(k){saveTask(ts[k])});
@@ -2600,23 +2613,52 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  if(a.dataset.vrel){$('pv').hidden=true;renderNL();$('nl').hidden=false;return}
  var t=tasks.filter(function(x){return String(x.ot)===a.dataset.vot})[0];if(!t){warn('No encuentro esa orden.');return}
  ['fT','fE','fU','fD','fY','fK','fW','fR'].forEach(function(i){$(i).value=''});$('fQ').value=fmt(+t.ot);openD[t.id]=true;$('pv').hidden=true;show('v2');render();window.scrollTo(0,0)});
-function openPV(p){
- pvCur=p;
+function esc2(x){return String(x==null?'':x)}
+function pvEst(p,i,k,cor){
+ if(p.pend)return '<span class="mt">Sin encargar</span>';
+ var rc=pedRec(i),q=+i.q||0,h='';
+ if(i.lleg)h+=chp('#78AD8B','Recibido'+(i.llegFec?' · '+dmy(String(i.llegFec).slice(0,10)):''))+(i.inst?'<div class="mt">Se instala en '+fmt(i.inst)+'</div>':'');
+ else if(rc>0)h+=chp('#D6B85F','Parcial · '+rc+' de '+q);
+ else h+='<span class="mt">Esperando</span>';
+ (i.ent||[]).forEach(function(e){h+='<div class="mt">'+esc(e.q)+' u. · '+esc(dmy(String(e.f).slice(0,10)))+'</div>'});
+ if(cor&&!i.lleg)h+='<br><button class="btn s" data-pm="ent" data-k="'+k+'" style="min-height:40px;margin-top:4px">Cargar entrega</button>';
+ if(cor&&!i.inst&&(i.lleg||rc>0))h+=' <button class="btn g s" data-pm="und" data-k="'+k+'" style="margin-top:4px;min-height:32px;padding:4px 10px">Deshacer'+((i.ent||[]).length?' última':'')+'</button>';
+ return h}
+function openPV(p,keep){
+ if(!keep)PVF=null;pvCur=p;
  var h='<h2>Pedido '+fmtP(p.num)+'</h2><div class="mt">'+esc(dmy(p.fecha))+' · Solicita: '+esc(p.sol)+' · Urgencia: '+esc(p.urg)+'</div>';
  h+='<div class="box"><div class="cp">'+chp('#E08A2E',p.tipo)+'</div><b>'+esc(p.para)+'</b><div class="det" style="margin-top:6px">'+esc(p.detalle)+'</div>';
  if((p.fotos||[]).length)h+='<div class="fl">'+p.fotos.map(function(x){return '<img class="im" alt="Foto" src="'+fsrc(x)+'">'}).join('')+'</div>';
- var cor=me&&me.rol==='supervisor',tot=(p.items||[]).length,rc=(p.items||[]).filter(function(i){return i.lleg}).length;
- h+='</div><div style="margin:8px 0">'+(tot&&rc===tot?chp('#78AD8B','Completo'):rc?chp('#D6B85F','Faltan '+(tot-rc)+' de '+tot):chp('#D6B85F','Esperando · 0 de '+tot))+'</div>';
+ var cor=me&&me.rol==='supervisor',tot=(p.items||[]).length,rc=(p.items||[]).filter(function(i){return i.lleg}).length,u=pedUn(p),noRec=!(p.items||[]).some(function(i){return pedRec(i)>0});
+ h+='</div><div style="margin:8px 0">'+(p.pend?chp('#D6B85F','Pendiente de encargar'):tot&&rc===tot?chp('#78AD8B','Completo'):(rc||u.r)?chp('#D6B85F','Llegaron '+u.r+' de '+u.q+' unidades'):chp('#D6B85F','Encargado · no llegó ningún repuesto'))+'</div>';
+ if(p.enc)h+='<div class="box"><b>Encargado</b><div class="mt">'+esc(dmy(String(p.enc.f).slice(0,10)))+(p.enc.por?' · por '+esc(p.enc.por):'')+(p.enc.prov?' · Proveedor: '+esc(p.enc.prov):'')+'</div>'+(p.enc.nota?'<div class="pnt">'+esc(p.enc.nota)+'</div>':'')+'</div>';
+ if(cor&&p.pend)h+=PVF&&PVF.k==='enc'?'<div class="box" id="pvForm"><b>Encargar pedido '+fmtP(p.num)+'</b><label>Fecha del encargo <b class="rq">*</b><input type="date" id="pvEf" value="'+dstr(jd())+'"></label><label>Proveedor <small class="op">(opcional)</small><input id="pvEp" placeholder="Ej.: BP Tucumán"></label><label>Nota <small class="op">(opcional)</small><input id="pvEn" placeholder="Ej.: llega el jueves"></label><div class="ac"><button class="btn" data-pm="encok">Confirmar encargo</button> <button class="btn g" data-pm="encx">Cancelar</button></div></div>':'<div class="ac" style="margin:0 0 10px"><button class="btn" data-pm="enc">Encargar pedido</button></div>';
+ else if(cor&&!p.pend&&noRec)h+='<div class="ac" style="margin:0 0 10px"><button class="btn g s" data-pm="pen">Volver a pendiente</button></div>';
  var og=pedOri(p);
  if(og.ots.length||og.bo)h+='<div class="box"><b>Origen</b>'+og.ots.map(function(o){var t=tasks.filter(function(x){return String(x.ot)===o})[0];return '<div style="margin-top:4px">'+otA(o)+(t?' · '+esc([t.equipo,t.titulo].filter(Boolean).join(' · ')):'')+'</div>'}).join('')+(og.bo?'<div style="margin-top:4px">Relato de anomalía: <a href="#" data-vrel="1" style="color:var(--ac);text-decoration:underline">'+esc((relNum(og.bo)?relNum(og.bo)+' · ':'')+(og.bo.titulo||'ver relato'))+'</a></div>':'')+'</div>';
- h+='<div class="box"><table><tr><th>Ítem</th><th>OT</th><th>Cant.</th><th>Estado</th></tr>'+(p.items||[]).map(function(i,k){return '<tr><td>'+esc(i.n)+(i.d?'<br><small>'+esc(i.d)+'</small>':'')+'</td><td>'+(i.ot?otA(i.ot):'—')+'</td><td>'+esc(i.q)+'</td><td>'+(i.lleg?chp('#78AD8B','Recibido'+(i.llegFec?' · '+dmy(String(i.llegFec).slice(0,10)):''))+(i.inst?'<div class="mt">Se instala en '+fmt(i.inst)+'</div>':'')+(cor&&!i.inst?'<br><button class="btn g s" data-pm="und" data-k="'+k+'" style="margin-top:4px;min-height:32px;padding:4px 10px">Deshacer</button>':''):(cor?'<button class="btn s" data-pm="rec" data-k="'+k+'" style="background:#78AD8B;min-height:40px">Recibido</button>':'Esperando'))+'</td></tr>'}).join('')+'</table></div>';
+ h+='<div class="box"><table><tr><th>Ítem</th><th>OT</th><th>Cant.</th><th>Estado</th></tr>'+(p.items||[]).map(function(i,k){return '<tr><td>'+esc(i.n)+(i.d?'<br><small>'+esc(i.d)+'</small>':'')+'</td><td>'+(i.ot?otA(i.ot):'—')+'</td><td>'+esc(i.q)+'</td><td>'+pvEst(p,i,k,cor)+'</td></tr>'}).join('')+'</table></div>';
+ if(cor&&PVF&&PVF.k==='ent'){var ie=(p.items||[])[PVF.i];if(ie)h+='<div class="box" id="pvForm"><b>Cargar entrega · '+esc(ie.n)+'</b><div class="mt">Pidió '+esc(ie.q)+' · ya llegaron '+pedRec(ie)+' · faltan '+((+ie.q||0)-pedRec(ie))+'</div><div class="g2"><label>Cantidad que llegó <b class="rq">*</b><input type="number" id="pvQ" min="1" step="1" inputmode="numeric" value="'+((+ie.q||0)-pedRec(ie))+'"></label><label>Fecha <b class="rq">*</b><input type="date" id="pvF" value="'+dstr(jd())+'"></label></div><div class="ac"><button class="btn" data-pm="entok">Guardar entrega</button> <button class="btn g" data-pm="entx">Cancelar</button></div></div>'}
  var sin=[];(p.items||[]).forEach(function(i){if(!i.lleg||!i.ot)return;var t=tasks.filter(function(x){return String(x.ot)===String(i.ot)})[0];if(!t)return;var j=tItem(t,p,i,true);if(j>=0&&!t.pedir[j].inst)sin.push({t:t,j:j})});
  if(cor&&sin.length)h+='<div class="box"><b>Recibido sin instalar: '+sin.length+(sin.length===1?' repuesto':' repuestos')+'</b><div class="mt" style="margin:4px 0 8px">Si hace falta instalarlo, cree la OT. No se crea nada hasta que usted confirme.</div><button class="btn s" data-pm="inst">Crear OT para instalar</button></div>';
  var lb=pedLib(p);if(cor&&lb.length)h+='<div class="box"><b>Recibido sin instalar: '+lb.length+(lb.length===1?' ítem':' ítems')+' (sin orden)</b><div class="mt" style="margin:4px 0 8px">Si hace falta instalarlo, genere la OT. No se crea nada hasta que usted confirme.</div><button class="btn s" data-pm="pg">Generar OT con lo recibido</button></div>';
- $('pvB').innerHTML=h;$('pvE').style.display=cor?'':'none';$('pvDW').style.display=cor?'':'none';$('pv').hidden=false;
+ $('pvB').innerHTML=h;$('pvE').style.display=cor?'':'none';$('pvDW').style.display=cor?'':'none';$('pv').hidden=false;if(PVF){var fm=$('pvForm');if(fm)fm.scrollIntoView({block:'center'})}
 }
 $('pvB').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.pm||!pvCur||!me||me.rol!=='supervisor')return;
  var p=pvCur;
+ if(b.dataset.pm==='enc'){PVF={k:'enc'};openPV(p,true);return}
+ if(b.dataset.pm==='encx'||b.dataset.pm==='entx'){PVF=null;openPV(p);return}
+ if(b.dataset.pm==='encok'){var ef=$('pvEf').value;if(!ef){warn('Falta la fecha del encargo.');return}p.enc={f:ef,por:me.nombre,prov:$('pvEp').value.trim(),nota:$('pvEn').value.trim()};delete p.pend;PVF=null;setDoc(doc(fdb,'pedidos',String(p.id)),p).catch(dbErr);openPV(p);render();renderPH();msg('Pedido '+fmtP(p.num)+' encargado: pasó a «En proceso»');return}
+ if(b.dataset.pm==='pen'){p.pend=true;delete p.enc;setDoc(doc(fdb,'pedidos',String(p.id)),p).catch(dbErr);openPV(p);render();renderPH();msg('Volvió a «Pendiente»');return}
+ if(b.dataset.pm==='ent'){PVF={k:'ent',i:+b.dataset.k};openPV(p,true);return}
+ if(b.dataset.pm==='entok'){var ie=p.items[PVF&&PVF.i];if(!ie)return;var fa=(+ie.q||0)-pedRec(ie),eq=+$('pvQ').value,efe=$('pvF').value;
+  if(!(eq>0)){warn('Poné cuántas unidades llegaron.');return}if(eq>fa){warn('No puede ser más de lo que falta ('+fa+').');return}if(!efe){warn('Falta la fecha.');return}
+  var nw=efe+'T'+hhmm(),ts2={};(ie.ent=ie.ent||[]).push({q:eq,f:nw,por:me.nombre});
+  if(pedRec(ie)>=(+ie.q||0)){ie.lleg=true;ie.llegFec=nw;ie.llegPor=me.nombre;if(ie.ot){var t2=tasks.filter(function(x){return String(x.ot)===String(ie.ot)})[0];if(t2){var j2=tItem(t2,p,ie,false);if(j2>=0){var q2=t2.pedir[j2];q2.lleg=true;q2.llegPor=me.nombre;q2.llegFec=nw;ts2[t2.id]=t2}}}}
+  PVF=null;setDoc(doc(fdb,'pedidos',String(p.id)),p).catch(dbErr);Object.keys(ts2).forEach(function(x){saveTask(ts2[x])});
+  if(ie.lleg&&me&&me.nombre){var todo=pedStat(p)==='k',t3=ie.ot?tasks.filter(function(x){return String(x.ot)===String(ie.ot)})[0]:null,tx3=esc2(ie.n)+(ie.d?' ('+esc2(ie.d)+')':'');
+   if(t3&&t3.resp&&t3.resp!==me.nombre&&t3.resp!=='Contratista'&&CREADORES.indexOf(t3.resp)<0)notify(t3.resp,fmt(t3.ot)+' · llegó completo '+tx3+' del pedido '+fmtP(p.num)+': ya se puede cambiar');
+   CREADORES.forEach(function(sp){if(sp!==me.nombre)notify(sp,todo?'El pedido '+fmtP(p.num)+' llegó completo. Ya se puede generar la orden desde el pedido.':fmtP(p.num)+': llegó completo '+tx3+(t3?' ('+fmt(t3.ot)+')':'')+'. Ya se puede cambiar.')})}
+  openPV(p);render();renderPH();msg(ie.lleg?'Entrega cargada: el ítem está completo':'Entrega cargada: quedan '+((+ie.q||0)-pedRec(ie)));return}
  if(b.dataset.pm==='und'){undRec(p,+b.dataset.k);return}
  if(b.dataset.pm==='pg'){openPG(p);return}
  if(b.dataset.pm==='inst'){var f=[];(p.items||[]).forEach(function(i){if(!i.lleg||!i.ot)return;var t=tasks.filter(function(x){return String(x.ot)===String(i.ot)})[0];if(!t)return;var j=tItem(t,p,i,true);if(j>=0)f.push({t:t,j:j})});if(!openLG(f))warn('No hay repuestos recibidos para instalar.');return}
@@ -2894,7 +2936,7 @@ function renderNL(){
  var cardF=function(b){var e=relEst(b),rp=e.l?relRep(e.l):'',cm=(b.resp&&!(b.coms||[]).length?[{por:b.respPor||'Coordinador',en:'',txt:b.resp}]:[]).concat(b.coms||[]).slice().reverse();
   return '<div class="box" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+(relNum(b)?'<span style="color:var(--ac)">'+relNum(b)+'</span> · ':'')+esc(b.titulo)+'</b><span class="mt">'+esc(dmy(b.fechaPed||''))+'</span></div><div class="mt">'+esc([b.sector,b.equipo].filter(Boolean).join(' · '))+' · Informó: '+esc(b.pidio||'')+'</div>'+(b.detalle?'<div class="mt" style="margin-top:4px">'+esc(b.detalle)+'</div>':'')+((b.fotos||[]).length?'<div class="fl" style="margin-top:6px">'+b.fotos.map(function(f){return '<img class="im" alt="Foto" src="'+fsrc(f)+'">'}).join('')+'</div>':'')
   +'<div style="margin-top:8px">'+chp(e.c,e.t)+' <span class="mt">'+esc(e.x)+'</span></div>'+(rp&&!peds.some(function(p){return String(p.rel)===String(b.id)})?'<div class="mt" style="margin-top:4px">'+esc(rp)+'</div>':'')
-  +peds.filter(function(p){return String(p.rel)===String(b.id)}).map(function(p){var st=pedStat(p);return '<div style="margin-top:6px">'+chp(st==='k'?'#78AD8B':'#D6B85F','Repuesto pedido '+fmtP(p.num))+' <span class="mt">'+(st==='k'?'Llegó todo':st==='c'?'Llegó una parte':'Todavía no llegó')+'</span> <button class="btn g s" data-rpv="'+p.id+'" style="min-height:36px;padding:4px 10px">Ver pedido</button></div>'}).join('')
+  +peds.filter(function(p){return String(p.rel)===String(b.id)}).map(function(p){var st=pedStat(p);return '<div style="margin-top:6px">'+chp(st==='k'?'#78AD8B':'#D6B85F','Repuesto pedido '+fmtP(p.num))+' <span class="mt">'+(st==='k'?'Llegó todo':st==='c'?'Llegó una parte':p.pend?'Pendiente de encargar':'Todavía no llegó')+'</span> <button class="btn g s" data-rpv="'+p.id+'" style="min-height:36px;padding:4px 10px">Ver pedido</button></div>'}).join('')
   +(cm.length?'<div class="lb" style="margin-top:10px">Avances</div>'+cm.map(function(c){return '<div class="det" style="margin-top:6px">'+esc(c.txt)+'<div class="mt">'+esc(c.por||'')+(c.en?' · '+esc(dmy(String(c.en).slice(0,10))+' '+String(c.en).slice(11,16)):'')+'</div></div>'}).join(''):'')
   +'<input id="rsp'+b.id+'" placeholder="Escribir un avance o comentario" style="margin-top:8px"><div class="ac"><button class="btn g s" data-rs="'+b.id+'">Comentar</button>'
   +(sup&&b.estado==='abierto'?'<button class="btn s" data-rg="'+b.id+'">Generar orden de trabajo</button><button class="btn g s" data-rr="'+b.id+'">Pedir repuesto</button><button class="btn g s" data-rc="'+b.id+'">Completar sin OT</button><button class="btn g s d" data-rd="'+b.id+'">Descartar</button>':'')
