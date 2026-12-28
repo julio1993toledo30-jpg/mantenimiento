@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.9 · 28/12/2026 09:07">
+<meta name="app-version" content="V3.10 · 28/12/2026 09:12">
 <meta name="theme-color" content="#1E2329">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icono-192.png">
@@ -1355,7 +1355,7 @@ function render(){
  var rz=tasks.filter(function(t){return t.rehaceDe&&t.estado==='pendiente'}),rv=tasks.filter(function(t){return t.rev==='revision'||sinTomar(t)});
  $('rhz').innerHTML=rz.length?'<div class="al"><h2>Tareas para rehacer ('+rz.length+')</h2>'+rz.map(cardH).join('')+'</div>':'';
  $('bgI').hidden=!rz.length;$('bgI').textContent=rz.length;$('bgP').hidden=!rv.length;$('bgP').textContent=rv.length;
- var np_=0,pr_=0,cm_=0;tasks.forEach(function(t){np_+=nPed(t);(t.pedir||[]).forEach(function(p){if(esp(p))pr_++});cm_+=pend2(t).length});$('pBd').innerHTML=(np_?'<span class="tg" style="color:#E08A2E;background:#E08A2E26;border-color:#E08A2E55">'+np_+' pendiente'+(np_===1?'':'s')+'</span> ':'')+(pr_?'<span class="tg" style="color:#7FA3D1;background:#7FA3D126;border-color:#7FA3D155">'+pr_+' en proceso</span> ':'')+(cm_?'<span class="tg" style="color:#78AD8B;background:#78AD8B26;border-color:#78AD8B55">'+cm_+' completado'+(cm_===1?'':'s')+'</span>':'');if(!$('pp').hidden)renderPI();if(!$('pdl').hidden)renderPH();
+ var np_=0,pr_=0,cm_=0;tasks.forEach(function(t){np_+=nPed(t)});(peds||[]).forEach(function(x){if(pedStat(x)==='k')cm_++;else pr_++});$('pBd').innerHTML=(np_?'<span class="tg" style="color:#E08A2E;background:#E08A2E26;border-color:#E08A2E55">'+np_+' pendiente'+(np_===1?'':'s')+'</span> ':'')+(pr_?'<span class="tg" style="color:#7FA3D1;background:#7FA3D126;border-color:#7FA3D155">'+pr_+' en proceso</span> ':'')+(cm_?'<span class="tg" style="color:#78AD8B;background:#78AD8B26;border-color:#78AD8B55">'+cm_+' completado'+(cm_===1?'':'s')+'</span>':'');if(!$('pp').hidden)renderPI();if(!$('pdl').hidden)renderPH();
  $('vPend').innerHTML=rv.length?chp('#D6B85F',rv.length+(rv.length===1?' tarea':' tareas')):'';if(!$('vp').hidden)renderV();
  var hs=dstr(jd());
  var HDS=LDD||$('fD').value||hs,dia=tasks.filter(function(t){return (t.fecha===HDS&&hTec(t,HOYF))||(t.partes||[]).some(function(q){return q.fecha===HDS&&(!HOYF||q.tec===HOYF)})}).sort(hSort),prev=tasks.filter(function(t){return isOpen(t)&&t.fecha&&t.fecha<hs&&hTec(t,HOYF)}).sort(hSort);
