@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.7 · 27/12/2026 21:45">
+<meta name="app-version" content="V3.8 · 28/12/2026 08:49">
 <meta name="theme-color" content="#1E2329">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icono-192.png">
@@ -1001,7 +1001,8 @@ Ver las fotos adjuntas abajo.</li>
 <label class="ck ct"><input type="checkbox" id="rW"> Saltear sábados y domingos (solo si se repite por días)</label>
 <label>Días de la semana <small class="op">(si elige días, se ignora «Repetir cada»)</small></label>
 <div class="dch" id="rDi"><label><input type="checkbox" data-d="1"> Lun</label><label><input type="checkbox" data-d="2"> Mar</label><label><input type="checkbox" data-d="3"> Mié</label><label><input type="checkbox" data-d="4"> Jue</label><label><input type="checkbox" data-d="5"> Vie</label><label><input type="checkbox" data-d="6"> Sáb</label><label><input type="checkbox" data-d="0"> Dom</label></div>
-<label>Se asigna a<select id="rAs"><option value="uno">La persona de «Responsable»</option><option value="turno">Los técnicos del turno elegido (abajo)</option></select></label>
+<label>Se asigna a<select id="rAs"><option value="uno">La persona de «Responsable»</option><option value="turno">Los técnicos del turno elegido (abajo)</option><option value="dia">Una vez por día: el taller del fondo; si no están, mantenimiento liviano</option></select></label>
+<div class="mt" id="rDiaN" hidden style="margin:0 0 10px">Se crea una sola tarea por día, en el turno de quien la hace. Va para Chanampa o Tarascio; si trabajan los dos, para el del turno Tarde. Si no está ninguno (por vacaciones, ausencia o turno sin planificar), va para un técnico de mantenimiento liviano, el que tenga menos carga ese día. No hace falta marcar turnos.</div>
 <div id="rAsB" hidden>
 <label>Grupo de técnicos<select id="rGr"><option value="todos">Todos los técnicos</option><option value="liv">Mantenimiento liviano (Alderete, Rodríguez, Sánchez)</option><option value="pes">Mantenimiento pesado (Chanampa, Tarascio)</option></select></label>
 <label class="ck ct"><input type="checkbox" id="rD12"> Si ese día hay jornada de 12 h cargada, la hace el técnico de la Noche</label>
@@ -1574,6 +1575,12 @@ function has12(t,f){return jorn.some(function(j){return j.resp===t&&(j.tipo||'do
 function asigL(r,f,tn){var c=GRP[r.grupo]||RESPONSABLES,eff=tn||'Mañana';
  if(r.doce12){var d12=c.filter(function(t){return has12(t,f)});if(d12.length)return {tu:'Noche',l:d12.filter(function(t){return turnoTec(t,f)==='Noche'})}}
  return {tu:eff,l:c.filter(function(t){return turnoTec(t,f)===eff})}}
+function diaPick(f){
+ var av=function(t){var tu=turnoTec(t,f);return(tu&&tu!=='No trabaja'&&turnoOn(f,tu)&&metaFor(t,f)>0)?tu:''};
+ var pe=GRP.pes.filter(function(t){return av(t)});
+ if(pe.length){var tt=pe.filter(function(t){return av(t)==='Tarde'})[0]||pe[0];return {t:tt,tu:av(tt)}}
+ var li=GRP.liv.filter(function(t){return av(t)}).sort(function(a,b){return loadMin(a,f,null)-loadMin(b,f,null)});
+ return li.length?{t:li[0],tu:av(li[0])}:null}
 async function genAll(){
  if(genBusy||wait||!rReady||!ferReady)return;
  genBusy=true;
@@ -1582,8 +1589,12 @@ async function genAll(){
   for(var i=0;i<recs.length;i++){
    var r=recs[i];if(r.pausa)continue;
    var f=r.ult?add1(r.ult):lim;if(f<lim)f=lim;if(f>hoy)continue;
-   if(r.asig==='turno'&&!(turReady&&jReady))continue;
+   if((r.asig==='turno'||r.asig==='dia')&&!(turReady&&jReady))continue;
    var ds=occ(r,f,hoy),tl=(r.turnos&&r.turnos.length)?r.turnos:[''],ve=r.veces||1;
+   if(r.asig==='dia'){var fin3=hoy;
+    for(var j3=0;j3<ds.length;j3++){var wk3=TUR.sem[monOf(ds[j3])];if(!wk3||!Object.keys(wk3).length){fin3=addD(ds[j3],-1);break}
+     var pk=diaPick(ds[j3]);if(pk)c+=await genOne(r,ds[j3],pk.tu,1,pk.t,RESPONSABLES.indexOf(pk.t)+1)}
+    if(!r.ult||fin3>=r.ult)await setDoc(doc(fdb,'recurrentes',String(r.k)),{ult:fin3},{merge:true});continue}
    if(r.asig==='turno'){var fin=hoy;
     for(var j2=0;j2<ds.length;j2++){var wk=TUR.sem[monOf(ds[j2])];if(!wk||!Object.keys(wk).length){fin=addD(ds[j2],-1);break}
      for(var q2=0;q2<tl.length;q2++){var A=asigL(r,ds[j2],tl[q2]);if(!turnoOn(ds[j2],A.tu))continue;for(var a2=0;a2<A.l.length;a2++)for(var v2=1;v2<=ve;v2++)c+=await genOne(r,ds[j2],A.tu,v2,A.l[a2],RESPONSABLES.indexOf(A.l[a2])+1)}}
@@ -1596,7 +1607,7 @@ async function genAll(){
  genBusy=false;
 }
 function renderR(){
- $('rL').innerHTML=recs.length?recs.map(function(r){return '<div class="rl"><div><b>'+esc(r.titulo)+'</b><div class="mt">'+esc((r.dias&&r.dias.length?'Los '+r.dias.map(function(d){return ['dom','lun','mar','mié','jue','vie','sáb'][d]}).join(', '):'Cada '+r.n+' '+(r.n===1?SU1:SUN)[r.u])+(r.fin?' (sin fines de semana)':'')+(r.asig==='turno'?' · a '+({liv:'mtto liviano',pes:'mtto pesado'}[r.grupo]||'todos los técnicos')+(r.doce12?' (12 h: noche)':''):(r.resp?' · '+r.resp:''))+(r.area?' · '+r.area:'')+(r.equipo?' / '+r.equipo:'')+((r.pasos||[]).length?' · '+r.pasos.length+' pasos':'')+(r.min?' · '+r.min+' min':'')+((r.turnos||[]).length?' · turnos: '+r.turnos.join(', '):'')+((r.veces||1)>1?' · '+r.veces+' veces por '+((r.turnos||[]).length?'turno':'día'):'')+' · desde '+r.desde+(r.pausa?' · EN PAUSA':''))+'</div></div><div class="ac" style="margin:0;gap:34px"><button class="btn g s" data-e="'+r.k+'">Editar</button><button class="btn g s" data-p="'+r.k+'">'+(r.pausa?'Activar':'Pausar')+'</button><button class="btn g s d" data-x="'+r.k+'">'+'Borrar'+'</button></div></div>'}).join(''):'<div class="em">Todavía no hay tareas repetitivas.</div>';
+ $('rL').innerHTML=recs.length?recs.map(function(r){return '<div class="rl"><div><b>'+esc(r.titulo)+'</b><div class="mt">'+esc((r.dias&&r.dias.length?'Los '+r.dias.map(function(d){return ['dom','lun','mar','mié','jue','vie','sáb'][d]}).join(', '):'Cada '+r.n+' '+(r.n===1?SU1:SUN)[r.u])+(r.fin?' (sin fines de semana)':'')+(r.asig==='dia'?' · una vez por día: mtto pesado; si no están, mtto liviano':r.asig==='turno'?' · a '+({liv:'mtto liviano',pes:'mtto pesado'}[r.grupo]||'todos los técnicos')+(r.doce12?' (12 h: noche)':''):(r.resp?' · '+r.resp:''))+(r.area?' · '+r.area:'')+(r.equipo?' / '+r.equipo:'')+((r.pasos||[]).length?' · '+r.pasos.length+' pasos':'')+(r.min?' · '+r.min+' min':'')+((r.turnos||[]).length?' · turnos: '+r.turnos.join(', '):'')+((r.veces||1)>1?' · '+r.veces+' veces por '+((r.turnos||[]).length?'turno':'día'):'')+' · desde '+r.desde+(r.pausa?' · EN PAUSA':''))+'</div></div><div class="ac" style="margin:0;gap:34px"><button class="btn g s" data-e="'+r.k+'">Editar</button><button class="btn g s" data-p="'+r.k+'">'+(r.pausa?'Activar':'Pausar')+'</button><button class="btn g s d" data-x="'+r.k+'">'+'Borrar'+'</button></div></div>'}).join(''):'<div class="em">Todavía no hay tareas repetitivas.</div>';
 }
 $('bR').onclick=function(){
  setSel('rTp',TIPOS,TIPOS[0],'Seleccionar');setSel('rRe',RESPONSABLES,'','Seleccionar');
@@ -1642,7 +1653,7 @@ $('rL').addEventListener('click',function(e){
   $('rAr').value=q.area||'';$('rEq').value=q.equipo||'';$('rM').value=q.min||'';$('rPr').value=q.prio||'media';$('rDe').value=q.detalle||'';$('rPs').value=(q.pasos||[]).join('\n');$('rV').value=q.veces||1;
   ['rT1','rT2','rT3'].forEach(function(i){$(i).checked=(q.turnos||[]).indexOf($(i).dataset.v)>=0});
   [].forEach.call(document.querySelectorAll('#rDi input'),function(c){c.checked=(q.dias||[]).indexOf(+c.dataset.d)>=0});
-  $('rAs').value=q.asig==='turno'?'turno':'uno';$('rAsB').hidden=q.asig!=='turno';$('rGr').value=q.grupo||'todos';$('rD12').checked=!!q.doce12;window.RLNK=q.lnk||'';
+  $('rAs').value=q.asig==='turno'?'turno':(q.asig==='dia'?'dia':'uno');$('rAsB').hidden=q.asig!=='turno';$('rDiaN').hidden=q.asig!=='dia';$('rGr').value=q.grupo||'todos';$('rD12').checked=!!q.doce12;window.RLNK=q.lnk||'';
   $('rS').textContent='Guardar cambios';$('rC').hidden=false;$('rPl').parentNode.hidden=true;
   var h=document.querySelector('#rp .sec');if(h)h.scrollIntoView({behavior:'smooth'});msg('Editando: '+q.titulo+'. Cambie lo que necesite y toque Guardar cambios.');return}
  if(b.dataset.p){var r=recs.filter(function(x){return String(x.k)===b.dataset.p})[0];if(r)setDoc(doc(fdb,'recurrentes',String(r.k)),{pausa:!r.pausa},{merge:true}).catch(dbErr)}
@@ -1652,7 +1663,7 @@ $('rL').addEventListener('click',function(e){
 var RPL=[{k:9004,t:'Torre de enfriamiento: limpieza de filtro de anillas back up',tp:'Preventivo',ar:'SERVICIOS AUXILIARES',eq:'',m:15,d:[0,1,2,3,4,5,6],tu:['Noche'],gr:'todos',d12:false,de:'Equipo de frío Veratec · Torre de enfriamiento. Limpieza del filtro de anillas que está de back up, a mitad de turno (1 vez por turno). Dejar el filtro limpio y listo para entrar en servicio.',ps:['Abrir las válvulas del filtro de anillas limpio (el de back up)','Cerrar las válvulas del filtro de anillas que está en uso','Desmontar las tapas del filtro de anillas que quedó fuera de servicio','Lavar las anillas hasta sacar toda la suciedad','Volver a montar las tapas y ajustarlas bien','Verificar que no haya pérdidas y dejarlo como back up','Indicar en el Feedback si se encontró algo anormal']},{t:'Limpieza y orden de taller',tp:'Preventivo',ar:'EDILICIO',eq:'TALLER',m:60,d:[2,4],tu:['Tarde'],gr:'todos',d12:true,de:'Limpieza y orden general del taller.',ps:['Ordenar la mesa de trabajo y dejarla libre','Barrer y retirar residuos y restos de material del piso','Ordenar cables, mangueras y materiales tirados','Devolver cada herramienta a su lugar en el armario','Vaciar los tachos de residuos y separar lo que se recicla','Dejar los equipos de taller limpios: amoladora, soldadora, banco']},
 {t:'Toma de horas de máquina',tp:'Predictivo',ar:'SALA ENVASADO TETRA',eq:'',m:15,d:[1],tu:['Mañana'],gr:'liv',d12:false,de:'Anotar las horas de Gemina, Prisma y las bombas de los Pasteurizadores 01 y 02. Cargar en Más → Horómetros.',ps:[],lnk:'horo'},
 {t:'Limpieza de picos',tp:'Preventivo',ar:'SALA ENVASADO TETRA',eq:'',m:30,d:[2,4],tu:['Noche'],gr:'liv',d12:false,de:'Limpieza de picos. Identificar cuáles son los que se limpiaron.',ps:['Limpiar los picos Cardboard simples','Limpiar los picos Cardboard dobles','Limpiar los picos CAP simples','Indicar en el Feedback cuáles picos se limpiaron']}];
-$('rAs').onchange=function(){$('rAsB').hidden=$('rAs').value!=='turno'};
+$('rAs').onchange=function(){$('rAsB').hidden=$('rAs').value!=='turno';$('rDiaN').hidden=$('rAs').value!=='dia'};
 $('rPl').onchange=function(){var x=RPL[$('rPl').value];if(!x)return;$('rTi').value=x.t;$('rTp').value=x.tp;$('rAr').value=x.ar;$('rEq').value=x.eq;$('rM').value=x.m;$('rDe').value=x.de;$('rPs').value=x.ps.join('\n');
  [].forEach.call(document.querySelectorAll('#rDi input'),function(c){c.checked=x.d.indexOf(+c.dataset.d)>=0});['rT1','rT2','rT3'].forEach(function(i){$(i).checked=x.tu.indexOf($(i).dataset.v)>=0});
  $('rAs').value='turno';$('rAsB').hidden=false;$('rGr').value=x.gr;$('rD12').checked=x.d12;$('rN').value=1;$('rU').value='w';window.RLNK=x.lnk||'';msg('Plantilla cargada. Revise los datos y toque Guardar repetitiva.')};
@@ -1672,6 +1683,7 @@ $('rS').onclick=function(){
  var r={k:k,titulo:ti,tipo:$('rTp').value,resp:$('rRe').value,n:Math.max(1,+$('rN').value||1),u:u,desde:$('rD').value||dstr(jd()),fin:$('rW').checked&&u==='d',area:$('rAr').value.trim(),equipo:$('rEq').value.trim(),min:+$('rM').value||0,prio:$('rPr').value,detalle:$('rDe').value.trim(),pausa:false,ult:'',turnos:tn,veces:ve,pasos:$('rPs').value.split('\n').map(function(x){return x.trim()}).filter(Boolean)};
  if(dias.length){r.dias=dias;r.u='w';r.n=1;r.fin=false}
  if(as==='turno'){r.asig='turno';r.grupo=$('rGr').value;r.doce12=$('rD12').checked;r.resp=''}
+ if(as==='dia'){r.asig='dia';r.grupo='';r.doce12=false;r.resp=''}
  if(window.RLNK)r.lnk=window.RLNK;
  if(EDR){r.pausa=!!EDR.pausa;r.ult=EDR.ult||'';if(!r.lnk&&EDR.lnk)r.lnk=EDR.lnk}
  $('rS').disabled=true;
