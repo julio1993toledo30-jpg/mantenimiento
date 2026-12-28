@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.6 · 26/12/2026 16:33">
+<meta name="app-version" content="V3.7 · 27/12/2026 21:45">
 <meta name="theme-color" content="#1E2329">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#15181C;--sf:#1E2329;--ink:#E9E5DF;--mu:#A0A8B1;--ln:#2C333B;--ac:#E08A2E;--acx:#1A1205;--wa:#D6B85F;--ok:#78AD8B;--rd:#D17F78;color-scheme:dark}
@@ -297,6 +300,7 @@ select,input,textarea{font-size:15px}
 <div class="mt" id="ver" style="margin:0 2px 12px"></div>
 <div class="mt" id="sesT" style="margin:12px 2px 6px"></div>
 <div id="mgL">
+<button class="act" id="bIns" style="grid-column:1/-1;border-color:var(--ac)"><div class="ic" style="background:linear-gradient(145deg,#EE9A3E,#C26E12)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></div><div><b>Instalar app</b><span class="d">Queda con su ícono en este dispositivo</span></div></button>
 <div class="msep">COMUNICACIÓN Y PERSONAL</div>
 <button class="act" id="mgc1" data-mg="1"><div class="ic" style="background:linear-gradient(145deg,#E3B945,#B98A1C)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm7-6.5V11a7 7 0 0 0-5.2-6.8v-.7a1.8 1.8 0 0 0-3.6 0v.7A7 7 0 0 0 5 11v4.5l-2 2V19h18v-1.5z"/></svg></div><div><b>Comunicación</b><span class="d">Notificaciones y cambio de turno</span><span class="mgb"></span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
 <button class="act" id="mgc2" data-mg="2"><div class="ic" style="background:linear-gradient(145deg,#6FA0E0,#3F6FB5)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6z"/><circle cx="17.5" cy="9" r="2.8" opacity=".75"/><path d="M17 14.2c3.2.1 5.5 2 5.5 5.3H18c0-2-.4-3.7-1-5.3z" opacity=".75"/></svg></div><div><b>Personal</b><span class="d">Turnos, horarios y solicitudes</span><span class="mgb"></span></div><span style="color:#777;font-size:22px;margin-left:6px">›</span></button>
@@ -353,6 +357,13 @@ select,input,textarea{font-size:15px}
 </div>
 </section>
 
+<div class="pan" id="ins" hidden>
+<button class="bk" data-bk="ins">‹ Volver</button>
+<h2>Instalar app</h2>
+<div class="box"><b>En el celular (Chrome)</b><ol style="margin:8px 0 0;padding-left:22px;line-height:1.7"><li>Abrir esta página en <b>Chrome</b>.</li><li>Tocar los tres puntitos de arriba a la derecha.</li><li>Tocar <b>Agregar a la pantalla principal</b> y después <b>Instalar</b>.</li></ol></div>
+<div class="box" style="margin-top:12px"><b>En iPhone (Safari)</b><ol style="margin:8px 0 0;padding-left:22px;line-height:1.7"><li>Tocar el botón <b>Compartir</b>.</li><li>Tocar <b>Agregar a inicio</b>.</li></ol></div>
+<div class="mt" style="margin-top:12px">Si ya está instalada, se abre desde el ícono Mantenimiento. Se actualiza sola.</div>
+</div>
 <div class="pan" id="eqp" hidden>
 <button class="bk" data-bk="eqp">‹ Volver</button>
 <h2>Áreas y equipos</h2>
@@ -1468,6 +1479,12 @@ document.addEventListener('change',function(e){var i=e.target.id;if(i!=='fRe'&&i
 function mgHome(){var l=$('mgL');if(!l)return;l.hidden=false;[].forEach.call(document.querySelectorAll('.mgv'),function(x){x.hidden=true});mgUpd()}
 function mgUpd(){[1,2,3,4,5,6].forEach(function(i){var g=$('mg'+i),c=$('mgc'+i);if(!g||!c)return;var vis=[].filter.call(g.querySelectorAll('.act'),function(b){return !b.hidden&&b.style.display!=='none'});c.style.display=vis.length?'':'none';var bd=[];vis.forEach(function(a){[].forEach.call(a.querySelectorAll('.tg'),function(t){if(t.textContent.trim())bd.push(t.outerHTML)})});c.querySelector('.mgb').innerHTML=bd.join('')})}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-mg]');if(!b)return;var v=b.dataset.mg;if(v==='home'){mgHome();return}$('mgL').hidden=true;[].forEach.call(document.querySelectorAll('.mgv'),function(x){x.hidden=x.id!=='mg'+v})});
+var insE=null;
+function insU(){var y=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;$('bIns').style.display=y?'none':''}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();insE=e;insU()});
+window.addEventListener('appinstalled',function(){insE=null;$('bIns').style.display='none';msg('Aplicación instalada.')});
+$('bIns').onclick=function(){if(insE){var e=insE;insE=null;e.prompt()}else $('ins').hidden=false};
+insU();
 $('mCt').onclick=function(){$('bCt').click()};$('mNv').onclick=function(){$('bNv').click()};
 $('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.v==='v5')mgHome()});
 setInterval(mgUpd,1500);
