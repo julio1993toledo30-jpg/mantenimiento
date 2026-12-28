@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.17 · 28/12/2026 12:41">
+<meta name="app-version" content="V3.18 · 28/12/2026 12:49">
 <meta name="theme-color" content="#1E2329">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icono-192.png">
@@ -2942,7 +2942,7 @@ function renderNL(){
   +peds.filter(function(p){return String(p.rel)===String(b.id)}).map(function(p){var st=pedStat(p);return '<div style="margin-top:6px">'+chp(st==='k'?'#78AD8B':'#D6B85F','Repuesto pedido '+fmtP(p.num))+' <span class="mt">'+(st==='k'?'Llegó todo':st==='c'?'Llegó una parte':p.pend?'Pendiente de encargar':'Todavía no llegó')+'</span> <button class="btn g s" data-rpv="'+p.id+'" style="min-height:36px;padding:4px 10px">Ver pedido</button></div>'}).join('')
   +(cm.length?'<div class="lb" style="margin-top:10px">Avances</div>'+cm.map(function(c){return '<div class="det" style="margin-top:6px">'+esc(c.txt)+'<div class="mt">'+esc(c.por||'')+(c.en?' · '+esc(dmy(String(c.en).slice(0,10))+' '+String(c.en).slice(11,16)):'')+'</div></div>'}).join(''):'')
   +'<input id="rsp'+b.id+'" placeholder="Escribir un avance o comentario" style="margin-top:8px"><div class="ac"><button class="btn g s" data-rs="'+b.id+'">Comentar</button>'
-  +(sup&&b.estado==='convertido'&&b.otNum&&!tasks.some(function(x){return x.ot===b.otNum||x.deBorrador===b.id})?'<div class="det" style="margin-top:10px;border-left:3px solid #D17F78;padding-left:10px"><b>La orden '+fmt(b.otNum)+' no existe.</b> No se guardó o se perdió. Se puede volver a generar con el mismo número.</div><div class="ac"><button class="btn s" data-rn="'+b.id+'">Volver a generar la orden</button></div>':'')
+  +(sup&&b.estado==='convertido'&&b.otNum&&!tasks.some(function(x){return x.ot===b.otNum||x.deBorrador===b.id})?'<div class="det" style="margin-top:10px;border-left:3px solid #D17F78;padding-left:10px"><b>La orden '+fmt(b.otNum)+' no existe.</b> No se guardó o se perdió. Se puede volver a generar con el mismo número.</div><div class="ac"><input id="rvn'+b.id+'" inputmode="numeric" placeholder="Otra orden, ej.: 283" style="max-width:200px;min-height:44px"><button class="btn s" data-rv="'+b.id+'">Vincular a otra orden</button><button class="btn g s" data-rn="'+b.id+'">Volver a generar la orden</button></div>':'')
   +(sup&&b.estado==='abierto'?'<button class="btn s" data-rg="'+b.id+'">Generar orden de trabajo</button><button class="btn g s" data-rr="'+b.id+'">Pedir repuesto</button><button class="btn g s" data-rc="'+b.id+'">Completar sin OT</button><button class="btn g s d" data-rd="'+b.id+'">Descartar</button>':'')
   +(sup?'<button class="btn g s d" data-rx="'+b.id+'">Borrar</button>':'')+'</div></div>'};
  var G=[['Nuevo','Nuevos','#B9C0C9',1],['En proceso','En proceso','#D6B85F',1],['Completado','Completados','#78AD8B',1],['Descartado','Descartados','#9AA0A8',0]];
@@ -2955,7 +2955,8 @@ function renderNL(){
 $('nlL').addEventListener('click',function(e){var v=e.target.closest('[data-rpv]');if(v){var p=peds.filter(function(x){return String(x.id)===v.dataset.rpv})[0];if(p){$('nl').hidden=true;openPV(p)}return}});
 $('nlL').addEventListener('click',function(e){var t=e.target.closest('[data-nt]');if(t){NLT=t.dataset.nt;renderNL()}});
 $('nlL').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
- var id=b.dataset.rs||b.dataset.rn||b.dataset.rg||b.dataset.rr||b.dataset.rx||b.dataset.rc||b.dataset.rd;var bo=bors.filter(function(x){return String(x.id)===id})[0];if(!bo)return;
+ var id=b.dataset.rs||b.dataset.rv||b.dataset.rn||b.dataset.rg||b.dataset.rr||b.dataset.rx||b.dataset.rc||b.dataset.rd;var bo=bors.filter(function(x){return String(x.id)===id})[0];if(!bo)return;
+ if(b.dataset.rv){var iv=$('rvn'+id),nn=iv?parseInt(String(iv.value).replace(/\D/g,''),10):0;if(!nn){warn('Escriba el número de la orden, por ejemplo 283.');return}if(!tasks.some(function(x){return x.ot===nn})){warn('No encuentro la orden '+fmt(nn)+'.');return}setDoc(doc(fdb,'borradores',id),{otNum:nn,estado:'convertido',coms:(bo.coms||[]).concat([{por:me.nombre,en:dstr(jd())+' '+hhmm(),txt:'Vinculado a '+fmt(nn)}])},{merge:true}).then(function(){msg('Relato vinculado a '+fmt(nn))},dbErr);return}
  if(b.dataset.rn){openCp(bo);REOT={b:bo.id,n:bo.otNum};return}
  if(b.dataset.rg){openCp(bo);return}
  if(b.dataset.rr){$('nl').hidden=true;openNewPedRel(bo);return}
