@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.20 · 28/12/2026 13:10">
+<meta name="app-version" content="V3.21 · 29/12/2026 06:40">
 <meta name="theme-color" content="#1E2329">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icono-192.png">
@@ -1158,7 +1158,7 @@ var n=Math.min(3,Math.max(1,g()+ +b.dataset.z));try{localStorage.setItem('uiSz',
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import{initializeFirestore,persistentLocalCache,collection,doc,setDoc,deleteDoc,onSnapshot,runTransaction,getDoc,getDocs,query,orderBy,limit}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence,browserSessionPersistence,updatePassword,reauthenticateWithCredential,EmailAuthProvider}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-var fapp=initializeApp({apiKey:"AIzaSyCp0XeGQmoqltmOjKAxQ-DI6dRZ_54ellc",authDomain:"mantenimiento-788b0.firebaseapp.com",projectId:"mantenimiento-788b0",storageBucket:"mantenimiento-788b0.firebasestorage.app",messagingSenderId:"666300134245",appId:"1:666300134245:web:eb1272e19898917fb2a78c"}),fdb=initializeFirestore(fapp,{localCache:persistentLocalCache()}),auth=getAuth(fapp);
+var fapp=initializeApp({apiKey:"AIzaSyCp0XeGQmoqltmOjKAxQ-DI6dRZ_54ellc",authDomain:"mantenimiento-788b0.firebaseapp.com",projectId:"mantenimiento-788b0",storageBucket:"mantenimiento-788b0.firebasestorage.app",messagingSenderId:"666300134245",appId:"1:666300134245:web:eb1272e19898917fb2a78c"}),fdb=initializeFirestore(fapp,{localCache:persistentLocalCache(),ignoreUndefinedProperties:true}),auth=getAuth(fapp);
 (function(){
 /* ===== LISTAS EDITABLES: cambia los nombres aquí ===== */
 var CREADORES=['Toledo Julio','Desanti Julian','Medde Sebastian','Callejón Alvaro'];
@@ -1181,7 +1181,13 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks));$('err').hid
 var col={doc:function(id){var r=doc(fdb,'tareas',id);return{set:function(t){return setDoc(r,t)},delete:function(){return deleteDoc(r)}}}},DB=1,assets=null,ro=false,wait=true,eot=null;
 function fmt(n){return 'OT-'+String(n).padStart(4,'0')}
 function nextOT(cb){var r=doc(fdb,'config','ot');runTransaction(fdb,async function(tx){var x=await tx.get(r),n=((x.exists()&&x.data().n)||0)+1;tx.set(r,{n:n});return n}).then(cb).catch(function(e){$('bS').disabled=false;$('qC').disabled=false;dbErr(e)})}
-function dbErr(e){var m=$('err');m.textContent=(e&&e.code==='invalid_argument')?'No cuenta con permiso para modificar tareas. Solicite acceso de edición.':'No se pudo guardar. Por favor, revise la conexión e intente nuevamente.';m.hidden=false}
+function errCode(e){try{var c=(e&&e.code)||'';var m=String((e&&e.message)||e||'').replace(/\s+/g,' ').slice(0,90);return 'Código: '+(c||'sin código')+(m?' · '+m:'')}catch(x){return 'Código: desconocido'}}
+function errShow(t,ms){var m=$('err');m.textContent=t;m.hidden=false;clearTimeout(errShow.t);errShow.t=setTimeout(function(){m.hidden=true},ms||12000)}
+function dbErr(e){try{console.error('dbErr',e)}catch(x){}errShow(((e&&(e.code==='invalid_argument'||e.code==='invalid-argument'))?'No se pudo guardar: hay un dato con formato inválido. ':(e&&e.code==='permission-denied')?'No tiene permiso para guardar esto. Avise al coordinador. ':(e&&e.code==='resource-exhausted')?'Se alcanzó el límite diario de Firebase. Avise al coordinador. ':'No se pudo guardar. Por favor, revise la conexión e intente nuevamente. ')+'('+errCode(e)+')',15000)}
+$('err').addEventListener('click',function(){this.hidden=true});
+(function(){var last=0;function show(m,l){var n=Date.now();if(n-last<4000)return;last=n;errShow('Error inesperado: '+m+(l?' (línea '+l+')':'')+'. Saque una captura y avise al coordinador.',15000)}
+window.addEventListener('error',function(ev){if(ev.target&&ev.target!==window)return;var m=ev.message||'';if(/ResizeObserver|^Script error/i.test(m))return;show(m,ev.lineno)});
+window.addEventListener('unhandledrejection',function(ev){var r=ev.reason,m=(r&&(r.code?r.code+' · ':'')+(r.message||r))||'';if(/ResizeObserver/i.test(String(m)))return;show(String(m).slice(0,120))})})();
 function normRev(t){if(t.estado==='hecha'||t.estado==='incompleto'||t.estado==='noreal'){if(t.rev!=='aprobada'&&t.rev!=='rehacer'&&t.rev!=='revisada')t.rev='revision'}else if(t.rev!=='rehacer')t.rev=''}
 function tAbs(f,tu){var p=String(f).split('-'),d=Date.UTC(+p[0],+p[1]-1,+p[2])/86400000;return d*3+({'Mañana':0,'Tarde':1,'Noche':2}[tu]||0)}
 function sinTomar(t){return t.resp!=='Contratista'&&t.estado==='incompleto'&&!t.cerrada&&!!t.fecha&&tAbs(dstr(jd()),turnoNow())-tAbs(t.fecha,t.turno||'Mañana')>=2}
