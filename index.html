@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mantenimiento</title>
-<meta name="app-version" content="V3.21 · 29/12/2026 06:40">
+<meta name="app-version" content="V3.22 · 29/12/2026 22:01">
 <meta name="theme-color" content="#1E2329">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icono-192.png">
@@ -1611,6 +1611,7 @@ function diaPick(f){
  var li=GRP.liv.filter(function(t){return av(t)}).sort(function(a,b){return loadMin(a,f,null)-loadMin(b,f,null)});
  return li.length?{t:li[0],tu:av(li[0])}:null}
 async function genAll(){
+ if(!me||me.rol!=='supervisor')return;
  if(genBusy||wait||!rReady||!ferReady)return;
  genBusy=true;
  var hoy=dstr(jd()),t0=jd(),c=0;t0.setDate(t0.getDate()-6);var lim=dstr(t0);
@@ -1632,7 +1633,7 @@ async function genAll(){
    await setDoc(doc(fdb,'recurrentes',String(r.k)),{ult:hoy},{merge:true});
   }
   if(c)msg(c+' tarea(s) repetitiva(s) creada(s)');
- }catch(e){dbErr(e)}
+ }catch(e){if(me&&me.rol==='supervisor')dbErr(e);else{try{console.warn('genAll',e)}catch(x){}}}
  genBusy=false;
 }
 function renderR(){
